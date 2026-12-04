@@ -16,7 +16,7 @@ import type { FC } from 'react'
 // 	return (
 // 		<div className='flex h-full flex-col gap-6 rounded-3xl bg-[#FAFAFA] p-8'>
 // 			<div className='aspect-square w-6'>
-// 				<img src='quotes.svg' alt='quote' className='object-fit' />
+// 				<img src='/quotes.svg' alt='' className='object-fit' />
 // 			</div>
 // 			<div className='flex-1'>
 // 				<div className='mb-3 leading-normal font-semibold'>
@@ -98,7 +98,7 @@ const FeedbackCard: FC<FeedbackCardProps> = ({ review }) => {
 	return (
 		<div className='flex h-full flex-col gap-6 rounded-3xl bg-[#FAFAFA] p-8'>
 			<div className='aspect-square w-6'>
-				<img src='quotes.svg' alt='quote' className='object-fit' />
+				<img src='/quotes.svg' alt='' className='object-fit' />
 			</div>
 
 			<div className='flex-1'>
