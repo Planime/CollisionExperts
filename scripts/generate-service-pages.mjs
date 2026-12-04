@@ -1,0 +1,32 @@
+import { readFile, writeFile, mkdir } from 'node:fs/promises'
+import { join } from 'node:path'
+
+const origin = 'https://collisionexperts.us'
+const services = JSON.parse(await readFile('src/content/services.json', 'utf8'))
+const template = await readFile('dist/index.html', 'utf8')
+const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const json = value => JSON.stringify(value).replace(/</g, '\\u003c')
+const links = services.map(s => '<li><a href="/'+s.slug+'/">'+esc(s.title)+'</a></li>').join('')
+const css = `body{margin:0;background:#fafafa;color:#151515;font-family:Montserrat,Arial,sans-serif;line-height:1.7}header,main,footer{max-width:1080px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}header img{width:140px;height:auto}a{color:#1554c9}h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.15}h2{line-height:1.3}section{background:white;padding:clamp(20px,4vw,40px);border-radius:20px;margin:24px 0} .cta{display:inline-block;background:#1c68ff;color:white;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:600;margin:8px 12px 8px 0}a:focus-visible{outline:3px solid #151515;outline-offset:4px}footer{border-top:1px solid #ddd}nav ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;padding-left:22px}`
+for (const s of services) {
+ const url = origin+'/'+s.slug+'/'
+ const title = s.title+' in Sacramento | Collision Experts'
+ const description = s.intro
+ const schema = {'@context':'https://schema.org','@type':'Service',name:s.title,description,url,provider:{'@id':origin+'/#business'},areaServed:{'@type':'City',name:'Sacramento'}}
+ let html = template.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(title)+'</title>')
+ for (const [key,value] of [['description',description],['og:title',title],['og:description',description],['og:url',url],['twitter:title',title],['twitter:description',description]]) {
+  html=html.replace(new RegExp('<meta\\s+(?:name|property)="'+key+'"\\s+content="[^"]*"\\s*/?>'),()=>'<meta '+((key==='description'||key.startsWith('twitter:'))?'name':'property')+'="'+key+'" content="'+esc(value)+'">')
+ }
+ html=html.replace(/<link rel="canonical"[^>]*>/,()=>'<link rel="canonical" href="'+url+'">')
+ // Service pages are fully static, so do not load the homepage React entry.
+ html=html.replace(/<script\b[^>]*type="module"[^>]*>[\s\S]*?<\/script>/g,'').replace(/<link\b[^>]*rel="modulepreload"[^>]*>/g,'').replace(/<link\b[^>]*rel="stylesheet"[^>]*href="[^"]*\/assets\/[^"]*"[^>]*>/g,'')
+ html=html.replace(/<link[^>]*rel="preload"[^>]*as="image"[^>]*>/g,'').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'')
+ html=html.replace('</head>',()=>'<style>'+css+'</style><script type="application/ld+json">'+json(schema)+'</script></head>')
+ const body='<header><a href="/"><img src="/logo.png" alt="Collision Experts"></a><a href="tel:+19169997975">916-999-7975</a></header><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / '+esc(s.title)+'</nav><h1>'+esc(s.title)+' in Sacramento</h1><p>'+esc(s.intro)+'</p><a class="cta" href="/#contact">Request a consultation</a><a class="cta" href="tel:+19169997975">Call Collision Experts</a><section><h2>How we can help</h2><p>'+esc(s.scope)+'</p><h2>What to prepare</h2><p>'+esc(s.prepare)+'</p><h2>Frequently asked question</h2><h3>'+esc(s.question)+'</h3><p>'+esc(s.answer)+'</p></section><section><h2>Serving the Sacramento area</h2><p>Collision Experts is located at 6315 Watt Ave #117, North Highlands, CA 95660. Contact us to discuss your vehicle and service needs.</p><nav aria-label="Related services"><h2>Explore our services</h2><ul>'+links+'</ul></nav></section></main><footer><a href="/">Collision Experts</a> | <a href="/privacy/">Privacy policy</a></footer>'
+ html=html.replace('<div id="root"></div>',()=>body)
+ await mkdir(join('dist',s.slug),{recursive:true})
+ await writeFile(join('dist',s.slug,'index.html'),html)
+}
+const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['/', '/privacy/',...services.map(s=>'/'+s.slug+'/')].map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>\n'
+await writeFile('dist/sitemap.xml',sitemap)
+console.log('Generated '+services.length+' static service pages and sitemap.')
