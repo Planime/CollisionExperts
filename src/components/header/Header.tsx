@@ -36,6 +36,7 @@ const Header = () => {
 						{/* CONTACT US (icon only on mobile) */}
 						<button
 							type="button"
+							aria-label={t("Contact Us")}
 							onClick={() => handleScrollToBlock('payment')}
 							className="
 								inline-flex items-center gap-2
@@ -67,6 +68,7 @@ const Header = () => {
 						{/* CALL US BUTTON (optional to remove text also) */}
 						<a
 							href="tel:9169997975"
+							aria-label={t("Call Us")}
 							className="
 								inline-flex items-center gap-2
 								rounded-full bg-[#2FB45A] px-4 py-2
