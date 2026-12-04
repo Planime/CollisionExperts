@@ -115,7 +115,7 @@ const ContactForm = () => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		onError: (error: any) => {
 			console.log(error)
-			toast.error(error.message || 'Failed to send message')
+			toast.error(t(error.message === 'Please complete the reCAPTCHA' ? error.message : 'Failed to send message'))
 			recaptchaRef.current?.reset()
 			setRecaptchaValue(null)
 			mutation.reset()
@@ -142,9 +142,9 @@ const ContactForm = () => {
 					{/* Inputs */}
 					<div className="grid gap-4 md:grid-cols-3">
 						<Field
-							placeholder="John"
+							placeholder={t("John")}
 							label={t("Your name")}
-							error={errors.name?.message}
+							error={errors.name?.message ? t(errors.name?.message) : undefined}
 							registration={register('name')}
 						/>
 
@@ -152,7 +152,7 @@ const ContactForm = () => {
 							label={t("Your Phone")}
 							type="tel"
 							placeholder="+1 (___) ___-____"
-							error={errors.phone?.message}
+							error={errors.phone?.message ? t(errors.phone?.message) : undefined}
 							registration={register('phone')}
 						/>
 
@@ -160,7 +160,7 @@ const ContactForm = () => {
 							placeholder="example@gmail.com"
 							label={t("Your Email")}
 							type="email"
-							error={errors.email?.message}
+							error={errors.email?.message ? t(errors.email?.message) : undefined}
 							registration={register('email', {
 								required: 'Email is required',
 								pattern: {
@@ -176,7 +176,7 @@ const ContactForm = () => {
 						isTextarea
 						placeholder={t("You can add some description here...")}
 						label={t("Description")}
-						error={errors.message?.message}
+						error={errors.message?.message ? t(errors.message?.message) : undefined}
 						registration={register('message')}
 					/>
 
@@ -211,7 +211,7 @@ const ContactForm = () => {
 									})}
 								/>
 								<label htmlFor="privacyPolicy" className="text-sm">
-									I agree to the{' '}
+									{t('I agree to the')}{' '}
 									<a
 										href="/privacy"
 										className="underline"
