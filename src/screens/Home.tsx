@@ -18,7 +18,6 @@ import DeferredSection from '@components/DeferredSection'
 const ContactForm = lazy(() => import('@components/layouts/contact-form/ContactForm'))
 const Feedback = lazy(() => import('@components/layouts/feedback/Feedback'))
 
-gsap.registerPlugin(ScrollTrigger)
 
 function Home() {
 	const heroRef = useRef(null)
@@ -34,6 +33,8 @@ function Home() {
 	useLenis()
 
 	useLayoutEffect(() => {
+		gsap.registerPlugin(ScrollTrigger)
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 		const ctx = gsap.context(() => {
 			// Параллакс только для hero
 			gsap.to('#hero .parallax-bg', {
