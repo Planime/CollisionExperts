@@ -123,6 +123,29 @@ for(const page of brandPages){
 
 
 
+
+const cities=JSON.parse(await readFile('src/content/cities.json','utf8'))
+const areasUrl=origin+'/service-areas/'
+const cityLinks=cities.map(c=>'<li><a href="/service-areas/'+c.slug+'/">'+esc(c.name)+'</a></li>').join('')
+const cityPages=[{path:'service-areas',title:'Greater Sacramento Service Areas',description:'Independent vehicle damage assessments and collision repair for Greater Sacramento customers at our North Highlands facility.',body:'<section><h2>Communities we serve</h2><ul>'+cityLinks+'</ul></section>'},...cities.map(city=>({path:'service-areas/'+city.slug,city,title:'Collision Estimates and Vehicle Appraisals for '+city.name+', CA',description:'Collision Experts serves '+city.name+' vehicle owners with independent damage estimates, insurance supplements and valuation reviews from our North Highlands facility.',body:'<section><h2>Vehicle claim guidance for '+esc(city.name)+' customers</h2><p>'+esc(city.intro)+'</p><h2>What to prepare</h2><p>'+esc(city.prepare)+'</p><h2>Relevant services</h2><ul>'+city.related.map(slug=>{const s=services.find(s=>s.slug===slug);return '<li><a href="/'+s.slug+'/">'+esc(s.title)+'</a>: '+esc(s.intro)+'</li>'}).join('')+'</ul><p>Claim coverage, eligibility and outcomes vary.</p></section>'}))]
+for(const page of cityPages){
+ const url=origin+'/'+page.path+'/'
+ const title=page.title+' | Collision Experts'
+ let html=aboutHtml.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(title)+'</title>')
+ for(const [key,value] of [['description',page.description],['og:title',title],['og:description',page.description],['og:url',url],['twitter:title',title],['twitter:description',page.description]]){
+  html=html.replace(new RegExp('<meta\\s+(?:name|property)="'+key+'"\\s+content="[^"]*"\\s*/?>'),()=>'<meta '+((key==='description'||key.startsWith('twitter:'))?'name':'property')+'="'+key+'" content="'+esc(value)+'">')
+ }
+ const crumbs=[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name:'Service Areas',item:areasUrl}]
+ if(page.city)crumbs.push({'@type':'ListItem',position:3,name:page.city.name,item:url})
+ const schema={'@context':'https://schema.org','@graph':[{'@type':page.city?'WebPage':'CollectionPage','@id':url+'#page',url,name:page.title,description:page.description,inLanguage:'en',isPartOf:{'@id':origin+'/#website'},publisher:{'@id':origin+'/#business'},...(page.city?{mainEntity:{'@id':url+'#service'}}:{mainEntity:{'@type':'ItemList',itemListElement:cities.map((c,i)=>({'@type':'ListItem',position:i+1,url:areasUrl+c.slug+'/'}))}})},{'@type':'BreadcrumbList',itemListElement:crumbs},...(page.city?[{'@type':'Service','@id':url+'#service',name:'Vehicle damage assessment and valuation services',provider:{'@id':origin+'/#business'},areaServed:{'@type':page.city.type,name:page.city.name+', CA'},url,serviceType:'Independent vehicle damage estimates and appraisals'}]:[])]}
+ html=html.replace(/<link rel="canonical"[^>]*>/,()=>'<link rel="canonical" href="'+url+'">').replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(tag,raw)=>JSON.parse(raw)['@graph']?.some(item=>item['@type']==='AboutPage')?'<script type="application/ld+json">'+json(schema)+'</script>':tag)
+ const body='<header><a href="/"><img src="/ce-logo.svg" alt="Collision Experts"></a><a href="tel:+19169997975">916-999-7975</a></header><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / '+(page.city?'<a href="/service-areas/">Service Areas</a> / '+esc(page.city.name):'Service Areas')+'</nav><h1>'+esc(page.title)+'</h1><p>'+esc(page.description)+'</p>'+page.body+'<section><h2>Visit our North Highlands facility</h2><p>We serve customers across Greater Sacramento from one facility. We do not claim a separate branch in each service area.</p><address>6315 Watt Ave #117, North Highlands, CA 95660</address><p>English, Russian and Ukrainian customer service.</p><a class="cta" href="tel:+19169997975">Call 916-999-7975</a><a class="cta" href="/#payment">Request a consultation</a><p><a href="https://www.google.com/maps/search/?api=1&amp;query=6315+Watt+Ave+%23117+North+Highlands+CA+95660">Directions to our facility</a></p></section><section><h2>All services</h2><ul>'+links+'</ul><p><a href="/service-areas/">All service areas</a> | <a href="/resources/">Claim guides</a> | <a href="/case-studies/">Case studies</a></p></section></main><footer><a href="/">Home</a> | <a href="/about-us/">About Us</a> | <a href="/privacy/">Privacy policy</a></footer>'
+ html=html.replace(aboutBody,()=>body)
+ if(!html.includes(body)||!html.includes('href="'+url+'"')||!html.includes(url+'#page'))throw new Error('Incomplete city page: '+page.path)
+ await mkdir(join('dist',page.path),{recursive:true})
+ await writeFile(join('dist',page.path,'index.html'),html)
+}
+
 const locales=JSON.parse(await readFile('src/content/locales.json','utf8'))
 const alternates=[['en','/'],['ru','/ru/'],['uk','/uk/'],['x-default','/']].map(([lang,path])=>'<link rel="alternate" hreflang="'+lang+'" href="'+origin+path+'">').join('')
 const languageNav='<nav aria-label="Languages"><a href="/" lang="en" hreflang="en">English</a> | <a href="/ru/" lang="ru" hreflang="ru">Русский</a> | <a href="/uk/" lang="uk" hreflang="uk">Українська</a></nav>'
@@ -142,7 +165,7 @@ for(const l of locales){
  await writeFile(join('dist',l.lang,'index.html'),html)
 }
 
-const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['/', '/privacy/', '/about-us/', '/case-studies/',...locales.map(l=>'/'+l.lang+'/'),...resourcePages.map(p=>'/'+p.path+'/'),...brandPages.map(p=>'/'+p.path+'/'),...services.map(s=>'/'+s.slug+'/')].map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>\n'
+const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['/', '/privacy/', '/about-us/', '/case-studies/',...locales.map(l=>'/'+l.lang+'/'),...resourcePages.map(p=>'/'+p.path+'/'),...brandPages.map(p=>'/'+p.path+'/'),...cityPages.map(p=>'/'+p.path+'/'),...services.map(s=>'/'+s.slug+'/')].map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>\n'
 await writeFile('dist/sitemap.xml',sitemap)
 console.log('Generated '+services.length+' static service pages and sitemap.')
 
@@ -164,7 +187,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  }
  const overview = '# Collision Experts\n\n> Independent vehicle damage estimates and collision repair in Greater Sacramento, California.\n\n6315 Watt Ave #117, North Highlands, CA 95660. Phone: 916-999-7975. Email: collisionexperts.claims@gmail.com. Customer service in English, Russian and Ukrainian.\n\n## Services\n\n'+services.map(s=>'- ['+s.title+']('+origin+'/'+s.slug+'/): '+s.intro).join('\n')+'\n\n- [About Us]('+aboutUrl+'): '+about.description+'\n- [Case Studies]('+casesUrl+')\n- [Homepage]('+origin+'/)\n'
  const extendedOverview=overview+'\n## Resources\n- [Resources]('+resourcesUrl+')\n'+articles.map(a=>'- ['+a.title+']('+resourcesUrl+a.slug+'/): '+a.description).join('\n')+'\n\n## Vehicle brands\n- [Vehicle Brands]('+brandsUrl+')\n'+brands.map(b=>'- ['+b.name+']('+brandsUrl+b.slug+'/)').join('\n')+'\n'
- const multilingualOverview=extendedOverview+'\n## Languages\n'+locales.map(l=>'- ['+l.label+']('+origin+'/'+l.lang+'/): '+l.description).join('\n')+'\n'
+ const multilingualOverview=extendedOverview+'\n## Service areas\n- [Service areas]('+areasUrl+')\n'+cities.map(c=>'- ['+c.name+']('+areasUrl+c.slug+'/): '+c.intro+' '+c.prepare).join('\n')+'\n'+'\n## Languages\n'+locales.map(l=>'- ['+l.label+']('+origin+'/'+l.lang+'/): '+l.description).join('\n')+'\n'
  await writeFile('dist/llms.txt',multilingualOverview)
  await writeFile('dist/llms-full.txt',multilingualOverview+'\n## Multilingual services\n'+locales.map(l=>'\n### '+l.label+'\n'+l.description+'\n'+l.services.map(s=>s.body).join('\n')+'\n'+l.faq.map(([q,a])=>q+'\n'+a).join('\n')+'\n'+l.note).join('\n')+'\n## Vehicle brand considerations\n'+brands.map(b=>'\n### '+b.name+'\n'+b.models+'\n'+b.inspection+'\n'+b.valuation).join('\n')+'\n## About Collision Experts\n'+about.sections.map(s=>'\n### '+s.heading+'\n'+s.body).join('\n')+'\n## Service details\n'+services.map(s=>'\n### '+s.title+'\n'+s.scope+'\n'+s.prepare+'\n'+s.process.join('\n')+'\n'+s.question+'\n'+s.answer+'\n'+s.faq.map(item=>item.q+'\n'+item.a).join('\n')).join('\n')+'\n## Claim questions\n'+guidance.faq.map(item=>'\n### '+item.q+'\n'+item.a).join('\n')+'\n## Case study\n'+guidance.story.body+'\n\n## Educational guides\n'+articles.map(a=>'\n### '+a.title+'\n'+a.sections.map(s=>s.heading+'\n'+s.body).join('\n')+(a.source?'\nSource: '+a.source:'')).join('\n')+'\n')
  // Render the existing privacy policy as HTML without duplicating its text.
@@ -180,7 +203,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  }
  await mkdir('dist/privacy',{recursive:true})
  await writeFile('dist/privacy/index.html',privacy)
- for (const path of ['index.html','privacy/index.html','about-us/index.html','case-studies/index.html',...locales.map(l=>l.lang+'/index.html'),...resourcePages.map(p=>p.path+'/index.html'),...brandPages.map(p=>p.path+'/index.html'),...services.map(s=>s.slug+'/index.html')]) {
+ for (const path of ['index.html','privacy/index.html','about-us/index.html','case-studies/index.html',...locales.map(l=>l.lang+'/index.html'),...resourcePages.map(p=>p.path+'/index.html'),...brandPages.map(p=>p.path+'/index.html'),...cityPages.map(p=>p.path+'/index.html'),...services.map(s=>s.slug+'/index.html')]) {
  const page=await readFile(join('dist',path),'utf8')
  if (!/<h1[\s>]/.test(page)||!/<link rel="canonical"/.test(page)) throw new Error('Missing crawler content: '+path)
  }
