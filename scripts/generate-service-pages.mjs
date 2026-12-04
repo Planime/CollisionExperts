@@ -183,6 +183,20 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
   const localized = renderHome(path)
   let page = template.replace(root,()=>'<div id="root">'+localized+'</div>').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'').replace('<html lang="en">','<html lang="'+l.lang+'">').replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(l.title)+' | Collision Experts</title>').replace(/<link rel="canonical"[^>]*>/,()=>'<link rel="canonical" href="'+origin+path+'">'+alternates)
   page = page.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,()=>'<meta name="description" content="'+esc(l.description)+'">')
+  for (const [key,value] of [['og:title',l.title+' | Collision Experts'],['og:description',l.description],['og:url',origin+path],['og:locale',l.lang==='ru'?'ru_RU':'uk_UA'],['twitter:title',l.title+' | Collision Experts'],['twitter:description',l.description]]) {
+   page=page.replace(new RegExp('<meta\\s+(?:name|property)="'+key+'"\\s+content="[^"]*"\\s*/?>'),()=>'<meta '+(key.startsWith('twitter:')?'name':'property')+'="'+key+'" content="'+esc(value)+'">')
+  }
+  const dictionary=JSON.parse(await readFile('src/content/ui-translations.json','utf8'))
+  const translate=value=>dictionary[value.replace(/\s+/g,' ').trim()]?.[l.lang]
+  page=page.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(tag,raw)=>{
+   const data=JSON.parse(raw)
+   if(!data['@graph'])return tag
+   data['@graph']=data['@graph'].filter(item=>item['@type']!=='FAQPage')
+   data['@graph'].push({'@type':'WebPage','@id':origin+path+'#page',url:origin+path,name:l.title,description:l.description,inLanguage:l.lang,isPartOf:{'@id':origin+'/#website'},publisher:{'@id':origin+'/#business'}})
+   const questions=guidance.faq.map(item=>({q:translate(item.q),a:translate(item.a)})).filter(item=>item.q&&item.a)
+   if(questions.length)data['@graph'].push({'@type':'FAQPage','@id':origin+path+'#faq',inLanguage:l.lang,mainEntity:questions.map(item=>({'@type':'Question',name:item.q,acceptedAnswer:{'@type':'Answer',text:item.a}}))})
+   return '<script type="application/ld+json">'+json(data)+'</script>'
+  })
   await writeFile('dist'+path+'index.html',page)
  }
  const overview = '# Collision Experts\n\n> Independent vehicle damage estimates and collision repair in Greater Sacramento, California.\n\n6315 Watt Ave #117, North Highlands, CA 95660. Phone: 916-999-7975. Email: collisionexperts.claims@gmail.com. Customer service in English, Russian and Ukrainian.\n\n## Services\n\n'+services.map(s=>'- ['+s.title+']('+origin+'/'+s.slug+'/): '+s.intro).join('\n')+'\n\n- [About Us]('+aboutUrl+'): '+about.description+'\n- [Case Studies]('+casesUrl+')\n- [Homepage]('+origin+'/)\n'
