@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useTranslation } from '@hooks/useTranslation'
 import locales from '../content/locales.json'
+import cities from '../content/cities.json'
 import Container from '@components/container/Container'
 import Header from '@components/header/Header'
 import Hero from '@components/layouts/Hero'
@@ -142,6 +143,7 @@ function Home() {
 					<p className='mb-6'><a className='text-accent underline' href='/about-us/'>{t("About Collision Experts")}</a> - {t("learn about our independent assessments and repair facility.")}</p>
 					<p className='mb-6'><a className='text-accent underline' href='/resources/'>{t("Vehicle insurance claim guides")}</a> - {t("practical information about estimates and valuation disputes.")}</p>
 					<p className='mb-6'><a className='text-accent underline' href='/vehicle-brands/'>{t("Explore vehicle brands")}</a> - {t("vehicle-specific assessment and valuation considerations.")}</p>
+					<nav className='mb-10' aria-label={t('Service areas')}><h2 className='text-2xl font-semibold mb-4'>{t('Service areas')}</h2><ul className='grid gap-3 sm:grid-cols-2'>{cities.map(city => <li key={city.slug}><a className='text-accent underline' href={'/service-areas/'+city.slug+'/'} hrefLang='en'>{city.name}</a></li>)}</ul><p className='mt-3'><a className='text-accent underline' href='/service-areas/' hrefLang='en'>{t('All service areas')}</a>{lang !== 'en' && ' (EN)'}</p></nav>
 					<nav aria-label='Explore our services'>
 						<h2 className='text-2xl font-semibold mb-4'>{t("Explore our services")}</h2>
 						<ul className='grid gap-3 sm:grid-cols-2'>

@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "sacramento",
+    "name": "Sacramento",
+    "type": "City",
+    "intro": "If you have received a photo-based estimate after a collision in Sacramento, compare the listed operations with the actual damage before authorizing repairs.",
+    "prepare": "Bring the insurer's estimate and photos to discuss whether an in-person inspection or supplement is appropriate.",
+    "related": [
+      "insurance-supplements",
+      "vehicle-inspections"
+    ]
+  },
+  {
+    "slug": "north-highlands",
+    "name": "North Highlands",
+    "type": "Place",
+    "intro": "Our physical facility is in North Highlands. Arrange an appointment to discuss vehicle inspection, damage documentation and repair options directly with our team.",
+    "prepare": "Call ahead to confirm inspection scope, vehicle access and whether disassembly is necessary.",
+    "related": [
+      "collision-estimates",
+      "collision-repair"
+    ]
+  },
+  {
+    "slug": "roseville",
+    "name": "Roseville",
+    "type": "City",
+    "intro": "For Roseville drivers disputing a total loss offer, a valuation review can examine comparable vehicles, mileage, equipment and condition.",
+    "prepare": "Request the complete insurer valuation report before scheduling a review.",
+    "related": [
+      "total-loss",
+      "appraisal-clause"
+    ]
+  },
+  {
+    "slug": "citrus-heights",
+    "name": "Citrus Heights",
+    "type": "City",
+    "intro": "After a collision in Citrus Heights, damage behind exterior panels may require inspection beyond the initial photographs.",
+    "prepare": "Keep repair estimates, accident photographs and any documentation of additional damage.",
+    "related": [
+      "vehicle-inspections",
+      "insurance-supplements"
+    ]
+  },
+  {
+    "slug": "rancho-cordova",
+    "name": "Rancho Cordova",
+    "type": "City",
+    "intro": "Rancho Cordova vehicle owners can seek an independent estimate when repair operations or costs appear to be missing from an insurer's estimate.",
+    "prepare": "Collect the original estimate and any shop supplement or repair documentation for comparison.",
+    "related": [
+      "collision-estimates",
+      "insurance-supplements"
+    ]
+  },
+  {
+    "slug": "folsom",
+    "name": "Folsom",
+    "type": "City",
+    "intro": "For Folsom owners concerned about resale value after repairs, a diminished value assessment can consider accident history, repair documentation and market evidence.",
+    "prepare": "Keep the final repair invoice, vehicle history and pre-accident condition records where available.",
+    "related": [
+      "diminished-value",
+      "vehicle-inspections"
+    ]
+  },
+  {
+    "slug": "elk-grove",
+    "name": "Elk Grove",
+    "type": "City",
+    "intro": "Elk Grove drivers facing a disputed vehicle valuation can request a review of the insurer's market evidence and applicable appraisal options.",
+    "prepare": "Have your policy, valuation report and vehicle details available; appraisal clause eligibility depends on policy terms.",
+    "related": [
+      "appraisal-clause",
+      "total-loss"
+    ]
+  },
+  {
+    "slug": "rocklin",
+    "name": "Rocklin",
+    "type": "City",
+    "intro": "Rocklin customers with damaged personal or commercial vehicles can discuss independent damage estimates and the documentation needed for their claim.",
+    "prepare": "Provide the VIN, vehicle configuration, damage photos and existing estimates; confirm inspection arrangements before transport.",
+    "related": [
+      "truck-estimates",
+      "collision-estimates"
+    ]
+  }
+]
