@@ -1,11 +1,12 @@
 import { useTranslation } from '@hooks/useTranslation'
+import { Link } from 'react-router-dom'
 import Container from '@components/container/Container'
 import Logo from '@components/logo/Logo'
 import { useScrollStore } from '@store/scroll.store'
 import HeaderMenu from './HeaderMenu'
 
 const Header = () => {
- const { t } = useTranslation()
+ const { t, lang } = useTranslation()
 	const { scrollToSection } = useScrollStore()
 
 	const handleScrollToBlock = (id: string) => {
@@ -31,7 +32,7 @@ const Header = () => {
 					{/* RIGHT SIDE BUTTONS */}
 					<div className="ml-auto flex items-center gap-2">
 
-						<nav className="hidden xl:flex gap-2 text-xs font-medium whitespace-nowrap" aria-label="Languages"><a href="/" lang="en" aria-current="page">EN</a><a href="/ru/" lang="ru" hrefLang="ru">RU</a><a href="/uk/" lang="uk" hrefLang="uk">UA</a></nav>
+						<nav className="flex gap-2 text-xs font-medium whitespace-nowrap" aria-label="Languages">{(['en','ru','uk'] as const).map(code => <Link key={code} to={code === 'en' ? '/' : '/'+code+'/'} lang={code} hrefLang={code} aria-current={lang === code ? 'page' : undefined} className={lang === code ? 'font-bold underline' : ''}>{code === 'uk' ? 'UA' : code.toUpperCase()}</Link>)}</nav>
 						{/* CONTACT US (icon only on mobile) */}
 						<button
 							type="button"
