@@ -32,7 +32,7 @@ const Services: FC<ServicesProps> = ({ isMobileSlider }) => {
 			blocks.forEach((block: any, index: number) => {
 				// Base parallax
 				gsap.to(block.querySelector('.parallax-content'), {
-					yPercent: -20,
+					yPercent: -3,
 					ease: 'none',
 					scrollTrigger: {
 						trigger: block,
@@ -46,10 +46,9 @@ const Services: FC<ServicesProps> = ({ isMobileSlider }) => {
 				if (index > 0) {
 					gsap.fromTo(
 						block,
-						{ y: -60, opacity: 0.85, scale: 0.98 },
+						{ y: -12, scale: 0.98 },
 						{
 							y: 0,
-							opacity: 1,
 							scale: 1,
 							scrollTrigger: {
 								trigger: block,
@@ -61,16 +60,14 @@ const Services: FC<ServicesProps> = ({ isMobileSlider }) => {
 					)
 				}
 
-				// Fade/scale when leaving
+				// Subtle scale when leaving
 				if (index < blocks.length - 1) {
 					gsap.fromTo(
 						block,
 						{
-							opacity: 1,
 							scale: 1
 						},
 						{
-							opacity: 0.75,
 							scale: 0.97,
 							ease: 'none',
 							scrollTrigger: {
