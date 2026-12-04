@@ -1,13 +1,9 @@
 import { useTranslation } from '@hooks/useTranslation'
 // Updated Services.tsx with overlapping stack scroll
 import { servicesList } from '@assets/services.data'
-import Container from '@components/container/Container'
-import { useBreakpoint } from '@hooks/useBreakpoint'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { type FC, useEffect, useRef } from 'react'
-import { Pagination } from 'swiper/modules'
-import { Swiper, SwiperSlide } from 'swiper/react'
 
 import Block from '../Block'
 
@@ -19,12 +15,10 @@ if (typeof window !== 'undefined') {
 
 const Services: FC<ServicesProps> = ({ isMobileSlider }) => {
  const { t } = useTranslation()
-	const { isMobile } = useBreakpoint()
-	const shouldUseSlider = isMobile && isMobileSlider
 	const servicesContainerRef = useRef<HTMLDivElement>(null)
 
 	useEffect(() => {
-		if (shouldUseSlider || !servicesContainerRef.current) return
+		if (isMobileSlider || !servicesContainerRef.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
 		const blocks =
 			servicesContainerRef.current.querySelectorAll('.service-block')
@@ -90,41 +84,15 @@ const Services: FC<ServicesProps> = ({ isMobileSlider }) => {
 		}, servicesContainerRef)
 
 		return () => ctx.revert()
-	}, [shouldUseSlider])
+	}, [isMobileSlider])
 
 	return (
 		<div id='service' className='relative' ref={servicesContainerRef}>
-			{shouldUseSlider ? (
-				<Container>
-					<Swiper
-						modules={[Pagination]}
-						spaceBetween={16}
-						slidesPerView={1}
-						className='pb-9!'
-						pagination={{ clickable: true }}
-					>
-						{servicesList.map(service => (
-							<SwiperSlide
-								key={t(service.title)}
-								className='h-auto!'
-							>
-								<Block
-									title={t(service.title)}
-									imgUrl={service.imgUrl}
-									imgUrl2x={service.imgUrl2x}
-									subtitle={t(service.subtitle)}
-									description={t(service.description)}
-								/>
-							</SwiperSlide>
-						))}
-					</Swiper>
-				</Container>
-			) : (
-				<div className='flex flex-col'>
+			<div className={isMobileSlider ? 'flex overflow-x-auto snap-x snap-mandatory md:flex-col' : 'flex flex-col'}>
 					{servicesList.map(service => (
 						<div
-							key={t(service.title)}
-							className='service-block relative z-10'
+							key={service.id}
+							className={isMobileSlider ? 'service-block relative z-10 min-w-full snap-start' : 'service-block relative z-10'}
 						>
 							<Block
 								id={service.id}
@@ -137,7 +105,6 @@ const Services: FC<ServicesProps> = ({ isMobileSlider }) => {
 						</div>
 					))}
 				</div>
-			)}
 		</div>
 	)
 }
