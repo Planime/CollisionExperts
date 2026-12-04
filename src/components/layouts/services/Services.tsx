@@ -1,17 +1,12 @@
 import { useTranslation } from '@hooks/useTranslation'
 // Updated Services.tsx with overlapping stack scroll
 import { servicesList } from '@assets/services.data'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { type FC, useEffect, useRef } from 'react'
 
 import Block from '../Block'
 
 import type { ServicesProps } from './services.types'
 
-if (typeof window !== 'undefined') {
-	gsap.registerPlugin(ScrollTrigger)
-}
 
 const Services: FC<ServicesProps> = ({ isMobileSlider }) => {
  const { t } = useTranslation()
@@ -23,6 +18,13 @@ const Services: FC<ServicesProps> = ({ isMobileSlider }) => {
 		const blocks =
 			servicesContainerRef.current.querySelectorAll('.service-block')
 
+
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+		let cancelled = false
+		let cleanup: (() => void) | undefined
+		void Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([{gsap}, {ScrollTrigger}]) => {
+			if (cancelled) return
+			gsap.registerPlugin(ScrollTrigger)
 		const ctx = gsap.context(() => {
 			// Parallax + overlap stacking
 
@@ -83,7 +85,9 @@ const Services: FC<ServicesProps> = ({ isMobileSlider }) => {
 			})
 		}, servicesContainerRef)
 
-		return () => ctx.revert()
+			cleanup = () => ctx.revert()
+		}).catch(() => { /* Content remains visible without animation. */ })
+		return () => { cancelled = true; cleanup?.() }
 	}, [isMobileSlider])
 
 	return (
