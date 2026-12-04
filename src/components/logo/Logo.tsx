@@ -9,8 +9,8 @@ const Logo = () => {
 			onClick={() => scrollToSection('root')}
 		>
 			<img
-				src="/bannerlogo.png"  // <-- only the shield icon (transparent PNG)
-				alt="Collision Experts Shield"
+				src="/ce-logo.svg"
+				alt="Collision Experts"
 				className="h-10 w-auto md:h-12 object-contain"
 			/>
 
