@@ -82,6 +82,7 @@ function Home() {
 			<main>
 				<div id='hero' ref={heroRef}>
 					<Hero />
+					<nav aria-label='Languages' className='flex flex-wrap justify-center gap-4 bg-white px-4 py-3 text-sm font-medium'><a href='/' lang='en' aria-current='page'>English</a><a href='/ru/' lang='ru' hrefLang='ru' className='underline'>Русский</a><a href='/uk/' lang='uk' hrefLang='uk' className='underline'>Українська</a></nav>
 				</div>
 
 				{/* Next block for scroll animation anchor */}
