@@ -1,12 +1,7 @@
 // Improved Block.tsx with smoother opacity/scale easing
 import Container from '@components/container/Container'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { type FC, useEffect, useRef } from 'react'
 
-if (typeof window !== 'undefined') {
-	gsap.registerPlugin(ScrollTrigger)
-}
 
 type BlockProps = {
 	title: string
@@ -37,6 +32,13 @@ const Block: FC<BlockProps> = ({
 	useEffect(() => {
 		if (!sectionRef.current) return
 
+
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+		let cancelled = false
+		let cleanup: (() => void) | undefined
+		void Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([{gsap}, {ScrollTrigger}]) => {
+			if (cancelled) return
+			gsap.registerPlugin(ScrollTrigger)
 		const ctx = gsap.context(() => {
 			const textTl = gsap.timeline({
 				scrollTrigger: {
@@ -101,7 +103,9 @@ const Block: FC<BlockProps> = ({
 				)
 		}, sectionRef)
 
-		return () => ctx.revert()
+			cleanup = () => ctx.revert()
+		}).catch(() => { /* Content remains visible without animation. */ })
+		return () => { cancelled = true; cleanup?.() }
 	}, [])
 
 	return (

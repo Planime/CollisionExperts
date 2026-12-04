@@ -11,10 +11,7 @@ import Faq from '@components/layouts/faq/Faq'
 import Footer from '@components/layouts/footer/Footer'
 import Services from '@components/layouts/services/Services'
 import Steps from '@components/layouts/steps/Steps'
-import useLenis from '@hooks/useLenis'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { lazy, Suspense, useLayoutEffect, useRef } from 'react'
+import { lazy, Suspense } from 'react'
 import usePageMeta from '@hooks/usePageMeta'
 import guidance from '../content/claim-guidance.json'
 import DeferredSection from '@components/DeferredSection'
@@ -27,8 +24,6 @@ function Home() {
  const {lang,t} = useTranslation()
  const locale = locales.find(item => item.lang === lang)
  useEffect(() => { document.documentElement.lang = lang }, [lang])
-	const heroRef = useRef(null)
-	const nextRef = useRef(null)
 
 	usePageMeta({
 		title: locale ? locale.title + ' | Collision Experts' : 'Collision Experts | Auto Damage Estimates & Insurance Claim Help in Sacramento',
@@ -37,63 +32,18 @@ function Home() {
 		path: lang === 'en' ? '/' : '/'+lang+'/'
 	})
 
-	useLenis()
-
-	useLayoutEffect(() => {
-		gsap.registerPlugin(ScrollTrigger)
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-		const ctx = gsap.context(() => {
-			// Параллакс только для hero
-			gsap.to('#hero .parallax-bg', {
-				y: '-20%',
-				scrollTrigger: {
-					trigger: heroRef.current,
-					start: 'top top',
-					end: 'bottom top',
-					scrub: true
-				}
-			})
-
-			gsap.to('#hero .hero-content', {
-				y: '-10%',
-				opacity: 0.7,
-				scrollTrigger: {
-					trigger: heroRef.current,
-					start: 'top top',
-					end: 'bottom top',
-					scrub: true
-				}
-			})
-
-			// Next block reveal
-			gsap.from(nextRef.current, {
-				y: 100,
-				opacity: 1,
-				scrollTrigger: {
-					trigger: nextRef.current,
-					start: 'top 80%',
-					end: 'top 50%',
-					scrub: true
-				}
-			})
-
-			// Параллакс для остальных секций отключен
-		})
-
-		return () => ctx.revert()
-	}, [])
 
 	return (
 		<div className='wrapper overflow-x-hidden'>
 			<Header />
 			<main>
-				<div id='hero' ref={heroRef}>
+				<div id='hero'>
 					<Hero />
 
 				</div>
 
 				{/* Next block for scroll animation anchor */}
-				<div ref={nextRef}>
+				<div>
 					<Services />
 				</div>
 
