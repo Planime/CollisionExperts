@@ -3,6 +3,7 @@ import { join } from 'node:path'
 
 const origin = 'https://collisionexperts.us'
 const services = JSON.parse(await readFile('src/content/services.json', 'utf8'))
+const guidance = JSON.parse(await readFile('src/content/claim-guidance.json','utf8'))
 const template = await readFile('dist/index.html', 'utf8')
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const json = value => JSON.stringify(value).replace(/</g, '\\u003c')
@@ -13,6 +14,7 @@ for (const s of services) {
  const title = s.title+' in Sacramento | Collision Experts'
  const description = s.title+' in Greater Sacramento, CA. Contact Collision Experts in North Highlands for an independent assessment or service consultation.'
  const schema = {'@context':'https://schema.org','@type':'Service',name:s.title,description,url,provider:{'@id':origin+'/#business'},areaServed:['Sacramento','Roseville','Citrus Heights','Rancho Cordova','Folsom','Elk Grove','Rocklin'].map(name=>({'@type':'City',name:name+', CA'})).concat(['North Highlands','Antelope'].map(name=>({'@type':'Place',name:name+', CA'})))}
+ const breadcrumb = {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name:s.title,item:url}]}
  let html = template.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(title)+'</title>')
  for (const [key,value] of [['description',description],['og:title',title],['og:description',description],['og:url',url],['twitter:title',title],['twitter:description',description]]) {
   html=html.replace(new RegExp('<meta\\s+(?:name|property)="'+key+'"\\s+content="[^"]*"\\s*/?>'),()=>'<meta '+((key==='description'||key.startsWith('twitter:'))?'name':'property')+'="'+key+'" content="'+esc(value)+'">')
@@ -21,7 +23,7 @@ for (const s of services) {
  // Service pages are fully static, so do not load the homepage React entry.
  html=html.replace(/<script\b[^>]*type="module"[^>]*>[\s\S]*?<\/script>/g,'').replace(/<link\b[^>]*rel="modulepreload"[^>]*>/g,'').replace(/<link\b[^>]*rel="stylesheet"[^>]*href="[^"]*\/assets\/[^"]*"[^>]*>/g,'')
  html=html.replace(/<link[^>]*rel="preload"[^>]*as="image"[^>]*>/g,'').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'')
- html=html.replace('</head>',()=>'<style>'+css+'</style><script type="application/ld+json">'+json(schema)+'</script></head>')
+ html=html.replace('</head>',()=>'<style>'+css+'</style><script type="application/ld+json">'+json(schema)+'</script><script type="application/ld+json">'+json(breadcrumb)+'</script></head>')
  const body='<header><a href="/"><img src="/logo.png" alt="Collision Experts"></a><a href="tel:+19169997975">916-999-7975</a></header><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / '+esc(s.title)+'</nav><h1>'+esc(s.title)+' in Sacramento</h1><p>'+esc(s.intro)+'</p><a class="cta" href="/#contact">Request a consultation</a><a class="cta" href="tel:+19169997975">Call Collision Experts</a><section><h2>How we can help</h2><p>'+esc(s.scope)+'</p><h2>What to prepare</h2><p>'+esc(s.prepare)+'</p><h2>Frequently asked question</h2><h3>'+esc(s.question)+'</h3><p>'+esc(s.answer)+'</p></section><section><h2>Serving the Sacramento area</h2><p>We speak English, Russian and Ukrainian.<br><span lang="ru">Говорим по-русски</span> · <span lang="uk">Розмовляємо українською</span></p><p>Collision Experts is located at 6315 Watt Ave #117, North Highlands, CA 95660. We welcome customers from Sacramento, Roseville, Citrus Heights, Rancho Cordova, Folsom, Elk Grove, Rocklin and Antelope. Contact us to discuss your vehicle and service needs.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=6315+Watt+Ave+%23117+North+Highlands+CA+95660">Get directions to our North Highlands facility</a> | <a href="tel:+19169997975">916-999-7975</a></p><nav aria-label="Related services"><h2>Explore our services</h2><ul>'+links+'</ul></nav></section></main><footer><a href="/">Collision Experts</a> | <a href="/privacy/">Privacy policy</a></footer>'
  html=html.replace('<div id="root"></div>',()=>body)
  await mkdir(join('dist',s.slug),{recursive:true})
@@ -33,11 +35,15 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
 
  // Deliver meaningful HTML before React starts. React replaces this initial
  // content on mount; the same HTML is served to visitors and crawlers.
- const home = '<main style="max-width:1080px;margin:auto;padding:32px;font-family:Arial,sans-serif"><h1>Collision Experts - Auto Damage Estimates in Sacramento</h1><p>Independent vehicle damage estimates, insurance supplements, diminished value assessments, total loss valuations, appraisal clause services and collision repair.</p><h2>Our services</h2><ul>'+links+'</ul><h2>Serving Greater Sacramento</h2><p>We welcome customers from Sacramento, North Highlands, Roseville, Citrus Heights, Rancho Cordova, Folsom, Elk Grove, Rocklin and Antelope.</p><h2 id="contact">Contact Collision Experts</h2><p>We speak English, Russian and Ukrainian.<br><span lang="ru">Говорим по-русски</span> · <span lang="uk">Розмовляємо українською</span></p><address>6315 Watt Ave #117, North Highlands, CA 95660</address><p><a href="tel:+19169997975">916-999-7975</a> | <a href="mailto:collisionexperts.claims@gmail.com">Email us</a></p><a href="/privacy/">Privacy policy</a></main>'
+ const guidanceHtml = '<section><h2>Vehicle insurance claim questions</h2>'+guidance.faq.map(item=>'<details><summary>'+esc(item.q)+'</summary><p>'+esc(item.a)+'</p></details>').join('')+'</section><section><h2>Case study: '+esc(guidance.story.title)+'</h2><p>'+esc(guidance.story.body)+'</p><p><a href="/total-loss/">Total loss valuations</a> | <a href="/appraisal-clause/">Appraisal clause services</a></p></section>'
+ const home = '<main style="max-width:1080px;margin:auto;padding:32px;font-family:Arial,sans-serif"><h1>Collision Experts - Auto Damage Estimates in Sacramento</h1><p>Independent vehicle damage estimates, insurance supplements, diminished value assessments, total loss valuations, appraisal clause services and collision repair.</p><h2>Our services</h2><ul>'+links+'</ul><h2>Serving Greater Sacramento</h2><p>We welcome customers from Sacramento, North Highlands, Roseville, Citrus Heights, Rancho Cordova, Folsom, Elk Grove, Rocklin and Antelope.</p>'+guidanceHtml+'<h2 id="contact">Contact Collision Experts</h2><p>We speak English, Russian and Ukrainian.<br><span lang="ru">Говорим по-русски</span> · <span lang="uk">Розмовляємо українською</span></p><address>6315 Watt Ave #117, North Highlands, CA 95660</address><p><a href="tel:+19169997975">916-999-7975</a> | <a href="mailto:collisionexperts.claims@gmail.com">Email us</a></p><a href="/privacy/">Privacy policy</a></main>'
  const root = '<div id="root"></div>'
  if (!template.includes(root)) throw new Error('Missing React root in built HTML')
  const homepage = template.replace(root,()=>'<div id="root">'+home+'</div>').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'')
  await writeFile('dist/index.html',homepage)
+ const overview = '# Collision Experts\n\n> Independent vehicle damage estimates and collision repair in Greater Sacramento, California.\n\n6315 Watt Ave #117, North Highlands, CA 95660. Phone: 916-999-7975. Email: collisionexperts.claims@gmail.com. Customer service in English, Russian and Ukrainian.\n\n## Services\n\n'+services.map(s=>'- ['+s.title+']('+origin+'/'+s.slug+'/): '+s.intro).join('\n')+'\n\n- [Homepage]('+origin+'/)\n'
+ await writeFile('dist/llms.txt',overview)
+ await writeFile('dist/llms-full.txt',overview+'\n## Service details\n'+services.map(s=>'\n### '+s.title+'\n'+s.scope+'\n'+s.prepare+'\n'+s.question+'\n'+s.answer).join('\n')+'\n## Claim questions\n'+guidance.faq.map(item=>'\n### '+item.q+'\n'+item.a).join('\n')+'\n## Case study\n'+guidance.story.body+'\n')
  // Render the existing privacy policy as HTML without duplicating its text.
  const privacySource = await readFile('src/screens/Privacy.tsx','utf8')
  const privacyMatch = privacySource.match(/return\s*\(\s*(<div[\s\S]*?<\/div>)\s*\)/)
