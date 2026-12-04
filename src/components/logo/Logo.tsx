@@ -12,7 +12,6 @@ const Logo = () => {
 				src="/bannerlogo.png"  // <-- only the shield icon (transparent PNG)
 				alt="Collision Experts Shield"
 				className="h-10 w-auto md:h-12 object-contain"
-				loading="lazy"
 			/>
 
 			<div className="leading-[110%] font-bold uppercase text-red-600 text-[16px] md:text-[20px]">

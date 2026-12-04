@@ -161,6 +161,7 @@ const Block: FC<BlockProps> = ({
 										: undefined
 								}
 								alt={title}
+								loading='lazy'
 							/>
 						</div>
 					</div>

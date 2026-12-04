@@ -1,4 +1,13 @@
+import usePageMeta from '@hooks/usePageMeta'
+
 const Privacy = () => {
+	usePageMeta({
+		title: 'Privacy Policy | Collision Experts',
+		description:
+			'Learn how Collision Experts collects, uses and protects the information you submit through our website, including contact forms and uploaded files.',
+		path: '/privacy'
+	})
+
 	return (
 		<div className="px-6 py-12 md:px-16 lg:px-32 max-w-4xl mx-auto">
 			<h1 className="text-3xl font-bold mb-6">Privacy Policy</h1>

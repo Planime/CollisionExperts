@@ -62,7 +62,7 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 			{/* Фоновое (after) изображение */}
 			<img
 				src={after}
-				alt='After'
+				alt='Vehicle after collision repair'
 				className='absolute inset-0 h-full w-full object-cover'
 				draggable={false}
 			/>
@@ -76,7 +76,7 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 			>
 				<img
 					src={before}
-					alt='Before'
+					alt='Vehicle collision damage before repair'
 					className='absolute inset-0 h-full w-full object-cover'
 					draggable={false}
 				/>
