@@ -30,3 +30,28 @@ for (const s of services) {
 const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['/', '/privacy/',...services.map(s=>'/'+s.slug+'/')].map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>\n'
 await writeFile('dist/sitemap.xml',sitemap)
 console.log('Generated '+services.length+' static service pages and sitemap.')
+
+ // Deliver meaningful HTML before React starts. React replaces this initial
+ // content on mount; the same HTML is served to visitors and crawlers.
+ const home = '<main style="max-width:1080px;margin:auto;padding:32px;font-family:Arial,sans-serif"><h1>Collision Experts - Auto Damage Estimates in Sacramento</h1><p>Independent vehicle damage estimates, insurance supplements, diminished value assessments, total loss valuations, appraisal clause services and collision repair.</p><h2>Our services</h2><ul>'+links+'</ul><h2>Serving Greater Sacramento</h2><p>We welcome customers from Sacramento, North Highlands, Roseville, Citrus Heights, Rancho Cordova, Folsom, Elk Grove, Rocklin and Antelope.</p><h2 id="contact">Contact Collision Experts</h2><address>6315 Watt Ave #117, North Highlands, CA 95660</address><p><a href="tel:+19169997975">916-999-7975</a> | <a href="mailto:collisionexperts.claims@gmail.com">Email us</a></p><a href="/privacy/">Privacy policy</a></main>'
+ const root = '<div id="root"></div>'
+ if (!template.includes(root)) throw new Error('Missing React root in built HTML')
+ const homepage = template.replace(root,()=>'<div id="root">'+home+'</div>').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'')
+ await writeFile('dist/index.html',homepage)
+ // Render the existing privacy policy as HTML without duplicating its text.
+ const privacySource = await readFile('src/screens/Privacy.tsx','utf8')
+ const privacyMatch = privacySource.match(/return\s*\(\s*(<div[\s\S]*?<\/div>)\s*\)/)
+ if (!privacyMatch) throw new Error('Privacy markup changed; update static generator')
+ const privacyBody = privacyMatch[1].replace(/className=/g,'class=').replace(/\{' '\}/g,' ')
+ if (/[{}]/.test(privacyBody)) throw new Error('Unexpected JSX in privacy policy')
+ const privacyUrl = origin+'/privacy/'
+ let privacy = template.replace(/<title>[\s\S]*?<\/title>/,'<title>Privacy Policy | Collision Experts</title>').replace(/<link rel="canonical"[^>]*>/,'<link rel="canonical" href="'+privacyUrl+'">').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,'').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'').replace(root,()=>'<div id="root">'+privacyBody+'</div>')
+ for (const [key,value] of [['description','Learn how Collision Experts collects, uses and protects information submitted through our website.'],['og:title','Privacy Policy | Collision Experts'],['og:url',privacyUrl],['og:description','Collision Experts website privacy policy.'],['twitter:title','Privacy Policy | Collision Experts'],['twitter:description','Collision Experts website privacy policy.']]) {
+ privacy=privacy.replace(new RegExp('<meta\\s+(?:name|property)="'+key+'"\\s+content="[^"]*"\\s*/?>'),()=>'<meta '+((key==='description'||key.startsWith('twitter:'))?'name':'property')+'="'+key+'" content="'+esc(value)+'">')
+ }
+ await mkdir('dist/privacy',{recursive:true})
+ await writeFile('dist/privacy/index.html',privacy)
+ for (const path of ['index.html','privacy/index.html',...services.map(s=>s.slug+'/index.html')]) {
+ const page=await readFile(join('dist',path),'utf8')
+ if (!/<h1[\s>]/.test(page)||!/<link rel="canonical"/.test(page)) throw new Error('Missing crawler content: '+path)
+ }
