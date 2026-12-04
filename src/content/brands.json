@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "tesla",
+    "name": "Tesla",
+    "models": "Model 3, Model Y, Model S and Model X",
+    "inspection": "Review potential battery enclosure and underbody impact, structural components and camera-related repair requirements. High-voltage inspection must follow applicable safety procedures.",
+    "valuation": "Confirm battery configuration, drivetrain, trim and mileage when comparing market values."
+  },
+  {
+    "slug": "bmw",
+    "name": "BMW",
+    "models": "3 Series, 4 Series, X3 and X5",
+    "inspection": "Identify model-specific body materials, suspension damage, lighting assemblies and driver assistance equipment.",
+    "valuation": "Verify M Sport packages, drivetrain, optional equipment and model variants in valuation comparisons."
+  },
+  {
+    "slug": "mercedes-benz",
+    "name": "Mercedes-Benz",
+    "models": "C-Class, E-Class, GLC and GLE",
+    "inspection": "Review affected lighting, radar equipment, suspension and model-specific structural repair requirements.",
+    "valuation": "Distinguish AMG variants, equipment packages and drivetrain when reviewing comparable vehicles."
+  },
+  {
+    "slug": "lexus",
+    "name": "Lexus",
+    "models": "RX, NX, ES and LX",
+    "inspection": "Consider hybrid-system proximity, bumper-mounted sensors and structural or suspension damage as applicable.",
+    "valuation": "Verify hybrid versus conventional powertrain, luxury packages and trim in valuation reports."
+  },
+  {
+    "slug": "toyota",
+    "name": "Toyota",
+    "models": "Camry, Corolla, RAV4 and Tacoma",
+    "inspection": "Review bumper reinforcements, safety sensors, hybrid components and frame or unibody damage depending on model.",
+    "valuation": "Check drivetrain, hybrid configuration, cab and bed dimensions where applicable."
+  },
+  {
+    "slug": "porsche",
+    "name": "Porsche",
+    "models": "911, Macan, Cayenne and Taycan",
+    "inspection": "Identify model-specific materials, cooling components, suspension and electric vehicle safety considerations.",
+    "valuation": "Document factory options, performance variants, condition and relevant comparable vehicles."
+  },
+  {
+    "slug": "audi",
+    "name": "Audi",
+    "models": "A4, A6, Q5 and Q7",
+    "inspection": "Review lighting, radar, suspension and model-specific mixed-material construction where applicable.",
+    "valuation": "Check quattro configuration, trim, engine and equipment packages against comparables."
+  },
+  {
+    "slug": "ford",
+    "name": "Ford",
+    "models": "F-150, Mustang, Explorer and Bronco",
+    "inspection": "Identify cab and frame configuration, aluminum panel repair requirements where applicable, and affected towing or safety equipment.",
+    "valuation": "Confirm engine, cab, bed, drivetrain and trim; distinguish commercial equipment from standard options."
+  }
+]
