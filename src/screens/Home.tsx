@@ -1,3 +1,6 @@
+import { useEffect } from 'react'
+import { useTranslation } from '@hooks/useTranslation'
+import locales from '../content/locales.json'
 import Container from '@components/container/Container'
 import Header from '@components/header/Header'
 import Hero from '@components/layouts/Hero'
@@ -20,14 +23,17 @@ const Feedback = lazy(() => import('@components/layouts/feedback/Feedback'))
 
 
 function Home() {
+ const {lang} = useTranslation()
+ const locale = locales.find(item => item.lang === lang)
+ useEffect(() => { document.documentElement.lang = lang }, [lang])
 	const heroRef = useRef(null)
 	const nextRef = useRef(null)
 
 	usePageMeta({
-		title: 'Collision Experts | Auto Damage Estimates & Insurance Claim Help in Sacramento',
-		description:
+		title: locale ? locale.title + ' | Collision Experts' : 'Collision Experts | Auto Damage Estimates & Insurance Claim Help in Sacramento',
+		description: locale?.description ??
 			'Collision Experts in North Highlands & Sacramento, CA: independent auto damage estimates, supplements, total loss reviews, diminished value and insurance claim handling. Call 916-999-7975.',
-		path: '/'
+		path: lang === 'en' ? '/' : '/'+lang+'/'
 	})
 
 	useLenis()
