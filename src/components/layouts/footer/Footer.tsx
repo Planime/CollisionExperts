@@ -1,3 +1,4 @@
+import { useTranslation } from '@hooks/useTranslation'
 import { footerNavs } from '@assets/footer-nav.data'
 import Container from '@components/container/Container'
 import Logo from '@components/logo/Logo'
@@ -6,6 +7,7 @@ import { useScrollStore } from '@store/scroll.store'
 import clsx from 'clsx'
 
 const Footer = () => {
+ const {t} = useTranslation()
 	const { scrollToSection } = useScrollStore()
 
 	const handleScrollClick = (id?: string) => {
@@ -20,12 +22,12 @@ const Footer = () => {
 					<div className='flex flex-col gap-8 border-b border-white/5 pb-8 md:gap-11 md:border-none md:pb-0 lg:gap-14'>
 						<div className='text-center md:text-start'>
 							<Logo />
-							<div className='mt-4 text-white/80'><p className='text-sm leading-normal'>We speak English, Russian and Ukrainian.<br /><span lang='ru'>Говорим по-русски</span> · <span lang='uk'>Розмовляємо українською</span></p></div>
+							<div className='mt-4 text-white/80'><p className='text-sm leading-normal'>{t("We speak English, Russian and Ukrainian.")}<br /><span lang='ru'>Говорим по-русски</span> · <span lang='uk'>Розмовляємо українською</span></p></div>
 						</div>
 
 						<div className='flex gap-8 md:flex-col'>
 							<div className='text-lg font-semibold leading-[140%] md:text-xl lg:text-2xl'>
-								Free estimate? <br /> We are in touch
+								{t("Free estimate?")} <br /> {t("We are in touch")}
 							</div>
 
 							<div className='ml-auto flex items-center gap-3 md:ml-0'>
@@ -54,7 +56,7 @@ const Footer = () => {
 							className='group flex flex-col gap-6 not-last:border-b not-last:border-white/5 not-last:pb-8 md:gap-8 md:border-none md:pb-0 md:last:col-span-2'
 						>
 							<div className={clsx('text-white', !item.title && 'opacity-0')}>
-								<b>{item.title ?? 'Other'}</b>
+								<b>{t(item.title ?? 'Other')}</b>
 							</div>
 
 							<div className='flex flex-col gap-3 group-last:grid group-last:grid-cols-2 md:gap-4'>
@@ -66,14 +68,14 @@ const Footer = () => {
 											className='text-left cursor-pointer hover:text-white/80 transition'
 											onClick={() => handleScrollClick(link.id)}
 										>
-											{link.title}
+											{t(link.title)}
 										</button>
 									) : (
 										<span
 											key={i}
 											className='text-left text-white/60 cursor-default'
 										>
-											{link.title}
+											{t(link.title)}
 										</span>
 									)
 								)}
@@ -87,10 +89,10 @@ const Footer = () => {
 				<Container>
 					<div className='flex flex-col items-center justify-between gap-3 py-4 max-md:text-center md:flex-row'>
 						<div className='leading-normal text-white/70'>
-							© Collision Experts 2025 | All rights reserved
+							{t("© Collision Experts 2025 | All rights reserved")}
 						</div>
 						<a className='leading-normal text-white/70' href='/privacy' target='_blank'>
-							Privacy Policy
+							{t("Privacy Policy")}
 						</a>
 					</div>
 				</Container>
