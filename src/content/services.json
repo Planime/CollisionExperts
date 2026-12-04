@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "collision-estimates",
+    "title": "Collision Damage Estimates",
+    "intro": "A detailed collision estimate documents the work needed to restore a damaged vehicle, rather than relying only on visible damage in photographs.",
+    "scope": "We review damaged panels, structural components, parts, labor operations and applicable repair procedures. An inspection or teardown may reveal damage that was not apparent initially.",
+    "prepare": "Bring your vehicle information, accident photos and any existing insurance estimate.",
+    "question": "Can an estimate change after teardown?",
+    "answer": "Yes. Hidden damage and additional required operations may justify a revised estimate."
+  },
+  {
+    "slug": "insurance-supplements",
+    "title": "Insurance Supplement Estimates",
+    "intro": "A supplement documents additional repair costs or operations omitted from an initial insurance estimate.",
+    "scope": "We compare the initial estimate with inspection findings, repair procedures, parts requirements and supporting photographs to prepare a documented supplement.",
+    "prepare": "Provide the original estimate, claim information and any teardown photographs.",
+    "question": "Does a supplement guarantee additional payment?",
+    "answer": "No. The insurer reviews the documentation and determines its coverage position."
+  },
+  {
+    "slug": "diminished-value",
+    "title": "Diminished Value Assessments",
+    "intro": "Diminished value is the potential reduction in a vehicle's market value following an accident, even after repairs.",
+    "scope": "We examine vehicle history, mileage, condition, damage severity and relevant market evidence to assess the potential loss in value.",
+    "prepare": "Bring the repair estimate, final repair invoice, vehicle history and mileage.",
+    "question": "Can every repaired vehicle qualify?",
+    "answer": "No. The amount and eligibility depend on the facts, market evidence and applicable claim rules."
+  },
+  {
+    "slug": "total-loss",
+    "title": "Total Loss Valuations",
+    "intro": "A total loss valuation evaluates the vehicle's pre-loss market value when an insurer determines that repair is not economical.",
+    "scope": "We review comparable vehicles, trim, options, mileage, condition and adjustments in the insurer's valuation report to identify supported differences.",
+    "prepare": "Provide the insurer's valuation report, VIN, mileage and records of options or condition.",
+    "question": "Can I challenge an insurer's valuation?",
+    "answer": "You can request a review supported by relevant evidence. Available dispute procedures depend on the policy and claim."
+  },
+  {
+    "slug": "appraisal-clause",
+    "title": "Appraisal Clause Services",
+    "intro": "An appraisal clause may provide a contractual process for resolving disagreements about the amount of a covered vehicle loss.",
+    "scope": "We review the valuation dispute and available market evidence and can discuss independent appraisal services where the policy permits them.",
+    "prepare": "Provide the policy's appraisal provision, valuation report and claim correspondence.",
+    "question": "Does appraisal resolve coverage disputes?",
+    "answer": "Typically appraisal addresses the amount of loss, not coverage. The policy language controls the process."
+  },
+  {
+    "slug": "vehicle-inspections",
+    "title": "Post-Accident Vehicle Inspections",
+    "intro": "A post-accident inspection helps document visible and potentially hidden damage before repair decisions are made.",
+    "scope": "Depending on the vehicle and agreed scope, inspection may include teardown, structural measurements and review of affected systems and repair requirements.",
+    "prepare": "Bring accident details, photographs and any existing estimate. Arrange safe transport if the vehicle is not safe to drive.",
+    "question": "Can photographs alone identify all damage?",
+    "answer": "No. Internal components and structural damage may require physical inspection or teardown."
+  },
+  {
+    "slug": "collision-repair",
+    "title": "Collision Repair",
+    "intro": "Collision repair restores accident-damaged vehicles using an agreed repair scope and appropriate repair procedures.",
+    "scope": "Our BAR-licensed facility can discuss repair options, parts, labor and additional damage discovered during repairs. Repair authorization is separate from appraisal services.",
+    "prepare": "Bring your vehicle information and any insurance estimate so we can discuss the scope and next steps.",
+    "question": "Do I have to authorize repairs to request an estimate?",
+    "answer": "Contact us to discuss a standalone estimate or inspection before deciding on repairs."
+  },
+  {
+    "slug": "truck-estimates",
+    "title": "Commercial Truck Damage Estimates",
+    "intro": "Commercial vehicle damage estimates document accident-related repair requirements for trucks and other commercial vehicles.",
+    "scope": "We review the vehicle configuration, damaged components, parts availability and relevant labor operations. The scope depends on the equipment and damage.",
+    "prepare": "Provide the VIN, equipment specifications, photographs and any existing estimate.",
+    "question": "Can you assess specialized equipment?",
+    "answer": "Contact us with the equipment type and damage details so we can confirm the available inspection and estimating scope."
+  }
+]
