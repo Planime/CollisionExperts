@@ -156,6 +156,8 @@ const Block: FC<BlockProps> = ({
 							ref={imageBlockRef}
 							className='aspect-video flex-1 overflow-hidden rounded-3xl md:aspect-auto md:min-h-[350px]'
 						>
+							<picture className='block h-full w-full'>
+								<source media='(max-width: 767px)' srcSet={imgUrl} />
 							<img
 								className='h-full w-full object-cover'
 								src={imgUrl}
@@ -166,7 +168,9 @@ const Block: FC<BlockProps> = ({
 								}
 								alt={title}
 								loading='lazy'
+								decoding='async'
 							/>
+							</picture>
 						</div>
 					</div>
 				</Container>
