@@ -83,6 +83,7 @@ const Hero = () => {
 						<Button onClick={() => handleScrollToBlock('payment')}>
 							Contact us
 						</Button>
+						<div className='mt-3'><p className='text-sm leading-normal'>We speak English, Russian and Ukrainian.<br /><span lang='ru'>Говорим по-русски</span> · <span lang='uk'>Розмовляємо українською</span></p></div>
 					</motion.div>
 				</motion.div>
 
