@@ -2,25 +2,28 @@
 // import Header from '@components/header/Header'
 // import Hero from '@components/layouts/Hero'
 // import Banner from '@components/layouts/banner/Banner'
-// import ContactForm from '@components/layouts/contact-form/ContactForm'
-// import Contacts from '@components/layouts/contacts/Contacts'
+// // import Contacts from '@components/layouts/contacts/Contacts'
 // import Faq from '@components/layouts/faq/Faq'
-// import Feedback from '@components/layouts/feedback/Feedback'
-// import Footer from '@components/layouts/footer/Footer'
+// // import Footer from '@components/layouts/footer/Footer'
 // import Services from '@components/layouts/services/Services'
 // import Steps from '@components/layouts/steps/Steps'
 // import useLenis from '@hooks/useLenis'
 import usePageMeta from '@hooks/usePageMeta'
 // import gsap from 'gsap'
 // import { ScrollTrigger } from 'gsap/ScrollTrigger'
-// import { useLayoutEffect, useRef } from 'react'
+// import { lazy, Suspense, useLayoutEffect, useRef } from 'react'
+import DeferredSection from '@components/DeferredSection'
+
+const ContactForm = lazy(() => import('@components/layouts/contact-form/ContactForm'))
+const Feedback = lazy(() => import('@components/layouts/feedback/Feedback'))
 // gsap.registerPlugin(ScrollTrigger)
 // function Home() {
 // 	const heroRef = useRef(null)
 // 	const nextRef = useRef(null)
 // 	useLenis()
 // 	useLayoutEffect(() => {
-// 		const ctx = gsap.context(() => {
+// 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+		const ctx = gsap.context(() => {
 // 			// parallax hero background
 // 			gsap.to('#hero .parallax-bg', {
 // 				y: '-20%',
@@ -81,10 +84,10 @@ import usePageMeta from '@hooks/usePageMeta'
 // 				</div>
 // 				<Steps />
 // 				<div id='feedback'>
-// 					<Feedback />
+// 					<DeferredSection><Suspense fallback={<p role='status'>Loading reviews...</p>}><Feedback /></Suspense></DeferredSection>
 // 				</div>
 // 				<div id='payment'>
-// 					<ContactForm />
+// 					<DeferredSection><Suspense fallback={<p role='status'>Loading contact form...</p>}><ContactForm /></Suspense></DeferredSection>
 // 				</div>
 // 				<div id='faq'>
 // 					<Faq />
@@ -265,7 +268,7 @@ function Home() {
 			// Next block reveal
 			gsap.from(nextRef.current, {
 				y: 100,
-				opacity: 0,
+				opacity: 1,
 				scrollTrigger: {
 					trigger: nextRef.current,
 					start: 'top 80%',
