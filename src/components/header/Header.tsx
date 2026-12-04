@@ -1,9 +1,12 @@
+import { useTranslation } from '@hooks/useTranslation'
+import { Link } from 'react-router-dom'
 import Container from '@components/container/Container'
 import Logo from '@components/logo/Logo'
 import { useScrollStore } from '@store/scroll.store'
 import HeaderMenu from './HeaderMenu'
 
 const Header = () => {
+ const { t, lang } = useTranslation()
 	const { scrollToSection } = useScrollStore()
 
 	const handleScrollToBlock = (id: string) => {
@@ -29,7 +32,7 @@ const Header = () => {
 					{/* RIGHT SIDE BUTTONS */}
 					<div className="ml-auto flex items-center gap-2">
 
-						<nav className="hidden xl:flex gap-2 text-xs font-medium whitespace-nowrap" aria-label="Languages"><a href="/" lang="en" aria-current="page">EN</a><a href="/ru/" lang="ru" hrefLang="ru">RU</a><a href="/uk/" lang="uk" hrefLang="uk">UA</a></nav>
+						<nav className="flex gap-2 text-xs font-medium whitespace-nowrap" aria-label="Languages">{(['en','ru','uk'] as const).map(code => <Link key={code} to={code === 'en' ? '/' : '/'+code+'/'} lang={code} hrefLang={code} aria-current={lang === code ? 'page' : undefined} className={lang === code ? 'font-bold underline' : ''}>{code === 'uk' ? 'UA' : code.toUpperCase()}</Link>)}</nav>
 						{/* CONTACT US (icon only on mobile) */}
 						<button
 							type="button"
@@ -58,7 +61,7 @@ const Header = () => {
 							</svg>
 
 							{/* TEXT HIDDEN ON MOBILE */}
-							<span className="max-md:hidden">Contact Us</span>
+							<span className="max-md:hidden">{t("Contact Us")}</span>
 						</button>
 
 						{/* CALL US BUTTON (optional to remove text also) */}
@@ -85,7 +88,7 @@ const Header = () => {
 								<path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3.11 5.18 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.72c.12.81.37 1.6.72 2.34a2 2 0 0 1-.45 2.18L9 11a16 16 0 0 0 6 6l1.76-1.27a2 2 0 0 1 2.18-.45 17.3 17.3 0 0 1 2.34.72A2 2 0 0 1 22 16.92Z" />
 							</svg>
 
-							<span className="max-md:hidden">Call Us</span>
+							<span className="max-md:hidden">{t("Call Us")}</span>
 						</a>
 
 						{/* MOBILE MENU */}

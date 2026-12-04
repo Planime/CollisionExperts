@@ -1,3 +1,4 @@
+import { useTranslation } from '@hooks/useTranslation'
 // import DragDropUploader from '@components/DragDropUploader'  // KEEP COMMENTED FOR LATER
 import Container from '@components/container/Container'
 import Heading from '@components/heading/Heading'
@@ -40,6 +41,7 @@ const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 // 	})
 
 const ContactForm = () => {
+ const { t } = useTranslation()
 	const recaptchaRef = useRef<ReCAPTCHA>(null)
 	const [recaptchaValue, setRecaptchaValue] = useState<string | null>(null)
 	const { isMobile } = useBreakpoint()
@@ -90,7 +92,7 @@ const ContactForm = () => {
 		},
 
 		onSuccess: () => {
-			toast.success('Message sent successfully!')
+			toast.success(t('Message sent successfully!'))
 
 			reset(
 				{
@@ -128,7 +130,7 @@ const ContactForm = () => {
 	return (
 		<section className="my-20 md:my-24 lg:my-28">
 			<Container>
-				<Heading className="mb-10 text-center">Contact Us</Heading>
+				<Heading className="mb-10 text-center">{t("Contact Us")}</Heading>
 
 				<form
 					onSubmit={handleSubmit(onSubmit)}
@@ -141,13 +143,13 @@ const ContactForm = () => {
 					<div className="grid gap-4 md:grid-cols-3">
 						<Field
 							placeholder="John"
-							label="Your name"
+							label={t("Your name")}
 							error={errors.name?.message}
 							registration={register('name')}
 						/>
 
 						<Field
-							label="Your Phone"
+							label={t("Your Phone")}
 							type="tel"
 							placeholder="+1 (___) ___-____"
 							error={errors.phone?.message}
@@ -156,7 +158,7 @@ const ContactForm = () => {
 
 						<Field
 							placeholder="example@gmail.com"
-							label="Your Email"
+							label={t("Your Email")}
 							type="email"
 							error={errors.email?.message}
 							registration={register('email', {
@@ -172,8 +174,8 @@ const ContactForm = () => {
 					{/* Description */}
 					<Field
 						isTextarea
-						placeholder="You can add some description here..."
-						label="Description"
+						placeholder={t("You can add some description here...")}
+						label={t("Description")}
 						error={errors.message?.message}
 						registration={register('message')}
 					/>
@@ -216,7 +218,7 @@ const ContactForm = () => {
 										target="_blank"
 										rel="noopener noreferrer"
 									>
-										Privacy Policy
+										{t("Privacy Policy")}
 									</a>
 								</label>
 							</div>
@@ -236,7 +238,7 @@ const ContactForm = () => {
 						{mutation.isPending ? (
 							<ImSpinner width={24} height={24} className="animate-spin" />
 						) : (
-							'Send'
+							t('Send')
 						)}
 					</Button>
 				</form>

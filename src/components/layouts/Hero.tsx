@@ -1,9 +1,11 @@
+import { useTranslation } from '@hooks/useTranslation'
 import Container from '@components/container/Container'
 import { Button } from '@components/ui/button/Button'
 import { useScrollStore } from '@store/scroll.store'
 import { motion } from 'framer-motion'
 
 const Hero = () => {
+ const { t } = useTranslation()
 	const { scrollToSection } = useScrollStore()
 
 	const handleScrollToBlock = (id: string) => {
@@ -40,7 +42,7 @@ const Hero = () => {
 						transition={{ duration: 0.6 }}
 						className='text-[30px] font-semibold md:text-[48px] lg:text-[56px]'
 					>
-						PROFESSIONAL COLLISION ESTIMATES & CLAIM HANDLING
+						{t("PROFESSIONAL COLLISION ESTIMATES & CLAIM HANDLING")}
 					</motion.h1>
 
 					<motion.div
@@ -57,7 +59,7 @@ const Hero = () => {
 							transition={{ duration: 0.6 }}
 							className='text-lg leading-normal font-medium md:text-xl lg:text-2xl'
 						>
-							Accident damage?
+							{t("Accident damage?")}
 						</motion.h3>
 
 						<motion.p
@@ -67,11 +69,7 @@ const Hero = () => {
 							transition={{ duration: 0.6 }}
 							className='text-sm leading-normal md:text-base'
 						>
-							We handle everything from independent estimates,
-							supplements, total loss evaluations, diminished
-							value, and loss of use claims. Our team works
-							directly with your insurance company to fight for
-							the true value of your claim
+							{t("We handle everything from independent estimates, supplements, total loss evaluations, diminished value, and loss of use claims. Our team works directly with your insurance company to fight for the true value of your claim")}
 						</motion.p>
 					</motion.div>
 
@@ -81,9 +79,9 @@ const Hero = () => {
 						variants={item}
 					>
 						<Button onClick={() => handleScrollToBlock('payment')}>
-							Contact us
+							{t("Contact us")}
 						</Button>
-						<div className='mt-3'><p className='text-sm leading-normal'>We speak English, Russian and Ukrainian.<br /><span lang='ru'>Говорим по-русски</span> · <span lang='uk'>Розмовляємо українською</span></p></div>
+						<div className='mt-3'><p className='text-sm leading-normal'>{t("We speak English, Russian and Ukrainian.")}<br /><span lang='ru'>Говорим по-русски</span> · <span lang='uk'>Розмовляємо українською</span></p></div>
 					</motion.div>
 				</motion.div>
 

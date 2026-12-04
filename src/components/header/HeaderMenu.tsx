@@ -1,3 +1,4 @@
+import { useTranslation } from '@hooks/useTranslation'
 import { navMenu } from '@assets/navMenu.data'
 import StripeButton from '@components/layouts/contact-form/StripeCheckoutButton'
 import { useBreakpoint } from '@hooks/useBreakpoint'
@@ -8,6 +9,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useRef, useState } from 'react'
 
 const HeaderMenu = () => {
+ const { t } = useTranslation()
 	const [isOpen, setIsOpen] = useState(false)
 	const [activeSubMenu, setActiveSubMenu] = useState<string | null>(null)
 	const { scrollToSection } = useScrollStore()
@@ -87,14 +89,14 @@ const HeaderMenu = () => {
 							return (
 								<li
 									ref={isActive ? subMenuRef : null}
-									key={item.title}
+									key={t(item.title)}
 									className="relative w-full cursor-pointer lg:w-auto"
 									onClick={e => handleMenuClick(item, e)}
 								>
 									{/* MAIN TITLE */}
 									<span className="group hover:text-accent flex w-full items-center justify-between gap-1 text-nowrap lg:justify-start">
 										<span className="relative">
-											{item.title}
+											{t(item.title)}
 
 											{/* UNDERLINE EFFECT */}
 											<span className="bg-primary group-hover:bg-accent absolute top-full left-1/2 hidden h-px w-0 transition-[width] duration-150 group-hover:w-1/2 lg:block" />
@@ -138,7 +140,7 @@ const HeaderMenu = () => {
 											>
 												{item.submenu.map(sub => (
 													<li
-														key={sub.title}
+														key={t(sub.title)}
 														className="
 															px-4 py-2 text-gray-800 text-sm font-medium
 															hover:bg-gray-100 hover:text-black
@@ -152,7 +154,7 @@ const HeaderMenu = () => {
 															scrollToSection(sub.id)
 														}}
 													>
-														{sub.title}
+														{t(sub.title)}
 													</li>
 												))}
 											</motion.ul>
