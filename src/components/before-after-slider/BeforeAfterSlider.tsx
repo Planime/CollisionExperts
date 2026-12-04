@@ -62,6 +62,8 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 			{/* Фоновое (after) изображение */}
 			<img
 				src={after}
+				loading='lazy'
+				decoding='async'
 				alt='Vehicle after collision repair'
 				className='absolute inset-0 h-full w-full object-cover'
 				draggable={false}
@@ -76,6 +78,8 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 			>
 				<img
 					src={before}
+				loading='lazy'
+				decoding='async'
 					alt='Vehicle collision damage before repair'
 					className='absolute inset-0 h-full w-full object-cover'
 					draggable={false}
