@@ -99,7 +99,30 @@ for(const page of resourcePages){
  await writeFile(join('dist',page.path,'index.html'),html)
 }
 
-const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['/', '/privacy/', '/about-us/', '/case-studies/',...resourcePages.map(p=>'/'+p.path+'/'),...services.map(s=>'/'+s.slug+'/')].map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>\n'
+
+const brands=JSON.parse(await readFile('src/content/brands.json','utf8'))
+const brandsUrl=origin+'/vehicle-brands/'
+const brandPages=[{path:'vehicle-brands',title:'Vehicle Brands We Assess',description:'Vehicle-specific collision damage and valuation considerations in Greater Sacramento.',body:'<section><h2>Explore vehicle brands</h2><ul>'+brands.map(b=>'<li><a href="/vehicle-brands/'+b.slug+'/">'+esc(b.name)+'</a></li>').join('')+'</ul></section>'},...brands.map(b=>({path:'vehicle-brands/'+b.slug,title:b.name+' Collision Estimates and Appraisals in Sacramento',description:'Independent '+b.name+' collision damage estimates and vehicle valuation reviews in Greater Sacramento. Contact us to confirm inspection scope.',brand:b.name,body:'<section><h2>Vehicle-specific inspection considerations</h2><p>'+esc(b.inspection)+'</p><h2>Examples of models</h2><p>'+esc(b.models)+'. Contact us with your VIN and damage details to confirm available services.</p></section><section><h2>Total loss and diminished value considerations</h2><p>'+esc(b.valuation)+'</p><p>Market evidence and accident history are evaluated individually. Claim eligibility and outcomes vary.</p></section><section><h2>Related services</h2><ul>'+services.filter(s=>['collision-estimates','vehicle-inspections','total-loss','diminished-value','appraisal-clause'].includes(s.slug)).map(s=>'<li><a href="/'+s.slug+'/">'+esc(s.title)+'</a></li>').join('')+'</ul></section>'}))]
+for(const page of brandPages){
+ const url=origin+'/'+page.path+'/'
+ const title=page.title+' | Collision Experts'
+ let html=aboutHtml.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(title)+'</title>')
+ for(const [key,value] of [['description',page.description],['og:title',title],['og:description',page.description],['og:url',url],['twitter:title',title],['twitter:description',page.description]]){
+  html=html.replace(new RegExp('<meta\\s+(?:name|property)="'+key+'"\\s+content="[^"]*"\\s*/?>'),()=>'<meta '+((key==='description'||key.startsWith('twitter:'))?'name':'property')+'="'+key+'" content="'+esc(value)+'">')
+ }
+ const crumbs=[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name:'Vehicle Brands',item:brandsUrl}]
+ if(page.brand)crumbs.push({'@type':'ListItem',position:3,name:page.title,item:url})
+ const schema={'@context':'https://schema.org','@graph':[{'@type':page.brand?'WebPage':'CollectionPage','@id':url+'#content',url,name:page.title,description:page.description,publisher:{'@id':origin+'/#business'}},{'@type':'BreadcrumbList',itemListElement:crumbs}]}
+ html=html.replace(/<link rel="canonical"[^>]*>/,()=>'<link rel="canonical" href="'+url+'">').replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(tag,raw)=>JSON.parse(raw)['@graph']?.some(item=>item['@type']==='AboutPage')?'<script type="application/ld+json">'+json(schema)+'</script>':tag)
+ const body='<header><a href="/"><img src="/logo.png" alt="Collision Experts"></a><a href="tel:+19169997975">916-999-7975</a></header><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / '+(page.brand?'<a href="/vehicle-brands/">Vehicle Brands</a> / '+esc(page.title):'Vehicle Brands')+'</nav><h1>'+esc(page.title)+'</h1><p>'+esc(page.description)+'</p>'+page.body+'<section><h2>Discuss your vehicle assessment</h2><p>Collision Experts in North Highlands offers independent vehicle damage assessments and collision repair. Brand names identify vehicles only and do not imply manufacturer affiliation or certification. Confirm available inspection and repair scope before authorizing work.</p><a class="cta" href="/#contact">Request a consultation</a><a class="cta" href="tel:+19169997975">Call Collision Experts</a></section></main><footer><a href="/">Home</a> | <a href="/vehicle-brands/">Vehicle Brands</a> | <a href="/about-us/">About Us</a> | <a href="/privacy/">Privacy policy</a></footer>'
+ html=html.replace(aboutBody,()=>body)
+ if(!html.includes(body)||!html.includes('href="'+url+'"')||!html.includes('<title>'+esc(title)+'</title>'))throw new Error('Incomplete brand page: '+page.path)
+ await mkdir(join('dist',page.path),{recursive:true})
+ await writeFile(join('dist',page.path,'index.html'),html)
+}
+
+
+const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['/', '/privacy/', '/about-us/', '/case-studies/',...resourcePages.map(p=>'/'+p.path+'/'),...brandPages.map(p=>'/'+p.path+'/'),...services.map(s=>'/'+s.slug+'/')].map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>\n'
 await writeFile('dist/sitemap.xml',sitemap)
 console.log('Generated '+services.length+' static service pages and sitemap.')
 
@@ -113,8 +136,9 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  const homepage = template.replace(root,()=>'<div id="root">'+home+'</div>').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'')
  await writeFile('dist/index.html',homepage)
  const overview = '# Collision Experts\n\n> Independent vehicle damage estimates and collision repair in Greater Sacramento, California.\n\n6315 Watt Ave #117, North Highlands, CA 95660. Phone: 916-999-7975. Email: collisionexperts.claims@gmail.com. Customer service in English, Russian and Ukrainian.\n\n## Services\n\n'+services.map(s=>'- ['+s.title+']('+origin+'/'+s.slug+'/): '+s.intro).join('\n')+'\n\n- [About Us]('+aboutUrl+'): '+about.description+'\n- [Case Studies]('+casesUrl+')\n- [Homepage]('+origin+'/)\n'
- await writeFile('dist/llms.txt',overview)
- await writeFile('dist/llms-full.txt',overview+'\n## About Collision Experts\n'+about.sections.map(s=>'\n### '+s.heading+'\n'+s.body).join('\n')+'\n## Service details\n'+services.map(s=>'\n### '+s.title+'\n'+s.scope+'\n'+s.prepare+'\n'+s.process.join('\n')+'\n'+s.question+'\n'+s.answer+'\n'+s.faq.map(item=>item.q+'\n'+item.a).join('\n')).join('\n')+'\n## Claim questions\n'+guidance.faq.map(item=>'\n### '+item.q+'\n'+item.a).join('\n')+'\n## Case study\n'+guidance.story.body+'\n\n## Educational guides\n'+articles.map(a=>'\n### '+a.title+'\n'+a.sections.map(s=>s.heading+'\n'+s.body).join('\n')+(a.source?'\nSource: '+a.source:'')).join('\n')+'\n')
+ const extendedOverview=overview+'\n## Resources\n- [Resources]('+resourcesUrl+')\n'+articles.map(a=>'- ['+a.title+']('+resourcesUrl+a.slug+'/): '+a.description).join('\n')+'\n\n## Vehicle brands\n- [Vehicle Brands]('+brandsUrl+')\n'+brands.map(b=>'- ['+b.name+']('+brandsUrl+b.slug+'/)').join('\n')+'\n'
+ await writeFile('dist/llms.txt',extendedOverview)
+ await writeFile('dist/llms-full.txt',extendedOverview+'\n## Vehicle brand considerations\n'+brands.map(b=>'\n### '+b.name+'\n'+b.models+'\n'+b.inspection+'\n'+b.valuation).join('\n')+'\n## About Collision Experts\n'+about.sections.map(s=>'\n### '+s.heading+'\n'+s.body).join('\n')+'\n## Service details\n'+services.map(s=>'\n### '+s.title+'\n'+s.scope+'\n'+s.prepare+'\n'+s.process.join('\n')+'\n'+s.question+'\n'+s.answer+'\n'+s.faq.map(item=>item.q+'\n'+item.a).join('\n')).join('\n')+'\n## Claim questions\n'+guidance.faq.map(item=>'\n### '+item.q+'\n'+item.a).join('\n')+'\n## Case study\n'+guidance.story.body+'\n\n## Educational guides\n'+articles.map(a=>'\n### '+a.title+'\n'+a.sections.map(s=>s.heading+'\n'+s.body).join('\n')+(a.source?'\nSource: '+a.source:'')).join('\n')+'\n')
  // Render the existing privacy policy as HTML without duplicating its text.
  const privacySource = await readFile('src/screens/Privacy.tsx','utf8')
  const privacyMatch = privacySource.match(/return\s*\(\s*(<div[\s\S]*?<\/div>)\s*\)/)
@@ -128,7 +152,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  }
  await mkdir('dist/privacy',{recursive:true})
  await writeFile('dist/privacy/index.html',privacy)
- for (const path of ['index.html','privacy/index.html','about-us/index.html','case-studies/index.html',...resourcePages.map(p=>p.path+'/index.html'),...services.map(s=>s.slug+'/index.html')]) {
+ for (const path of ['index.html','privacy/index.html','about-us/index.html','case-studies/index.html',...resourcePages.map(p=>p.path+'/index.html'),...brandPages.map(p=>p.path+'/index.html'),...services.map(s=>s.slug+'/index.html')]) {
  const page=await readFile(join('dist',path),'utf8')
  if (!/<h1[\s>]/.test(page)||!/<link rel="canonical"/.test(page)) throw new Error('Missing crawler content: '+path)
  }
