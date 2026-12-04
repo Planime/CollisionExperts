@@ -30,7 +30,7 @@ for (const s of services) {
  html=html.replace(/<link[^>]*rel="preload"[^>]*as="image"[^>]*>/g,'').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'')
  html=html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(tag,raw)=>{const data=JSON.parse(raw); if (!data['@graph']) return tag; data['@graph']=data['@graph'].filter(item=>item['@type']!=='FAQPage'); return '<script type="application/ld+json">'+json(data)+'</script>'})
  html=html.replace('</head>',()=>'<style>'+css+'</style><script type="application/ld+json">'+json(schema)+'</script><script type="application/ld+json">'+json(breadcrumb)+'</script></head>')
- const body='<header><a href="/"><img src="/logo.png" alt="Collision Experts"></a><a href="tel:+19169997975">916-999-7975</a></header><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / '+esc(s.title)+'</nav><h1>'+esc(s.title)+' in Sacramento</h1><p>'+esc(s.intro)+'</p><a class="cta" href="/#contact">Request a consultation</a><a class="cta" href="tel:+19169997975">Call Collision Experts</a><section><h2>How we can help</h2><p>'+esc(s.scope)+'</p><h2>What to prepare</h2><p>'+esc(s.prepare)+'</p></section>'+processHtml+'<section><h2>Frequently asked questions</h2>'+faqHtml+'</section><section><h2>Serving the Sacramento area</h2><p>We speak English, Russian and Ukrainian.<br><span lang="ru">Говорим по-русски</span> · <span lang="uk">Розмовляємо українською</span></p><p>Collision Experts is located at 6315 Watt Ave #117, North Highlands, CA 95660. We welcome customers from Sacramento, Roseville, Citrus Heights, Rancho Cordova, Folsom, Elk Grove, Rocklin and Antelope. Contact us to discuss your vehicle and service needs.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=6315+Watt+Ave+%23117+North+Highlands+CA+95660">Get directions to our North Highlands facility</a> | <a href="tel:+19169997975">916-999-7975</a></p><nav aria-label="Related services"><h2>Related services</h2><ul>'+relatedLinks+'</ul><h2>All services</h2><ul>'+links+'</ul></nav></section></main><footer><a href="/">Collision Experts</a> | <a href="/about-us/">About Us</a> | <a href="/case-studies/">Case Studies</a> | <a href="/privacy/">Privacy policy</a></footer>'
+ const body='<header><a href="/"><img src="/logo.png" alt="Collision Experts"></a><a href="tel:+19169997975">916-999-7975</a></header><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / '+esc(s.title)+'</nav><h1>'+esc(s.title)+' in Sacramento</h1><p>'+esc(s.intro)+'</p><a class="cta" href="/#contact">Request a consultation</a><a class="cta" href="tel:+19169997975">Call Collision Experts</a><section><h2>How we can help</h2><p>'+esc(s.scope)+'</p><h2>What to prepare</h2><p>'+esc(s.prepare)+'</p></section>'+processHtml+'<section><h2>Frequently asked questions</h2>'+faqHtml+'</section><section><h2>Serving the Sacramento area</h2><p>We speak English, Russian and Ukrainian.<br><span lang="ru">Говорим по-русски</span> · <span lang="uk">Розмовляємо українською</span></p><p>Collision Experts is located at 6315 Watt Ave #117, North Highlands, CA 95660. We welcome customers from Sacramento, Roseville, Citrus Heights, Rancho Cordova, Folsom, Elk Grove, Rocklin and Antelope. Contact us to discuss your vehicle and service needs.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=6315+Watt+Ave+%23117+North+Highlands+CA+95660">Get directions to our North Highlands facility</a> | <a href="tel:+19169997975">916-999-7975</a></p><nav aria-label="Related services"><h2>Related services</h2><ul>'+relatedLinks+'</ul><h2>All services</h2><ul>'+links+'</ul></nav></section></main><footer><a href="/">Collision Experts</a> | <a href="/about-us/">About Us</a> | <a href="/case-studies/">Case Studies</a> | <a href="/resources/">Resources</a> | <a href="/privacy/">Privacy policy</a></footer>'
  html=html.replace('<div id="root"></div>',()=>body)
  if (!html.includes(esc(description)) || !html.includes(faqHtml) || !html.includes(processHtml) || html.includes('<div id="root"></div>')) throw new Error('Incomplete service page: '+s.slug)
  await mkdir(join('dist',s.slug),{recursive:true})
@@ -76,7 +76,30 @@ if(!casesHtml.includes(caseBody)||!casesHtml.includes(esc(caseDescription))||!ca
 await mkdir('dist/case-studies',{recursive:true})
 await writeFile('dist/case-studies/index.html',casesHtml)
 
-const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['/', '/privacy/', '/about-us/', '/case-studies/',...services.map(s=>'/'+s.slug+'/')].map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>\n'
+
+const articles=JSON.parse(await readFile('src/content/articles.json','utf8'))
+const resourcesUrl=origin+'/resources/'
+const articleLinks=articles.map(a=>'<li><a href="/resources/'+a.slug+'/">'+esc(a.title)+'</a><p>'+esc(a.description)+'</p></li>').join('')
+const resourcePages=[{path:'resources',title:'Vehicle Insurance Claim Guides',description:'Practical guides to collision estimates, total loss disputes, diminished value and vehicle insurance claims in California.',body:'<section><h2>Explore our guides</h2><ul>'+articleLinks+'</ul></section>'},...articles.map(a=>({path:'resources/'+a.slug,title:a.title,description:a.description,article:true,body:a.sections.map(s=>'<section><h2>'+esc(s.heading)+'</h2><p>'+esc(s.body)+'</p></section>').join('')+(a.source?'<section><h2>Official consumer information</h2><p><a href="'+esc(a.source)+'">California Department of Insurance: accident and claim guide</a></p></section>':'')+'<section><h2>Related services</h2><ul>'+a.related.map(slug=>{const s=services.find(s=>s.slug===slug);return '<li><a href="/'+s.slug+'/">'+esc(s.title)+'</a></li>'}).join('')+'</ul></section>'}))]
+for(const page of resourcePages){
+ const url=origin+'/'+page.path+'/'
+ const title=page.title+' | Collision Experts'
+ let html=aboutHtml.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(title)+'</title>')
+ for(const [key,value] of [['description',page.description],['og:title',title],['og:description',page.description],['og:url',url],['twitter:title',title],['twitter:description',page.description]]){
+  html=html.replace(new RegExp('<meta\\s+(?:name|property)="'+key+'"\\s+content="[^"]*"\\s*/?>'),()=>'<meta '+((key==='description'||key.startsWith('twitter:'))?'name':'property')+'="'+key+'" content="'+esc(value)+'">')
+ }
+ const crumbs=[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name:'Resources',item:resourcesUrl}]
+ if(page.article)crumbs.push({'@type':'ListItem',position:3,name:page.title,item:url})
+ const schema={'@context':'https://schema.org','@graph':[{'@type':page.article?'Article':'CollectionPage','@id':url+'#content',url,name:page.title,description:page.description,publisher:{'@id':origin+'/#business'},...(page.article?{headline:page.title,author:{'@id':origin+'/#business'},mainEntityOfPage:url}: {})},{'@type':'BreadcrumbList',itemListElement:crumbs}]}
+ html=html.replace(/<link rel="canonical"[^>]*>/,()=>'<link rel="canonical" href="'+url+'">').replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(tag,raw)=>JSON.parse(raw)['@graph']?.some(item=>item['@type']==='AboutPage')?'<script type="application/ld+json">'+json(schema)+'</script>':tag)
+ const body='<header><a href="/"><img src="/logo.png" alt="Collision Experts"></a><a href="tel:+19169997975">916-999-7975</a></header><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / '+(page.article?'<a href="/resources/">Resources</a> / '+esc(page.title):'Resources')+'</nav><h1>'+esc(page.title)+'</h1><p>'+esc(page.description)+'</p>'+page.body+'<section><h2>Discuss your vehicle claim</h2><p>Collision Experts in North Highlands offers independent vehicle damage assessments and collision repair. This information is educational, not legal advice; coverage and claim outcomes vary.</p><a class="cta" href="/#contact">Request a consultation</a><a class="cta" href="tel:+19169997975">Call Collision Experts</a></section></main><footer><a href="/">Home</a> | <a href="/resources/">Resources</a> | <a href="/about-us/">About Us</a> | <a href="/privacy/">Privacy policy</a></footer>'
+ html=html.replace(aboutBody,()=>body)
+ if(!html.includes(body)||!html.includes('href="'+url+'"')||!html.includes('<title>'+esc(title)+'</title>'))throw new Error('Incomplete resource: '+page.path)
+ await mkdir(join('dist',page.path),{recursive:true})
+ await writeFile(join('dist',page.path,'index.html'),html)
+}
+
+const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['/', '/privacy/', '/about-us/', '/case-studies/',...resourcePages.map(p=>'/'+p.path+'/'),...services.map(s=>'/'+s.slug+'/')].map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>\n'
 await writeFile('dist/sitemap.xml',sitemap)
 console.log('Generated '+services.length+' static service pages and sitemap.')
 
@@ -91,7 +114,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  await writeFile('dist/index.html',homepage)
  const overview = '# Collision Experts\n\n> Independent vehicle damage estimates and collision repair in Greater Sacramento, California.\n\n6315 Watt Ave #117, North Highlands, CA 95660. Phone: 916-999-7975. Email: collisionexperts.claims@gmail.com. Customer service in English, Russian and Ukrainian.\n\n## Services\n\n'+services.map(s=>'- ['+s.title+']('+origin+'/'+s.slug+'/): '+s.intro).join('\n')+'\n\n- [About Us]('+aboutUrl+'): '+about.description+'\n- [Case Studies]('+casesUrl+')\n- [Homepage]('+origin+'/)\n'
  await writeFile('dist/llms.txt',overview)
- await writeFile('dist/llms-full.txt',overview+'\n## About Collision Experts\n'+about.sections.map(s=>'\n### '+s.heading+'\n'+s.body).join('\n')+'\n## Service details\n'+services.map(s=>'\n### '+s.title+'\n'+s.scope+'\n'+s.prepare+'\n'+s.process.join('\n')+'\n'+s.question+'\n'+s.answer+'\n'+s.faq.map(item=>item.q+'\n'+item.a).join('\n')).join('\n')+'\n## Claim questions\n'+guidance.faq.map(item=>'\n### '+item.q+'\n'+item.a).join('\n')+'\n## Case study\n'+guidance.story.body+'\n')
+ await writeFile('dist/llms-full.txt',overview+'\n## About Collision Experts\n'+about.sections.map(s=>'\n### '+s.heading+'\n'+s.body).join('\n')+'\n## Service details\n'+services.map(s=>'\n### '+s.title+'\n'+s.scope+'\n'+s.prepare+'\n'+s.process.join('\n')+'\n'+s.question+'\n'+s.answer+'\n'+s.faq.map(item=>item.q+'\n'+item.a).join('\n')).join('\n')+'\n## Claim questions\n'+guidance.faq.map(item=>'\n### '+item.q+'\n'+item.a).join('\n')+'\n## Case study\n'+guidance.story.body+'\n\n## Educational guides\n'+articles.map(a=>'\n### '+a.title+'\n'+a.sections.map(s=>s.heading+'\n'+s.body).join('\n')+(a.source?'\nSource: '+a.source:'')).join('\n')+'\n')
  // Render the existing privacy policy as HTML without duplicating its text.
  const privacySource = await readFile('src/screens/Privacy.tsx','utf8')
  const privacyMatch = privacySource.match(/return\s*\(\s*(<div[\s\S]*?<\/div>)\s*\)/)
@@ -105,7 +128,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  }
  await mkdir('dist/privacy',{recursive:true})
  await writeFile('dist/privacy/index.html',privacy)
- for (const path of ['index.html','privacy/index.html','about-us/index.html','case-studies/index.html',...services.map(s=>s.slug+'/index.html')]) {
+ for (const path of ['index.html','privacy/index.html','about-us/index.html','case-studies/index.html',...resourcePages.map(p=>p.path+'/index.html'),...services.map(s=>s.slug+'/index.html')]) {
  const page=await readFile(join('dist',path),'utf8')
  if (!/<h1[\s>]/.test(page)||!/<link rel="canonical"/.test(page)) throw new Error('Missing crawler content: '+path)
  }
