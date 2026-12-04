@@ -113,7 +113,7 @@ function Home() {
                 <Container className='my-12'>
                     <section aria-labelledby='claim-guidance-heading'>
                         <h2 id='claim-guidance-heading' className='text-2xl font-semibold mb-4'>{t("Vehicle insurance claim questions")}</h2>
-                        {guidance.faq.map(item => <details key={item.q} className='border-b border-gray-200 py-4'><summary className='font-semibold cursor-pointer'>{item.q}</summary><p className='mt-3'>{t(item.a)}</p></details>)}
+                        {guidance.faq.map(item => <details key={item.q} className='border-b border-gray-200 py-4'><summary className='font-semibold cursor-pointer'>{t(item.q)}</summary><p className='mt-3'>{t(item.a)}</p></details>)}
                     </section>
                     <section className='my-10' aria-labelledby='case-study-heading'>
                         <h2 id='case-study-heading' className='text-2xl font-semibold mb-4'>{t('Case study:')} {t(guidance.story.title)}</h2>
