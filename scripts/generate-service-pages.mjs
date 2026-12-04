@@ -35,8 +35,9 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
 
  // Deliver meaningful HTML before React starts. React replaces this initial
  // content on mount; the same HTML is served to visitors and crawlers.
- const guidanceHtml = '<section><h2>Vehicle insurance claim questions</h2>'+guidance.faq.map(item=>'<details><summary>'+esc(item.q)+'</summary><p>'+esc(item.a)+'</p></details>').join('')+'</section><section><h2>Case study: '+esc(guidance.story.title)+'</h2><p>'+esc(guidance.story.body)+'</p><p><a href="/total-loss/">Total loss valuations</a> | <a href="/appraisal-clause/">Appraisal clause services</a></p></section>'
- const home = '<main style="max-width:1080px;margin:auto;padding:32px;font-family:Arial,sans-serif"><h1>Collision Experts - Auto Damage Estimates in Sacramento</h1><p>Independent vehicle damage estimates, insurance supplements, diminished value assessments, total loss valuations, appraisal clause services and collision repair.</p><h2>Our services</h2><ul>'+links+'</ul><h2>Serving Greater Sacramento</h2><p>We welcome customers from Sacramento, North Highlands, Roseville, Citrus Heights, Rancho Cordova, Folsom, Elk Grove, Rocklin and Antelope.</p>'+guidanceHtml+'<h2 id="contact">Contact Collision Experts</h2><p>We speak English, Russian and Ukrainian.<br><span lang="ru">Говорим по-русски</span> · <span lang="uk">Розмовляємо українською</span></p><address>6315 Watt Ave #117, North Highlands, CA 95660</address><p><a href="tel:+19169997975">916-999-7975</a> | <a href="mailto:collisionexperts.claims@gmail.com">Email us</a></p><a href="/privacy/">Privacy policy</a></main>'
+ const { renderHome } = await import('../.prerender/entry-server.js')
+ const home = renderHome()
+ if (!home.includes('Vehicle insurance claim questions') || !home.includes('Case study:') || !home.includes('Розмовляємо українською')) throw new Error('React prerender missing expected homepage content')
  const root = '<div id="root"></div>'
  if (!template.includes(root)) throw new Error('Missing React root in built HTML')
  const homepage = template.replace(root,()=>'<div id="root">'+home+'</div>').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'')

@@ -9,6 +9,10 @@ export default defineConfig({
         tailwindcss()
     ],
 
+    ssr: {
+        noExternal: ['gsap']
+    },
+
     resolve: {
         alias: {
             '@screens': path.resolve(__dirname, 'src/screens'),

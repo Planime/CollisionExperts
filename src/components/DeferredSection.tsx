@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
-export default function DeferredSection({ children }: { children: ReactNode }) {
+export default function DeferredSection({ children, fallback }: { children: ReactNode; fallback?: ReactNode }) {
  const ref = useRef<HTMLDivElement>(null)
  const [ready, setReady] = useState(false)
  useEffect(() => {
@@ -12,5 +12,5 @@ export default function DeferredSection({ children }: { children: ReactNode }) {
   observer.observe(element)
   return () => observer.disconnect()
  }, [])
- return <div ref={ref} style={ready ? undefined : { minHeight: 360 }}>{ready ? children : null}</div>
+ return <div ref={ref} style={ready ? undefined : { minHeight: 360 }}>{ready ? children : fallback}</div>
 }
