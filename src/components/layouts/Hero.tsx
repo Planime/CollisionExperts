@@ -1,10 +1,12 @@
 import { useTranslation } from '@hooks/useTranslation'
+import locales from '../../content/locales.json'
 import Container from '@components/container/Container'
 import { Button } from '@components/ui/button/Button'
 import { useScrollStore } from '@store/scroll.store'
 
 const Hero = () => {
- const { t } = useTranslation()
+ const { t, lang } = useTranslation()
+ const locale = locales.find(item => item.lang === lang)
 	const { scrollToSection } = useScrollStore()
 
 	const handleScrollToBlock = (id: string) => {
@@ -28,7 +30,7 @@ const Hero = () => {
 
 						className='text-[30px] font-semibold md:text-[48px] lg:text-[56px]'
 					>
-						{t("PROFESSIONAL COLLISION ESTIMATES & CLAIM HANDLING")}
+						{locale?.heroHeading ?? t("PROFESSIONAL COLLISION ESTIMATES & CLAIM HANDLING")}
 					</h1>
 
 					<div
@@ -55,7 +57,7 @@ const Hero = () => {
 
 							className='text-sm leading-normal md:text-base'
 						>
-							{t("We handle everything from independent estimates, supplements, total loss evaluations, diminished value, and loss of use claims. Our team works directly with your insurance company to fight for the true value of your claim")}
+							{locale?.heroBody ?? t("We handle everything from independent estimates, supplements, total loss evaluations, diminished value, and loss of use claims. Our team works directly with your insurance company to fight for the true value of your claim")}
 						</p>
 					</div>
 
