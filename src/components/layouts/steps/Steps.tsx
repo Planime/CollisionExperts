@@ -19,7 +19,7 @@ const Steps = () => {
 						<StepItem step={{...step,title:t(step.title),description:t(step.description)}} key={index} idx={index} />
 					))}
 				</div>
-				<BeforeAfterSlider before='before.webp' after='after.webp' />
+				<BeforeAfterSlider before='/before.webp' after='/after.webp' />
 			</Container>
 		</section>
 	)
