@@ -316,6 +316,21 @@ function Home() {
 				<Container className='my-28'>
 					<Banner />
 				</Container>
+				<Container className='my-12'>
+					<nav aria-label='Explore our services'>
+						<h2 className='text-2xl font-semibold mb-4'>Explore our services</h2>
+						<ul className='grid gap-3 sm:grid-cols-2'>
+							<li><a className='text-accent underline' href='/collision-estimates/'>Collision Damage Estimates</a></li>
+							<li><a className='text-accent underline' href='/insurance-supplements/'>Insurance Supplement Estimates</a></li>
+							<li><a className='text-accent underline' href='/diminished-value/'>Diminished Value</a></li>
+							<li><a className='text-accent underline' href='/total-loss/'>Total Loss Valuations</a></li>
+							<li><a className='text-accent underline' href='/appraisal-clause/'>Appraisal Clause</a></li>
+							<li><a className='text-accent underline' href='/vehicle-inspections/'>Post-Accident Inspections</a></li>
+							<li><a className='text-accent underline' href='/collision-repair/'>Collision Repair</a></li>
+							<li><a className='text-accent underline' href='/truck-estimates/'>Commercial Truck Estimates</a></li>
+						</ul>
+					</nav>
+				</Container>
 			</main>
 			<Footer />
 		</div>
