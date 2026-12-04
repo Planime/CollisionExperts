@@ -93,11 +93,11 @@ function Home() {
 				</div>
 
 				<div id='feedback' className='overlap-next'>
-					<DeferredSection><Suspense fallback={<p role='status'>Loading reviews...</p>}><Feedback /></Suspense></DeferredSection>
+					<DeferredSection fallback={<section className='p-6'><h2 className='text-2xl font-semibold'>Customer reviews</h2><p>Read customer feedback when this section loads.</p></section>}><Suspense fallback={<p role='status'>Loading reviews...</p>}><Feedback /></Suspense></DeferredSection>
 				</div>
 
 				<div id='payment'>
-					<DeferredSection><Suspense fallback={<p role='status'>Loading contact form...</p>}><ContactForm /></Suspense></DeferredSection>
+					<DeferredSection fallback={<section className='p-6'><h2 className='text-2xl font-semibold'>Request a consultation</h2><p>Call <a href='tel:+19169997975'>916-999-7975</a> or <a href='mailto:collisionexperts.claims@gmail.com'>email Collision Experts</a>.</p></section>}><Suspense fallback={<p role='status'>Loading contact form...</p>}><ContactForm /></Suspense></DeferredSection>
 				</div>
 
 				<div id='faq'>
