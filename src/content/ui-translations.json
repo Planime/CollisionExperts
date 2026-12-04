@@ -178,5 +178,229 @@
   "Get directions": {
     "ru": "Как проехать",
     "uk": "Як доїхати"
+  },
+  "Vehicle insurance claim questions": {
+    "ru": "Вопросы о страховых выплатах",
+    "uk": "Запитання про страхові виплати"
+  },
+  "Case study:": {
+    "ru": "Пример из практики:",
+    "uk": "Приклад із практики:"
+  },
+  "Total loss valuation dispute": {
+    "ru": "Оспаривание оценки полной гибели автомобиля",
+    "uk": "Оскарження оцінки повної загибелі автомобіля"
+  },
+  "Collision Experts helped a client challenge an initial insurance valuation of $9,047 through the appraisal clause process. After reviewing market data and comparable vehicles, the final agreed value was $11,787, an increase of $2,740. Individual results vary.": {
+    "ru": "Collision Experts помогли клиенту оспорить первоначальную оценку страховой в $9,047 через процедуру Appraisal Clause. После анализа рынка и аналогичных автомобилей согласованная стоимость составила $11,787, на $2,740 больше. Результаты индивидуальны.",
+    "uk": "Collision Experts допомогли клієнту оскаржити початкову оцінку страхової в $9,047 через процедуру Appraisal Clause. Після аналізу ринку та аналогічних автомобілів погоджена вартість становила $11,787, на $2,740 більше. Результати індивідуальні."
+  },
+  "Auto damage assessments in Greater Sacramento": {
+    "ru": "Оценка повреждений автомобилей в районе Сакраменто",
+    "uk": "Оцінка пошкоджень автомобілів у районі Сакраменто"
+  },
+  "Visit our North Highlands facility for independent collision estimates, insurance supplements, diminished value assessments, total loss reviews, appraisal clause services and collision repair. We welcome customers from Sacramento, Roseville, Citrus Heights, Rancho Cordova, Folsom, Elk Grove, Rocklin and Antelope.": {
+    "ru": "В нашем центре в North Highlands мы проводим независимую оценку после ДТП, составляем дополнительные сметы, оцениваем утрату товарной стоимости и полную гибель автомобиля, помогаем с Appraisal Clause и выполняем кузовной ремонт. Обслуживаем клиентов из Sacramento, Roseville, Citrus Heights, Rancho Cordova, Folsom, Elk Grove, Rocklin и Antelope.",
+    "uk": "У нашому центрі в North Highlands ми проводимо незалежну оцінку після ДТП, складаємо додаткові кошториси, оцінюємо втрату товарної вартості й повну загибель автомобіля, допомагаємо з Appraisal Clause та виконуємо кузовний ремонт. Обслуговуємо клієнтів із Sacramento, Roseville, Citrus Heights, Rancho Cordova, Folsom, Elk Grove, Rocklin та Antelope."
+  },
+  "more reviews": {
+    "ru": "Больше отзывов",
+    "uk": "Більше відгуків"
+  },
+  "Review": {
+    "ru": "Отзыв",
+    "uk": "Відгук"
+  },
+  "Mon-Fri: 10:00 AM – 6:00 PM": {
+    "ru": "Пн-Пт: 10:00-18:00",
+    "uk": "Пн-Пт: 10:00-18:00"
+  },
+  "Saturday: 10:00 AM – 2:00 PM": {
+    "ru": "Суббота: 10:00-14:00",
+    "uk": "Субота: 10:00-14:00"
+  },
+  "Sunday – closed": {
+    "ru": "Воскресенье - выходной",
+    "uk": "Неділя - вихідний"
+  },
+  "Free damage estimate, full insurance support, and professional repairs — all in one place. Let us handle the stress, while you get paid.": {
+    "ru": "Бесплатная оценка ущерба, помощь со страховой и профессиональный ремонт в одном месте. Мы возьмем на себя заботы о вашем страховом случае.",
+    "uk": "Безкоштовна оцінка збитків, допомога зі страховою та професійний ремонт в одному місці. Ми подбаємо про ваш страховий випадок."
+  },
+  "Free estimate?": {
+    "ru": "Бесплатная оценка?",
+    "uk": "Безкоштовна оцінка?"
+  },
+  "We are in touch": {
+    "ru": "Мы на связи",
+    "uk": "Ми на зв’язку"
+  },
+  "© Collision Experts 2025 | All rights reserved": {
+    "ru": "© Collision Experts 2025 | Все права защищены",
+    "uk": "© Collision Experts 2025 | Усі права захищені"
+  },
+  "Read customer feedback when this section loads.": {
+    "ru": "Отзывы клиентов появятся после загрузки раздела.",
+    "uk": "Відгуки клієнтів з’являться після завантаження розділу."
+  },
+  "Loading reviews...": {
+    "ru": "Загрузка отзывов...",
+    "uk": "Завантаження відгуків..."
+  },
+  "Loading contact form...": {
+    "ru": "Загрузка формы...",
+    "uk": "Завантаження форми..."
+  },
+  "Call": {
+    "ru": "Позвоните",
+    "uk": "Зателефонуйте"
+  },
+  "or": {
+    "ru": "или",
+    "uk": "або"
+  },
+  "email Collision Experts": {
+    "ru": "напишите Collision Experts",
+    "uk": "напишіть Collision Experts"
+  },
+  "View our case studies": {
+    "ru": "Примеры нашей работы",
+    "uk": "Приклади нашої роботи"
+  },
+  "Total loss valuations": {
+    "ru": "Оценка полной гибели",
+    "uk": "Оцінка повної загибелі"
+  },
+  "Appraisal clause services": {
+    "ru": "Услуги Appraisal Clause",
+    "uk": "Послуги Appraisal Clause"
+  },
+  "Call 916-999-7975": {
+    "ru": "Позвонить 916-999-7975",
+    "uk": "Зателефонувати 916-999-7975"
+  },
+  "About Collision Experts": {
+    "ru": "О компании Collision Experts",
+    "uk": "Про компанію Collision Experts"
+  },
+  "Vehicle insurance claim guides": {
+    "ru": "Руководства по автострахованию",
+    "uk": "Посібники з автострахування"
+  },
+  "Explore vehicle brands": {
+    "ru": "Марки автомобилей",
+    "uk": "Марки автомобілів"
+  },
+  "learn about our independent assessments and repair facility.": {
+    "ru": "узнайте о нашей независимой оценке и ремонтном центре.",
+    "uk": "дізнайтеся про нашу незалежну оцінку та ремонтний центр."
+  },
+  "practical information about estimates and valuation disputes.": {
+    "ru": "практическая информация о сметах и спорах об оценке.",
+    "uk": "практична інформація про кошториси та спори щодо оцінки."
+  },
+  "vehicle-specific assessment and valuation considerations.": {
+    "ru": "особенности оценки разных марок автомобилей.",
+    "uk": "особливості оцінки різних марок автомобілів."
+  },
+  "Collision Damage Estimates": {
+    "ru": "Оценка ущерба после ДТП",
+    "uk": "Оцінка збитків після ДТП"
+  },
+  "Insurance Supplement Estimates": {
+    "ru": "Дополнительные страховые сметы",
+    "uk": "Додаткові страхові кошториси"
+  },
+  "Diminished Value": {
+    "ru": "Утрата товарной стоимости",
+    "uk": "Втрата товарної вартості"
+  },
+  "Total Loss Valuations": {
+    "ru": "Оценка полной гибели автомобиля",
+    "uk": "Оцінка повної загибелі автомобіля"
+  },
+  "Appraisal Clause": {
+    "ru": "Независимая оценка Appraisal Clause",
+    "uk": "Незалежна оцінка Appraisal Clause"
+  },
+  "Post-Accident Inspections": {
+    "ru": "Осмотр после ДТП",
+    "uk": "Огляд після ДТП"
+  },
+  "Collision Repair": {
+    "ru": "Кузовной ремонт",
+    "uk": "Кузовний ремонт"
+  },
+  "Commercial Truck Estimates": {
+    "ru": "Оценка ущерба грузовиков",
+    "uk": "Оцінка збитків вантажівок"
+  },
+  "What should I do if insurance underestimates my car damage?": {
+    "ru": "Что делать, если страховая занизила ущерб?",
+    "uk": "Що робити, якщо страхова занизила збитки?"
+  },
+  "Keep the insurer's estimate and damage photos. Collision Experts can inspect the vehicle, document additional damage and prepare an independent estimate or supplement. Coverage and payment depend on the claim.": {
+    "ru": "Сохраните смету страховой и фотографии повреждений. Мы можем осмотреть автомобиль, зафиксировать дополнительные повреждения и подготовить независимую или дополнительную смету. Покрытие и выплата зависят от страхового случая.",
+    "uk": "Збережіть кошторис страхової та фотографії пошкоджень. Ми можемо оглянути автомобіль, зафіксувати додаткові пошкодження та підготувати незалежний або додатковий кошторис. Покриття й виплата залежать від страхового випадку."
+  },
+  "Can I dispute a total loss valuation?": {
+    "ru": "Можно ли оспорить оценку полной гибели?",
+    "uk": "Чи можна оскаржити оцінку повної загибелі?"
+  },
+  "You can request the valuation report and review comparable vehicles, mileage, options and condition. Collision Experts offers total loss valuation reviews and appraisal clause services where applicable.": {
+    "ru": "Запросите отчет об оценке и проверьте аналоги, пробег, комплектацию и состояние. Мы проверяем оценку полной гибели и помогаем с Appraisal Clause, когда это применимо.",
+    "uk": "Запросіть звіт про оцінку та перевірте аналоги, пробіг, комплектацію й стан. Ми перевіряємо оцінку повної загибелі та допомагаємо з Appraisal Clause, коли це застосовно."
+  },
+  "Who can inspect my vehicle after an accident in Sacramento?": {
+    "ru": "Кто может осмотреть автомобиль после ДТП в Сакраменто?",
+    "uk": "Хто може оглянути автомобіль після ДТП у Сакраменто?"
+  },
+  "Collision Experts offers post-accident vehicle inspections at its North Highlands facility. Contact us to discuss inspection scope, scheduling and any necessary disassembly.": {
+    "ru": "Мы проводим осмотр после ДТП в North Highlands. Свяжитесь с нами, чтобы обсудить объем осмотра, запись и необходимую разборку.",
+    "uk": "Ми проводимо огляд після ДТП у North Highlands. Зв’яжіться з нами, щоб обговорити обсяг огляду, запис і необхідне розбирання."
+  },
+  "Can I choose my own collision repair facility?": {
+    "ru": "Могу ли я самостоятельно выбрать ремонтную мастерскую?",
+    "uk": "Чи можу я самостійно вибрати ремонтну майстерню?"
+  },
+  "In California, you generally have the right to choose your repair shop. Collision Experts offers independent estimates and collision repair; ask about your options before authorizing work.": {
+    "ru": "В Калифорнии вы обычно вправе выбрать мастерскую. Мы предлагаем независимую оценку и кузовной ремонт. Уточните варианты до согласования работ.",
+    "uk": "У Каліфорнії ви зазвичай маєте право вибрати майстерню. Ми пропонуємо незалежну оцінку та кузовний ремонт. Уточніть варіанти до погодження робіт."
+  },
+  "How much does a diminished value appraisal cost?": {
+    "ru": "Сколько стоит оценка утраты товарной стоимости?",
+    "uk": "Скільки коштує оцінка втрати товарної вартості?"
+  },
+  "Contact Collision Experts for a quote based on the vehicle and claim. Have the vehicle details, accident history and repair documentation available.": {
+    "ru": "Свяжитесь с нами для расчета стоимости с учетом автомобиля и страхового случая. Подготовьте данные автомобиля, историю ДТП и документы о ремонте.",
+    "uk": "Зв’яжіться з нами для розрахунку вартості з урахуванням автомобіля та страхового випадку. Підготуйте дані автомобіля, історію ДТП та документи про ремонт."
+  },
+  "Do you work with insurance companies?": {
+    "ru": "Вы работаете со страховыми компаниями?",
+    "uk": "Ви працюєте зі страховими компаніями?"
+  },
+  "Can I get paid for the damage to my car?": {
+    "ru": "Могу ли я получить выплату за повреждение автомобиля?",
+    "uk": "Чи можу я отримати виплату за пошкодження автомобіля?"
+  },
+  "How long does the repair process take?": {
+    "ru": "Сколько времени занимает ремонт?",
+    "uk": "Скільки часу займає ремонт?"
+  },
+  "You can request a free estimate by filling out our online form, calling us, or visiting our service center. We’ll assess the damage and provide a no-obligation quote.": {
+    "ru": "Заполните онлайн-форму, позвоните или посетите наш центр. Мы оценим повреждения и предоставим смету без обязательств.",
+    "uk": "Заповніть онлайн-форму, зателефонуйте або відвідайте наш центр. Ми оцінимо пошкодження та надамо кошторис без зобов’язань."
+  },
+  "Yes, absolutely. We work with all insurance companies, handle the communication on your behalf, prepare supplements, and make sure the claim is processed correctly. Our goal is to ensure you receive the highest and most accurate payout for your repairs.": {
+    "ru": "Да. Мы работаем со всеми страховыми компаниями, ведем переговоры, готовим дополнительные сметы и стремимся к точной и обоснованной выплате за ремонт.",
+    "uk": "Так. Ми працюємо з усіма страховими компаніями, ведемо переговори, готуємо додаткові кошториси та прагнемо точної й обґрунтованої виплати за ремонт."
+  },
+  "In most cases, yes. If the at-fault driver’s insurance (or your own policy, depending on coverage) accepts liability, you’re entitled to payment for the damage to your vehicle. That payment can often be issued directly to you or to the repair shop, depending on how you choose to handle repairs and what your policy allows.": {
+    "ru": "В большинстве случаев да. Если страховая виновника или ваша страховая признает ответственность согласно покрытию, вы можете получить выплату за ущерб. В зависимости от полиса и способа ремонта выплата может поступить вам или мастерской.",
+    "uk": "У більшості випадків так. Якщо страхова винуватця або ваша страхова визнає відповідальність згідно з покриттям, ви можете отримати виплату за збитки. Залежно від поліса та способу ремонту виплата може надійти вам або майстерні."
+  },
+  "Repair times vary depending on the severity of the damage, parts availability, and insurance approval. In some cases, repairs can be completed in as little as 3 days, while more complex jobs may take several weeks or even longer. Once we inspect the vehicle, we’ll provide a more accurate timeline based on the specific work required.": {
+    "ru": "Срок ремонта зависит от повреждений, наличия деталей и согласования со страховой. Иногда достаточно трех дней, сложный ремонт может занять несколько недель или больше. После осмотра мы уточним сроки.",
+    "uk": "Термін ремонту залежить від пошкоджень, наявності деталей і погодження зі страховою. Іноді достатньо трьох днів, складний ремонт може тривати кілька тижнів або більше. Після огляду ми уточнимо терміни."
   }
 }

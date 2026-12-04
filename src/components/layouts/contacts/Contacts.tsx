@@ -1,18 +1,20 @@
+import { useTranslation } from '@hooks/useTranslation'
 import Container from '@components/container/Container'
 import Heading from '@components/heading/Heading'
 
 const Contacts = () => {
+ const {t} = useTranslation()
 	return (
 		<section>
 			<Container>
-				<Heading>Contacts</Heading>
-				<div className='mt-4'><p className='text-sm leading-normal'>We speak English, Russian and Ukrainian.<br /><span lang='ru'>Говорим по-русски</span> · <span lang='uk'>Розмовляємо українською</span></p></div>
+				<Heading>{t("Contacts")}</Heading>
+				<div className='mt-4'><p className='text-sm leading-normal'>{t("We speak English, Russian and Ukrainian.")}<br /><span lang='ru'>Говорим по-русски</span> · <span lang='uk'>Розмовляємо українською</span></p></div>
 
 				<div className='mt-6 mb-8 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-8 md:mb-11 md:gap-y-10 lg:mt-10 lg:mb-14 lg:grid-cols-3 lg:gap-y-12'>
 
 					{/* CALL SECTION */}
 					<div className='flex flex-col gap-3 md:gap-4'>
-						<div className='leading-[140%] text-[#6B6B6B]'>Call us:</div>
+						<div className='leading-[140%] text-[#6B6B6B]'>{t("Call us:")}</div>
 
 						<a
 							href='tel:9169997975'
@@ -41,7 +43,7 @@ const Contacts = () => {
 
 					{/* EMAIL SECTION */}
 					<div className='flex flex-col gap-3 max-md:order-1 md:gap-4'>
-						<div className='leading-[140%] text-[#6B6B6B]'>Email us:</div>
+						<div className='leading-[140%] text-[#6B6B6B]'>{t("Email us:")}</div>
 
 						<a
 							href='mailto:collisionexperts.claims@gmail.com'
@@ -71,7 +73,7 @@ const Contacts = () => {
 					{/* SOCIAL MEDIA */}
 					<div className='flex flex-col gap-3 max-md:order-3 md:gap-4'>
 						<div className='leading-[140%] text-[#6B6B6B]'>
-							Social media:
+							{t("Social media:")}
 						</div>
 						<div className='flex items-center gap-3'>
 							<a
@@ -116,17 +118,17 @@ const Contacts = () => {
 
 					{/* WORK SCHEDULE */}
 					<div className='flex flex-col gap-3 md:gap-4'>
-						<div className='leading-[140%] text-[#6B6B6B]'>Work schedule:</div>
+						<div className='leading-[140%] text-[#6B6B6B]'>{t("Work schedule:")}</div>
 						<span className='leading-[140%]'>
-							Mon-Fri: 10:00 AM – 6:00 PM <br />
-							Saturday: 10:00 AM – 2:00 PM <br />
-							<span className='font-semibold'>Sunday – closed</span>
+							{t("Mon-Fri: 10:00 AM – 6:00 PM")} <br />
+							{t("Saturday: 10:00 AM – 2:00 PM")} <br />
+							<span className='font-semibold'>{t("Sunday – closed")}</span>
 						</span>
 					</div>
 
 					{/* ADDRESS */}
 					<div className='flex flex-col gap-3 max-md:order-2 md:gap-4'>
-						<div className='leading-[140%] text-[#6B6B6B]'>Address:</div>
+						<div className='leading-[140%] text-[#6B6B6B]'>{t("Address:")}</div>
 						<span className='leading-[140%] font-semibold'>
 							6315 Watt Ave #117, North Highlands, CA 95660
 						</span>
