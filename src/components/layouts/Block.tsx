@@ -45,26 +45,26 @@ const Block: FC<BlockProps> = ({
 					trigger: sectionRef.current,
 					start: 'top 85%',
 					end: 'center 60%',
-					toggleActions: 'play none none reverse'
+					toggleActions: 'play none none none'
 				}
 			})
 
 			textTl
 				.fromTo(
 					serviceTextRef.current,
-					{ x: 100, opacity: 0 },
-					{ x: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }
+					{ x: 12 },
+					{ x: 0, duration: 0.45, ease: 'power3.out' }
 				)
 				.fromTo(
 					titleRef.current,
-					{ x: 150, opacity: 0 },
-					{ x: 0, opacity: 1, duration: 0.9, ease: 'power3.out' },
+					{ x: 12 },
+					{ x: 0, duration: 0.45, ease: 'power3.out' },
 					'-=0.4'
 				)
 				.fromTo(
 					subtitleRef.current,
-					{ x: 200, opacity: 0 },
-					{ x: 0, opacity: 1, duration: 0.9, ease: 'power3.out' },
+					{ x: 12 },
+					{ x: 0, duration: 0.45, ease: 'power3.out' },
 					'-=0.8' // запускаем раньше
 				)
 
@@ -73,30 +73,28 @@ const Block: FC<BlockProps> = ({
 					trigger: sectionRef.current,
 					start: 'top 75%',
 					end: 'center 40%',
-					toggleActions: 'play none none reverse'
+					toggleActions: 'play none none none'
 				}
 			})
 
 			contentTl
 				.fromTo(
 					textBlockRef.current,
-					{ y: 60, opacity: 0, scale: 0.96 },
+					{ y: 12, scale: 0.99 },
 					{
 						y: 0,
-						opacity: 1,
 						scale: 1,
-						duration: 1.05,
+						duration: 0.45,
 						ease: 'power3.out'
 					}
 				)
 				.fromTo(
 					imageBlockRef.current,
-					{ y: 80, opacity: 0, scale: 0.96 },
+					{ y: 12, scale: 0.99 },
 					{
 						y: 0,
-						opacity: 1,
 						scale: 1,
-						duration: 1.15,
+						duration: 0.45,
 						ease: 'power3.out'
 					},
 					'-=0.7'
