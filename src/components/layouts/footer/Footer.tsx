@@ -7,7 +7,7 @@ import { useScrollStore } from '@store/scroll.store'
 import clsx from 'clsx'
 
 const Footer = () => {
- const {t} = useTranslation()
+ const {t, lang} = useTranslation()
 	const { scrollToSection } = useScrollStore()
 
 	const handleScrollClick = (id?: string) => {
@@ -87,7 +87,11 @@ const Footer = () => {
 				</div>
 			</Container>
 
-			<div className='bg-[#222223]'>
+			<Container><div className='border-t border-white/10 py-4 text-sm leading-normal text-white/80'>
+  <p>Collision Experts LLC | {lang === 'ru' ? 'Регистрация BAR (Automotive Repair Dealer)' : lang === 'uk' ? 'Реєстрація BAR (Automotive Repair Dealer)' : 'California BAR Automotive Repair Dealer registration'} #313071</p>
+  <p><a href='tel:+19169997975'>916-999-7975</a> | <a className='underline' href='https://search.dca.ca.gov/' target='_blank' rel='noopener noreferrer'>{lang === 'ru' ? 'Проверить регистрацию в реестре DCA' : lang === 'uk' ? 'Перевірити реєстрацію в реєстрі DCA' : 'Verify registration in the California DCA registry'}</a></p>
+</div></Container>
+<div className='bg-[#222223]'>
 				<Container>
 					<div className='flex flex-col items-center justify-between gap-3 py-4 max-md:text-center md:flex-row'>
 						<div className='leading-normal text-white/70'>
