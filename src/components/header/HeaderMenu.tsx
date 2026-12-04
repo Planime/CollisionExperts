@@ -8,7 +8,7 @@ import clsx from 'clsx'
 import { useRef, useState } from 'react'
 
 const HeaderMenu = () => {
- const { t } = useTranslation()
+ const { t, lang } = useTranslation()
 	const [isOpen, setIsOpen] = useState(false)
 	const [activeSubMenu, setActiveSubMenu] = useState<string | null>(null)
 	const { scrollToSection } = useScrollStore()
@@ -51,6 +51,9 @@ const HeaderMenu = () => {
 			<nav>
 				{/* MOBILE BURGER BUTTON */}
 				<button
+					type="button"
+					aria-label={lang === "ru" ? "Открыть меню" : lang === "uk" ? "Відкрити меню" : "Open menu"}
+					aria-expanded={isOpen}
 					className="flex flex-col items-center justify-center p-1 lg:hidden"
 					onClick={handleToggleMenu}
 				>
@@ -70,11 +73,13 @@ const HeaderMenu = () => {
 					className={clsx(
 						'fixed top-0 right-0 flex h-screen w-4/5 flex-col items-end gap-8 bg-white px-4 py-7 transition-transform duration-200 ease-in',
 						'lg:static lg:flex lg:h-auto lg:min-w-0 lg:translate-x-0 lg:flex-row lg:items-center lg:bg-transparent lg:p-0',
-						isOpen ? 'translate-x-0' : 'translate-x-full lg:translate-x-0'
+						isOpen ? 'translate-x-0' : 'invisible translate-x-full lg:visible lg:translate-x-0'
 					)}
 				>
 					{/* CLOSE BUTTON (mobile) */}
 					<button
+						type="button"
+						aria-label={lang === "ru" ? "Закрыть меню" : lang === "uk" ? "Закрити меню" : "Close menu"}
 						className="h-6 w-6 p-1 text-black lg:hidden"
 						onClick={handleToggleMenu}
 					>

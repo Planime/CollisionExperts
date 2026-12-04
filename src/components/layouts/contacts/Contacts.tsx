@@ -3,7 +3,7 @@ import Container from '@components/container/Container'
 import Heading from '@components/heading/Heading'
 
 const Contacts = () => {
- const {t} = useTranslation()
+ const {t, lang} = useTranslation()
 	return (
 		<section>
 			<Container>
@@ -78,7 +78,9 @@ const Contacts = () => {
 						<div className='flex items-center gap-3'>
 							<a
 								href='https://www.instagram.com/collision_experts_/'
+								aria-label='Collision Experts on Instagram'
 								target='_blank'
+								rel='noopener noreferrer'
 								className='hover:text-accent hover:border-accent flex aspect-square w-11 shrink-0 items-center justify-center rounded-full border border-[#EAEAEA] transition duration-200'
 							>
 								<svg
@@ -97,7 +99,9 @@ const Contacts = () => {
 
 							<a
 								href='https://www.facebook.com/profile.php?id=61577860139495'
+								aria-label='Collision Experts on Facebook'
 								target='_blank'
+								rel='noopener noreferrer'
 								className='hover:text-accent hover:border-accent flex aspect-square w-11 shrink-0 items-center justify-center rounded-full border border-[#EAEAEA] transition duration-200'
 							>
 								<svg
@@ -138,6 +142,7 @@ const Contacts = () => {
 				{/* MAP */}
 				<div className='h-[358px] w-full overflow-hidden rounded-3xl md:h-[428px] md:rounded-[36px]'>
 					<iframe
+						title={lang === "ru" ? "Карта расположения Collision Experts" : lang === "uk" ? "Карта розташування Collision Experts" : "Map of Collision Experts location"}
 						className='h-full w-full rounded-xl'
 						src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3114.5824184315484!2d-121.3841336!3d38.6814639!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x809ad9634cb06aff%3A0xdd2466a2ab8b21bd!2sCollision%20Experts!5e0!3m2!1sen!2sus&hl=en'
 						allowFullScreen
