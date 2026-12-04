@@ -67,6 +67,7 @@ function Home() {
                         <h2 id='claim-guidance-heading' className='text-2xl font-semibold mb-4'>{t("Vehicle insurance claim questions")}</h2>
                         {guidance.faq.map(item => <details key={item.q} className='border-b border-gray-200 py-4'><summary className='font-semibold cursor-pointer'>{t(item.q)}</summary><p className='mt-3'>{t(item.a)}</p></details>)}
                     </section>
+                    {locale && <section className='my-10' aria-labelledby='local-faq-heading'><h2 id='local-faq-heading' className='text-2xl font-semibold mb-4'>{locale.faqHeading}</h2>{locale.faq.map(([q,a]) => <details key={q} className='border-b border-gray-200 py-4'><summary className='font-semibold cursor-pointer'>{q}</summary><p className='mt-3'>{a}</p></details>)}<p className='mt-4'>{locale.note}</p></section>}
                     <section className='my-10' aria-labelledby='case-study-heading'>
                         <h2 id='case-study-heading' className='text-2xl font-semibold mb-4'>{t('Case study:')} {t(guidance.story.title)}</h2>
                         <p>{t(guidance.story.body)}</p>
