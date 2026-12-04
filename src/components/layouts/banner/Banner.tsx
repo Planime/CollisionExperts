@@ -37,7 +37,8 @@ const Banner = () => {
 							? 'banner-mobile.webp 1x, banner-mobile@2x.webp 2x'
 							: 'banner.webp 1x, banner@2x.webp 2x'
 					}
-					alt='banner'
+					alt='Collision Experts free vehicle damage estimate'
+					loading='lazy'
 					className='h-full w-full object-cover object-left'
 				/>
 			</div>

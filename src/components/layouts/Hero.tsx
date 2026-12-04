@@ -90,8 +90,11 @@ const Hero = () => {
 					<span className='absolute inset-0 bg-[linear-gradient(180deg,rgba(250,250,250,0)_62.88%,#FAFAFA_100%),linear-gradient(250.13deg,rgba(255,255,255,0)_19.11%,#FAFAFA_79.15%)]' />
 					<img
 						className='h-[454px] w-full object-cover md:h-full'
-						src='hero-bg.webp'
-						srcSet='hero-bg.webp 1x, hero-bg@2x.webp'
+						src='/hero-bg.webp'
+						srcSet='/hero-bg.webp 1x, /hero-bg@2x.webp 2x'
+						alt='Damaged car being inspected for a collision estimate'
+						width={1206}
+						height={897}
 					/>
 				</div>
 			</section>

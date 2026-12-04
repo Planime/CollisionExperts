@@ -10,6 +10,7 @@
 // import Services from '@components/layouts/services/Services'
 // import Steps from '@components/layouts/steps/Steps'
 // import useLenis from '@hooks/useLenis'
+import usePageMeta from '@hooks/usePageMeta'
 // import gsap from 'gsap'
 // import { ScrollTrigger } from 'gsap/ScrollTrigger'
 // import { useLayoutEffect, useRef } from 'react'
@@ -227,6 +228,13 @@ gsap.registerPlugin(ScrollTrigger)
 function Home() {
 	const heroRef = useRef(null)
 	const nextRef = useRef(null)
+
+	usePageMeta({
+		title: 'Collision Experts | Auto Damage Estimates & Insurance Claim Help in Sacramento',
+		description:
+			'Collision Experts in North Highlands & Sacramento, CA: independent auto damage estimates, supplements, total loss reviews, diminished value and insurance claim handling. Call 916-999-7975.',
+		path: '/'
+	})
 
 	useLenis()
 
