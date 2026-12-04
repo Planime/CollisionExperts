@@ -317,6 +317,13 @@ function Home() {
 					<Banner />
 				</Container>
 				<Container className='my-12'>
+					<section aria-labelledby='service-area-heading' className='mb-10'>
+						<h2 id='service-area-heading' className='text-2xl font-semibold mb-4'>Auto damage assessments in Greater Sacramento</h2>
+						<p className='mb-3'>Visit our North Highlands facility for independent collision estimates, insurance supplements, diminished value assessments, total loss reviews, appraisal clause services and collision repair. We welcome customers from Sacramento, Roseville, Citrus Heights, Rancho Cordova, Folsom, Elk Grove, Rocklin and Antelope.</p>
+						<address className='not-italic mb-3'>6315 Watt Ave #117, North Highlands, CA 95660</address>
+						<a className='text-accent underline' href='https://www.google.com/maps/search/?api=1&query=6315+Watt+Ave+%23117+North+Highlands+CA+95660'>Get directions</a>{' | '}
+						<a className='text-accent underline' href='tel:+19169997975'>Call 916-999-7975</a>
+					</section>
 					<nav aria-label='Explore our services'>
 						<h2 className='text-2xl font-semibold mb-4'>Explore our services</h2>
 						<ul className='grid gap-3 sm:grid-cols-2'>
