@@ -1,0 +1,146 @@
+[
+  {
+    "slug": "insurance-underestimates-car-damage",
+    "title": "What to Do When Insurance Underestimates Car Damage",
+    "description": "How to document missing collision repair costs and request an insurance supplement.",
+    "related": [
+      "collision-estimates",
+      "insurance-supplements"
+    ],
+    "sections": [
+      {
+        "heading": "Compare the estimate",
+        "body": "Request the itemized estimate and photographs. Check the vehicle configuration, damaged panels, labor operations and parts selection against the actual vehicle. A difference in price alone does not establish that an operation is necessary."
+      },
+      {
+        "heading": "Document missing operations",
+        "body": "An independent inspection may identify damage behind panels, broken mounting points or required procedures. Ask for an itemized explanation supported by photographs, measurements and vehicle-specific repair information."
+      },
+      {
+        "heading": "Submit a supplement",
+        "body": "Provide the original estimate, claim number and new documentation to the insurer. Ask for a written explanation of disputed items and whether reinspection is needed. Keep records of authorizations and correspondence."
+      }
+    ],
+    "source": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/01-auto/hadaccident.cfm"
+  },
+  {
+    "slug": "dispute-total-loss-california",
+    "title": "How to Dispute a Total Loss Valuation in California",
+    "description": "Review comparable vehicles and valuation report errors before challenging a total loss offer.",
+    "related": [
+      "total-loss",
+      "appraisal-clause"
+    ],
+    "sections": [
+      {
+        "heading": "Request the valuation report",
+        "body": "Check the VIN, trim, mileage, options and condition. Separate the vehicle valuation from deductible, salvage and loan balance calculations."
+      },
+      {
+        "heading": "Build a comparable vehicle file",
+        "body": "Collect listings for vehicles with similar equipment, mileage and condition. Record listing dates, dealer details and differences. Asking prices are evidence to evaluate, not automatic proof of market value."
+      },
+      {
+        "heading": "Request a review",
+        "body": "Explain specific discrepancies in writing and attach supporting records. Review the policy for appraisal options. The California Department of Insurance consumer guide explains total loss settlement principles."
+      }
+    ],
+    "source": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/01-auto/hadaccident.cfm"
+  },
+  {
+    "slug": "diminished-value-california",
+    "title": "How to Evaluate a Diminished Value Claim in California",
+    "description": "Understand accident-related market value loss and the evidence needed for a diminished value assessment.",
+    "related": [
+      "diminished-value"
+    ],
+    "sections": [
+      {
+        "heading": "Understand the loss",
+        "body": "A repaired vehicle may sell for less because of its accident history. The amount depends on the vehicle, prior history, severity of damage and market evidence. It is not automatically a fixed percentage."
+      },
+      {
+        "heading": "Gather evidence",
+        "body": "Keep pre-loss condition records, repair invoices, photographs, mileage and vehicle history reports. Compare relevant market evidence and distinguish accident-related loss from ordinary depreciation."
+      },
+      {
+        "heading": "Check eligibility",
+        "body": "Claims against another driver and claims under your own policy can involve different requirements. Review liability, coverage and any release before deciding how to proceed. Seek legal advice for disputed entitlement."
+      }
+    ],
+    "source": null
+  },
+  {
+    "slug": "auto-insurance-appraisal-clause",
+    "title": "How the Auto Insurance Appraisal Clause Works",
+    "description": "Understand the policy-based process for resolving disputes over the amount of vehicle loss.",
+    "related": [
+      "appraisal-clause",
+      "total-loss"
+    ],
+    "sections": [
+      {
+        "heading": "Read your policy",
+        "body": "Find the appraisal provision and any endorsements. Check whether the dispute qualifies, how notice must be delivered and any applicable deadlines."
+      },
+      {
+        "heading": "Prepare the evidence",
+        "body": "Gather the insurer report, vehicle details and comparable market evidence or repair documentation. Appraisal commonly addresses the amount of loss rather than coverage."
+      },
+      {
+        "heading": "Understand the process",
+        "body": "Many clauses provide for each party to select an appraiser and for an umpire to resolve disagreements. Selection rules, expenses and the effect of an award depend on the actual wording. Ask for a scope and fee quote before engaging an appraiser."
+      }
+    ],
+    "source": null
+  },
+  {
+    "slug": "photo-estimates-hidden-damage",
+    "title": "Why Insurance Photo Estimates Can Miss Hidden Damage",
+    "description": "Learn why collision damage may require physical inspection, measurements and authorized teardown.",
+    "related": [
+      "vehicle-inspections",
+      "collision-estimates",
+      "insurance-supplements"
+    ],
+    "sections": [
+      {
+        "heading": "What photos cannot show",
+        "body": "Exterior images can miss damaged reinforcements, brackets, wiring or components behind a bumper cover. The absence of visible damage does not establish that underlying components are intact."
+      },
+      {
+        "heading": "Inspect the vehicle",
+        "body": "Depending on impact and vehicle design, a qualified inspection may involve alignment checks, structural measurements, diagnostic scans or disassembly. Confirm authorization and costs before teardown."
+      },
+      {
+        "heading": "Document findings",
+        "body": "Record the location and extent of damage and identify relevant repair procedures. A supplement can communicate additional findings to the insurer. If roadworthiness is uncertain, arrange safe transport rather than driving."
+      }
+    ],
+    "source": null
+  },
+  {
+    "slug": "choose-body-shop-california",
+    "title": "Can You Choose Your Own Body Shop in California?",
+    "description": "Understand California repair shop choice and how to compare collision repair options.",
+    "related": [
+      "collision-repair",
+      "collision-estimates"
+    ],
+    "sections": [
+      {
+        "heading": "Your choice of repair facility",
+        "body": "California Insurance Code section 758.5 prohibits an insurer from requiring repairs at a particular shop. The California Department of Insurance explains the conditions for insurer recommendations."
+      },
+      {
+        "heading": "Compare the scope",
+        "body": "Ask for an itemized estimate, parts information, repair procedures and a clear explanation of how additional damage will be handled. Compare the actual work rather than only the total price."
+      },
+      {
+        "heading": "Before authorizing repairs",
+        "body": "Discuss coverage, deductible, storage, teardown and potential out-of-pocket costs. Shop choice does not mean every requested charge is automatically covered. Keep the estimate and authorization records."
+      }
+    ],
+    "source": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/01-auto/hadaccident.cfm"
+  }
+]
