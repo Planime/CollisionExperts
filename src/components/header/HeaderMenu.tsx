@@ -5,7 +5,6 @@ import { useBreakpoint } from '@hooks/useBreakpoint'
 import { useOutsideClick } from '@hooks/useOutsideClick'
 import { useScrollStore } from '@store/scroll.store'
 import clsx from 'clsx'
-import { AnimatePresence, motion } from 'framer-motion'
 import { useRef, useState } from 'react'
 
 const HeaderMenu = () => {
@@ -126,9 +125,9 @@ const HeaderMenu = () => {
 									</span>
 
 									{/* SUBMENU */}
-									<AnimatePresence>
+									
 										{item.submenu && isActive && (
-											<motion.ul
+											<ul
 												initial={{ opacity: 0, y: -10 }}
 												animate={{ opacity: 1, y: 0 }}
 												exit={{ opacity: 0, y: -10 }}
@@ -157,9 +156,9 @@ const HeaderMenu = () => {
 														{t(sub.title)}
 													</li>
 												))}
-											</motion.ul>
+											</ul>
 										)}
-									</AnimatePresence>
+									
 								</li>
 							)
 						})}
