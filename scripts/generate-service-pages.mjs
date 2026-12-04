@@ -122,7 +122,27 @@ for(const page of brandPages){
 }
 
 
-const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['/', '/privacy/', '/about-us/', '/case-studies/',...resourcePages.map(p=>'/'+p.path+'/'),...brandPages.map(p=>'/'+p.path+'/'),...services.map(s=>'/'+s.slug+'/')].map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>\n'
+
+const locales=JSON.parse(await readFile('src/content/locales.json','utf8'))
+const alternates=[['en','/'],['ru','/ru/'],['uk','/uk/'],['x-default','/']].map(([lang,path])=>'<link rel="alternate" hreflang="'+lang+'" href="'+origin+path+'">').join('')
+const languageNav='<nav aria-label="Languages"><a href="/" lang="en" hreflang="en">English</a> | <a href="/ru/" lang="ru" hreflang="ru">Русский</a> | <a href="/uk/" lang="uk" hreflang="uk">Українська</a></nav>'
+for(const l of locales){
+ const url=origin+'/'+l.lang+'/'
+ const title=l.title+' | Collision Experts'
+ let html=aboutHtml.replace(/<html\b[^>]*>/,()=>'<html lang="'+l.lang+'">').replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(title)+'</title>')
+ for(const [key,value] of [['description',l.description],['og:title',title],['og:description',l.description],['og:url',url],['twitter:title',title],['twitter:description',l.description]]){
+  html=html.replace(new RegExp('<meta\\s+(?:name|property)="'+key+'"\\s+content="[^"]*"\\s*/?>'),()=>'<meta '+((key==='description'||key.startsWith('twitter:'))?'name':'property')+'="'+key+'" content="'+esc(value)+'">')
+ }
+ const schema={'@context':'https://schema.org','@type':'WebPage','@id':url+'#page',url,name:l.title,description:l.description,inLanguage:l.lang,publisher:{'@id':origin+'/#business'}}
+ html=html.replace(/<link rel="canonical"[^>]*>/,()=>'<link rel="canonical" href="'+url+'">'+alternates).replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(tag,raw)=>JSON.parse(raw)['@graph']?.some(item=>item['@type']==='AboutPage')?'<script type="application/ld+json">'+json(schema)+'</script>':tag).replace(/<meta\s+property="og:locale"[^>]*>/g,'').replace('</head>',()=>'<meta property="og:locale" content="'+(l.lang==='ru'?'ru_RU':'uk_UA')+'"></head>')
+ const body='<header><a href="/"><img src="/logo.png" alt="Collision Experts"></a>'+languageNav+'<a href="tel:+19169997975">916-999-7975</a></header><main><h1>'+esc(l.title)+'</h1><p>'+esc(l.description)+'</p><a class="cta" href="tel:+19169997975">'+esc(l.call)+'</a><a class="cta" href="mailto:collisionexperts.claims@gmail.com">'+esc(l.email)+'</a><section><h2>'+esc(l.servicesHeading)+'</h2><ul>'+l.services.map(s=>'<li>'+esc(s.body)+' <a lang="en" hreflang="en" href="/'+s.slug+'/">EN</a></li>').join('')+'</ul></section><section><h2>'+esc(l.faqHeading)+'</h2>'+l.faq.map(([q,a])=>'<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>').join('')+'</section><section><h2>'+esc(l.contact)+'</h2><p>'+esc(l.note)+'</p><address>6315 Watt Ave #117, North Highlands, CA 95660</address><p><a href="tel:+19169997975">916-999-7975</a> | <a href="mailto:collisionexperts.claims@gmail.com">collisionexperts.claims@gmail.com</a></p></section></main><footer>'+languageNav+' | <a href="/privacy/" hreflang="en">'+esc(l.privacy)+'</a></footer>'
+ html=html.replace(aboutBody,()=>body)
+ if(!html.includes(body)||!html.includes('href="'+url+'"')||!html.includes('<html lang="'+l.lang+'">')||!html.includes(alternates))throw new Error('Incomplete locale: '+l.lang)
+ await mkdir(join('dist',l.lang),{recursive:true})
+ await writeFile(join('dist',l.lang,'index.html'),html)
+}
+
+const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['/', '/privacy/', '/about-us/', '/case-studies/',...locales.map(l=>'/'+l.lang+'/'),...resourcePages.map(p=>'/'+p.path+'/'),...brandPages.map(p=>'/'+p.path+'/'),...services.map(s=>'/'+s.slug+'/')].map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>\n'
 await writeFile('dist/sitemap.xml',sitemap)
 console.log('Generated '+services.length+' static service pages and sitemap.')
 
@@ -134,11 +154,12 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  const root = '<div id="root"></div>'
  if (!template.includes(root)) throw new Error('Missing React root in built HTML')
  const homepage = template.replace(root,()=>'<div id="root">'+home+'</div>').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'')
- await writeFile('dist/index.html',homepage)
+ await writeFile('dist/index.html',homepage.replace('</head>',()=>alternates+'</head>'))
  const overview = '# Collision Experts\n\n> Independent vehicle damage estimates and collision repair in Greater Sacramento, California.\n\n6315 Watt Ave #117, North Highlands, CA 95660. Phone: 916-999-7975. Email: collisionexperts.claims@gmail.com. Customer service in English, Russian and Ukrainian.\n\n## Services\n\n'+services.map(s=>'- ['+s.title+']('+origin+'/'+s.slug+'/): '+s.intro).join('\n')+'\n\n- [About Us]('+aboutUrl+'): '+about.description+'\n- [Case Studies]('+casesUrl+')\n- [Homepage]('+origin+'/)\n'
  const extendedOverview=overview+'\n## Resources\n- [Resources]('+resourcesUrl+')\n'+articles.map(a=>'- ['+a.title+']('+resourcesUrl+a.slug+'/): '+a.description).join('\n')+'\n\n## Vehicle brands\n- [Vehicle Brands]('+brandsUrl+')\n'+brands.map(b=>'- ['+b.name+']('+brandsUrl+b.slug+'/)').join('\n')+'\n'
- await writeFile('dist/llms.txt',extendedOverview)
- await writeFile('dist/llms-full.txt',extendedOverview+'\n## Vehicle brand considerations\n'+brands.map(b=>'\n### '+b.name+'\n'+b.models+'\n'+b.inspection+'\n'+b.valuation).join('\n')+'\n## About Collision Experts\n'+about.sections.map(s=>'\n### '+s.heading+'\n'+s.body).join('\n')+'\n## Service details\n'+services.map(s=>'\n### '+s.title+'\n'+s.scope+'\n'+s.prepare+'\n'+s.process.join('\n')+'\n'+s.question+'\n'+s.answer+'\n'+s.faq.map(item=>item.q+'\n'+item.a).join('\n')).join('\n')+'\n## Claim questions\n'+guidance.faq.map(item=>'\n### '+item.q+'\n'+item.a).join('\n')+'\n## Case study\n'+guidance.story.body+'\n\n## Educational guides\n'+articles.map(a=>'\n### '+a.title+'\n'+a.sections.map(s=>s.heading+'\n'+s.body).join('\n')+(a.source?'\nSource: '+a.source:'')).join('\n')+'\n')
+ const multilingualOverview=extendedOverview+'\n## Languages\n'+locales.map(l=>'- ['+l.label+']('+origin+'/'+l.lang+'/): '+l.description).join('\n')+'\n'
+ await writeFile('dist/llms.txt',multilingualOverview)
+ await writeFile('dist/llms-full.txt',multilingualOverview+'\n## Multilingual services\n'+locales.map(l=>'\n### '+l.label+'\n'+l.description+'\n'+l.services.map(s=>s.body).join('\n')+'\n'+l.faq.map(([q,a])=>q+'\n'+a).join('\n')+'\n'+l.note).join('\n')+'\n## Vehicle brand considerations\n'+brands.map(b=>'\n### '+b.name+'\n'+b.models+'\n'+b.inspection+'\n'+b.valuation).join('\n')+'\n## About Collision Experts\n'+about.sections.map(s=>'\n### '+s.heading+'\n'+s.body).join('\n')+'\n## Service details\n'+services.map(s=>'\n### '+s.title+'\n'+s.scope+'\n'+s.prepare+'\n'+s.process.join('\n')+'\n'+s.question+'\n'+s.answer+'\n'+s.faq.map(item=>item.q+'\n'+item.a).join('\n')).join('\n')+'\n## Claim questions\n'+guidance.faq.map(item=>'\n### '+item.q+'\n'+item.a).join('\n')+'\n## Case study\n'+guidance.story.body+'\n\n## Educational guides\n'+articles.map(a=>'\n### '+a.title+'\n'+a.sections.map(s=>s.heading+'\n'+s.body).join('\n')+(a.source?'\nSource: '+a.source:'')).join('\n')+'\n')
  // Render the existing privacy policy as HTML without duplicating its text.
  const privacySource = await readFile('src/screens/Privacy.tsx','utf8')
  const privacyMatch = privacySource.match(/return\s*\(\s*(<div[\s\S]*?<\/div>)\s*\)/)
@@ -152,7 +173,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  }
  await mkdir('dist/privacy',{recursive:true})
  await writeFile('dist/privacy/index.html',privacy)
- for (const path of ['index.html','privacy/index.html','about-us/index.html','case-studies/index.html',...resourcePages.map(p=>p.path+'/index.html'),...brandPages.map(p=>p.path+'/index.html'),...services.map(s=>s.slug+'/index.html')]) {
+ for (const path of ['index.html','privacy/index.html','about-us/index.html','case-studies/index.html',...locales.map(l=>l.lang+'/index.html'),...resourcePages.map(p=>p.path+'/index.html'),...brandPages.map(p=>p.path+'/index.html'),...services.map(s=>s.slug+'/index.html')]) {
  const page=await readFile(join('dist',path),'utf8')
  if (!/<h1[\s>]/.test(page)||!/<link rel="canonical"/.test(page)) throw new Error('Missing crawler content: '+path)
  }
