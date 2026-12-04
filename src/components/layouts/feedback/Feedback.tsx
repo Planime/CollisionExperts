@@ -1,3 +1,4 @@
+import { useTranslation } from '@hooks/useTranslation'
 import Container from '@components/container/Container'
 import Heading from '@components/heading/Heading'
 import { Button } from '@components/ui/button/Button'
@@ -23,6 +24,7 @@ const placeId = 'ChIJ_2qwTGPZmoARvSGLq6JmJN0'
 const apiKey = 'AIzaSyAurRtrcdHw_uKBh8eispUA3B57D0lLLAw'
 
 const Feedback = () => {
+ const {t} = useTranslation()
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	const [reviews, setReviews] = useState<any[]>([])
 
@@ -84,7 +86,7 @@ const Feedback = () => {
 		<section className='bg-white py-20 md:py-24 lg:py-28'>
 			<Container>
 				<div className='mb-6 items-center justify-between gap-4 md:mb-8 md:flex lg:mb-10'>
-					<Heading className='max-md:text-center'>Feedbacks</Heading>
+					<Heading className='max-md:text-center'>{t("Feedbacks")}</Heading>
 
 					 <a
                              href="https://maps.app.goo.gl/RAbmyLP1sFEEfxdMA"
@@ -93,7 +95,7 @@ const Feedback = () => {
                              className="max-md:hidden"
                          >
                              <Button variant='light' size='md'>
-                                 more reviews
+                                 {t("more reviews")}
                              </Button>
                          </a>
 				</div>
