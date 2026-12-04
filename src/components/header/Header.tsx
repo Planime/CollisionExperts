@@ -29,7 +29,7 @@ const Header = () => {
 					{/* RIGHT SIDE BUTTONS */}
 					<div className="ml-auto flex items-center gap-2">
 
-						<span className="hidden xl:inline text-xs font-medium whitespace-nowrap" aria-label="We speak English, Russian and Ukrainian">EN · <span lang="ru">RU</span> · <span lang="uk">UA</span></span>
+						<nav className="hidden xl:flex gap-2 text-xs font-medium whitespace-nowrap" aria-label="Languages"><a href="/" lang="en" aria-current="page">EN</a><a href="/ru/" lang="ru" hrefLang="ru">RU</a><a href="/uk/" lang="uk" hrefLang="uk">UA</a></nav>
 						{/* CONTACT US (icon only on mobile) */}
 						<button
 							type="button"
