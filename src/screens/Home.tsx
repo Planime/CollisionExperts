@@ -72,7 +72,7 @@ function Home() {
                         <h2 id='case-study-heading' className='text-2xl font-semibold mb-4'>{t('Case study:')} {t(guidance.story.title)}</h2>
                         <p>{t(guidance.story.body)}</p>
                         <p className='mt-3'><a className='text-accent underline' href='/case-studies/'>{t("View our case studies")}</a></p>
-                        <p className='mt-3'><a className='text-accent underline' href='/total-loss/'>{t("Total loss valuations")}</a>{' | '}<a className='text-accent underline' href='/appraisal-clause/'>{t("Appraisal clause services")}</a></p>
+                        <p className='mt-3'><a className='text-accent underline' href={(lang === 'en' ? '' : '/'+lang) + '/total-loss/'}>{t("Total loss valuations")}</a>{' | '}<a className='text-accent underline' href={(lang === 'en' ? '' : '/'+lang) + '/appraisal-clause/'}>{t("Appraisal clause services")}</a></p>
                     </section>
                 </Container>
 				</div>
@@ -99,14 +99,14 @@ function Home() {
 					<nav aria-label='Explore our services'>
 						<h2 className='text-2xl font-semibold mb-4'>{t("Explore our services")}</h2>
 						<ul className='grid gap-3 sm:grid-cols-2'>
-							<li><a className='text-accent underline' href='/collision-estimates/'>{t("Collision Damage Estimates")}</a></li>
-							<li><a className='text-accent underline' href='/insurance-supplements/'>{t("Insurance Supplement Estimates")}</a></li>
-							<li><a className='text-accent underline' href='/diminished-value/'>{t("Diminished Value")}</a></li>
-							<li><a className='text-accent underline' href='/total-loss/'>{t("Total Loss Valuations")}</a></li>
-							<li><a className='text-accent underline' href='/appraisal-clause/'>{t("Appraisal Clause")}</a></li>
-							<li><a className='text-accent underline' href='/vehicle-inspections/'>{t("Post-Accident Inspections")}</a></li>
-							<li><a className='text-accent underline' href='/collision-repair/'>{t("Collision Repair")}</a></li>
-							<li><a className='text-accent underline' href='/truck-estimates/'>{t("Commercial Truck Estimates")}</a></li>
+							<li><a className='text-accent underline' href={(lang === 'en' ? '' : '/'+lang) + '/collision-estimates/'}>{t("Collision Damage Estimates")}</a></li>
+							<li><a className='text-accent underline' href={(lang === 'en' ? '' : '/'+lang) + '/insurance-supplements/'}>{t("Insurance Supplement Estimates")}</a></li>
+							<li><a className='text-accent underline' href={(lang === 'en' ? '' : '/'+lang) + '/diminished-value/'}>{t("Diminished Value")}</a></li>
+							<li><a className='text-accent underline' href={(lang === 'en' ? '' : '/'+lang) + '/total-loss/'}>{t("Total Loss Valuations")}</a></li>
+							<li><a className='text-accent underline' href={(lang === 'en' ? '' : '/'+lang) + '/appraisal-clause/'}>{t("Appraisal Clause")}</a></li>
+							<li><a className='text-accent underline' href={(lang === 'en' ? '' : '/'+lang) + '/vehicle-inspections/'}>{t("Post-Accident Inspections")}</a></li>
+							<li><a className='text-accent underline' href={(lang === 'en' ? '' : '/'+lang) + '/collision-repair/'}>{t("Collision Repair")}</a></li>
+							<li><a className='text-accent underline' href={(lang === 'en' ? '' : '/'+lang) + '/truck-estimates/'}>{t("Commercial Truck Estimates")}</a></li>
 						</ul>
 					</nav>
 				</Container>
