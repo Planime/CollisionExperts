@@ -33,6 +33,7 @@ const Footer = () => {
 							<div className='ml-auto flex items-center gap-3 md:ml-0'>
 								<a
 									href='https://www.instagram.com/collision_experts_/'
+								aria-label='Collision Experts on Instagram'
 									target='_blank'
 									rel='noopener noreferrer'
 								>
@@ -41,6 +42,7 @@ const Footer = () => {
 
 								<a
 									href='https://www.facebook.com/profile.php?id=61577860139495'
+								aria-label='Collision Experts on Facebook'
 									target='_blank'
 									rel='noopener noreferrer'
 								>
