@@ -31,11 +31,11 @@ const Banner = () => {
 
 			<div className='top-0 right-0 h-[396px] w-full md:absolute md:h-full md:w-3/4 lg:w-1/2'>
 				<img
-					src={isMobile ? 'banner-mobile.webp' : 'banner.webp'}
+					src={isMobile ? '/banner-mobile.webp' : '/banner.webp'}
 					srcSet={
 						isMobile
-							? 'banner-mobile.webp 1x, banner-mobile@2x.webp 2x'
-							: 'banner.webp 1x, banner@2x.webp 2x'
+							? '/banner-mobile.webp 1x, /banner-mobile@2x.webp 2x'
+							: '/banner.webp 1x, /banner@2x.webp 2x'
 					}
 					alt='Collision Experts free vehicle damage estimate'
 					loading='lazy'
