@@ -1,13 +1,14 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Home from '@screens/Home'
-import Privacy from '@screens/Privacy'
+import { lazy, Suspense } from 'react'
+const Privacy = lazy(() => import('@screens/Privacy'))
 
 function App() {
 	return (
 		<BrowserRouter>
 			<Routes>
 				<Route path="/" element={<Home />} />
-				<Route path="/privacy" element={<Privacy />} />
+				<Route path="/privacy" element={<Suspense fallback={<p role="status">Loading privacy policy...</p>}><Privacy /></Suspense>} />
 			</Routes>
 		</BrowserRouter>
 	)
