@@ -14,12 +14,13 @@ for (const s of services) {
  const description = s.intro
  const schema = {'@context':'https://schema.org','@type':'Service',name:s.title,description,url,provider:{'@id':origin+'/#business'},areaServed:{'@type':'City',name:'Sacramento'}}
  let html = template.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(title)+'</title>')
- for (const [key,value] of [['description',description],['og:title',title],['og:description',description],['og:url',url]]) {
-  html=html.replace(new RegExp('<meta\\s+(?:name|property)="'+key+'"\\s+content="[^"]*"\\s*/?>'),()=>'<meta '+(key==='description'?'name':'property')+'="'+key+'" content="'+esc(value)+'">')
+ for (const [key,value] of [['description',description],['og:title',title],['og:description',description],['og:url',url],['twitter:title',title],['twitter:description',description]]) {
+  html=html.replace(new RegExp('<meta\\s+(?:name|property)="'+key+'"\\s+content="[^"]*"\\s*/?>'),()=>'<meta '+((key==='description'||key.startsWith('twitter:'))?'name':'property')+'="'+key+'" content="'+esc(value)+'">')
  }
  html=html.replace(/<link rel="canonical"[^>]*>/,()=>'<link rel="canonical" href="'+url+'">')
  // Service pages are fully static, so do not load the homepage React entry.
  html=html.replace(/<script\b[^>]*type="module"[^>]*>[\s\S]*?<\/script>/g,'').replace(/<link\b[^>]*rel="modulepreload"[^>]*>/g,'').replace(/<link\b[^>]*rel="stylesheet"[^>]*href="[^"]*\/assets\/[^"]*"[^>]*>/g,'')
+ html=html.replace(/<link[^>]*rel="preload"[^>]*as="image"[^>]*>/g,'').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'')
  html=html.replace('</head>',()=>'<style>'+css+'</style><script type="application/ld+json">'+json(schema)+'</script></head>')
  const body='<header><a href="/"><img src="/logo.png" alt="Collision Experts"></a><a href="tel:+19169997975">916-999-7975</a></header><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / '+esc(s.title)+'</nav><h1>'+esc(s.title)+' in Sacramento</h1><p>'+esc(s.intro)+'</p><a class="cta" href="/#contact">Request a consultation</a><a class="cta" href="tel:+19169997975">Call Collision Experts</a><section><h2>How we can help</h2><p>'+esc(s.scope)+'</p><h2>What to prepare</h2><p>'+esc(s.prepare)+'</p><h2>Frequently asked question</h2><h3>'+esc(s.question)+'</h3><p>'+esc(s.answer)+'</p></section><section><h2>Serving the Sacramento area</h2><p>Collision Experts is located at 6315 Watt Ave #117, North Highlands, CA 95660. Contact us to discuss your vehicle and service needs.</p><nav aria-label="Related services"><h2>Explore our services</h2><ul>'+links+'</ul></nav></section></main><footer><a href="/">Collision Experts</a> | <a href="/privacy/">Privacy policy</a></footer>'
  html=html.replace('<div id="root"></div>',()=>body)
