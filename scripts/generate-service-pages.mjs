@@ -155,6 +155,13 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  if (!template.includes(root)) throw new Error('Missing React root in built HTML')
  const homepage = template.replace(root,()=>'<div id="root">'+home+'</div>').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'')
  await writeFile('dist/index.html',homepage.replace('</head>',()=>alternates+'</head>'))
+ for (const l of locales) {
+  const path = '/'+l.lang+'/'
+  const localized = renderHome(path)
+  let page = template.replace(root,()=>'<div id="root">'+localized+'</div>').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'').replace('<html lang="en">','<html lang="'+l.lang+'">').replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(l.title)+' | Collision Experts</title>').replace(/<link rel="canonical"[^>]*>/,()=>'<link rel="canonical" href="'+origin+path+'">'+alternates)
+  page = page.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,()=>'<meta name="description" content="'+esc(l.description)+'">')
+  await writeFile('dist'+path+'index.html',page)
+ }
  const overview = '# Collision Experts\n\n> Independent vehicle damage estimates and collision repair in Greater Sacramento, California.\n\n6315 Watt Ave #117, North Highlands, CA 95660. Phone: 916-999-7975. Email: collisionexperts.claims@gmail.com. Customer service in English, Russian and Ukrainian.\n\n## Services\n\n'+services.map(s=>'- ['+s.title+']('+origin+'/'+s.slug+'/): '+s.intro).join('\n')+'\n\n- [About Us]('+aboutUrl+'): '+about.description+'\n- [Case Studies]('+casesUrl+')\n- [Homepage]('+origin+'/)\n'
  const extendedOverview=overview+'\n## Resources\n- [Resources]('+resourcesUrl+')\n'+articles.map(a=>'- ['+a.title+']('+resourcesUrl+a.slug+'/): '+a.description).join('\n')+'\n\n## Vehicle brands\n- [Vehicle Brands]('+brandsUrl+')\n'+brands.map(b=>'- ['+b.name+']('+brandsUrl+b.slug+'/)').join('\n')+'\n'
  const multilingualOverview=extendedOverview+'\n## Languages\n'+locales.map(l=>'- ['+l.label+']('+origin+'/'+l.lang+'/): '+l.description).join('\n')+'\n'
