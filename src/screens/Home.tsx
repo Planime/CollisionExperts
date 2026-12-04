@@ -133,6 +133,7 @@ function Home() {
 						<a className='text-accent underline' href='tel:+19169997975'>Call 916-999-7975</a>
 					</section>
 					<p className='mb-6'><a className='text-accent underline' href='/about-us/'>About Collision Experts</a> - learn about our independent assessments and repair facility.</p>
+					<p className='mb-6'><a className='text-accent underline' href='/resources/'>Vehicle insurance claim guides</a> - practical information about estimates and valuation disputes.</p>
 					<nav aria-label='Explore our services'>
 						<h2 className='text-2xl font-semibold mb-4'>Explore our services</h2>
 						<ul className='grid gap-3 sm:grid-cols-2'>
