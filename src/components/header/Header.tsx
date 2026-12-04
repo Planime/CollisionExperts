@@ -14,7 +14,7 @@ const Header = () => {
 	}
 
 	return (
-		<header className="fixed top-0 left-0 z-10 w-full px-2 md:px-[52px] bg-white">
+		<header className="fixed top-0 left-0 z-50 isolate w-full px-2 md:px-[52px] bg-white opacity-100">
 			<Container>
 				<div className="relative z-1 flex h-14 items-center gap-3 py-1.5 md:h-20 md:gap-8 md:py-3">
 
