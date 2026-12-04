@@ -6,7 +6,29 @@
     "scope": "We review damaged panels, structural components, parts, labor operations and applicable repair procedures. An inspection or teardown may reveal damage that was not apparent initially.",
     "prepare": "Bring your vehicle information, accident photos and any existing insurance estimate.",
     "question": "Can an estimate change after teardown?",
-    "answer": "Yes. Hidden damage and additional required operations may justify a revised estimate."
+    "answer": "Yes. Hidden damage and additional required operations may justify a revised estimate.",
+    "seoTitle": "Independent Collision Estimates in Sacramento",
+    "description": "Get a documented collision damage estimate in Sacramento, including parts, labor and hidden damage review. Contact Collision Experts in North Highlands.",
+    "process": [
+      "Compare the insurer's estimate against the actual damage and vehicle configuration.",
+      "Document affected parts, repair versus replacement considerations, labor operations and applicable manufacturer procedures.",
+      "Review whether disassembly, measurements, scans or calibrations are necessary for the specific vehicle."
+    ],
+    "faq": [
+      {
+        "q": "What if the insurance estimate was written from photos?",
+        "a": "A photo estimate can be a starting point, but it may omit damage behind exterior panels. A physical inspection can establish whether further documentation is needed."
+      },
+      {
+        "q": "Can I request an estimate without authorizing repairs?",
+        "a": "Yes, contact us to arrange the scope and price of a standalone assessment. Repair authorization is separate."
+      }
+    ],
+    "related": [
+      "vehicle-inspections",
+      "insurance-supplements",
+      "collision-repair"
+    ]
   },
   {
     "slug": "insurance-supplements",
@@ -15,7 +37,29 @@
     "scope": "We compare the initial estimate with inspection findings, repair procedures, parts requirements and supporting photographs to prepare a documented supplement.",
     "prepare": "Provide the original estimate, claim information and any teardown photographs.",
     "question": "Does a supplement guarantee additional payment?",
-    "answer": "No. The insurer reviews the documentation and determines its coverage position."
+    "answer": "No. The insurer reviews the documentation and determines its coverage position.",
+    "seoTitle": "Insurance Supplement Estimates in Sacramento",
+    "description": "Missing repair operations or hidden damage in your insurance estimate? Collision Experts prepares documented supplement estimates in Sacramento.",
+    "process": [
+      "Identify differences between the original estimate and inspection findings.",
+      "Organize photographs, parts information and applicable repair procedure references to support additional operations.",
+      "Prepare an itemized supplement for insurer review; additional findings may require further revisions."
+    ],
+    "faq": [
+      {
+        "q": "When is a supplement needed?",
+        "a": "When new damage or necessary repair operations are identified after the original estimate, a supplement can document the difference."
+      },
+      {
+        "q": "What if the insurer disagrees?",
+        "a": "Ask for the specific reason and compare it with the supporting evidence. Payment depends on coverage and the insurer's review."
+      }
+    ],
+    "related": [
+      "collision-estimates",
+      "vehicle-inspections",
+      "collision-repair"
+    ]
   },
   {
     "slug": "diminished-value",
@@ -24,7 +68,29 @@
     "scope": "We examine vehicle history, mileage, condition, damage severity and relevant market evidence to assess the potential loss in value.",
     "prepare": "Bring the repair estimate, final repair invoice, vehicle history and mileage.",
     "question": "Can every repaired vehicle qualify?",
-    "answer": "No. The amount and eligibility depend on the facts, market evidence and applicable claim rules."
+    "answer": "No. The amount and eligibility depend on the facts, market evidence and applicable claim rules.",
+    "seoTitle": "Diminished Value Appraisals in Sacramento",
+    "description": "Explore accident-related loss in vehicle market value with a diminished value assessment from Collision Experts in Sacramento, California.",
+    "process": [
+      "Review pre-accident condition, mileage, trim and prior damage history.",
+      "Evaluate the nature and severity of the collision and available repair documentation.",
+      "Consider relevant market evidence rather than relying solely on a fixed percentage formula."
+    ],
+    "faq": [
+      {
+        "q": "Does a repaired car always lose value?",
+        "a": "Not necessarily. Market impact varies with the vehicle, accident history and quality of repairs."
+      },
+      {
+        "q": "Can I claim diminished value from my own insurer?",
+        "a": "Eligibility depends on the policy, applicable law and claim circumstances. First-party and third-party claims can differ."
+      }
+    ],
+    "related": [
+      "total-loss",
+      "vehicle-inspections",
+      "collision-estimates"
+    ]
   },
   {
     "slug": "total-loss",
@@ -33,7 +99,29 @@
     "scope": "We review comparable vehicles, trim, options, mileage, condition and adjustments in the insurer's valuation report to identify supported differences.",
     "prepare": "Provide the insurer's valuation report, VIN, mileage and records of options or condition.",
     "question": "Can I challenge an insurer's valuation?",
-    "answer": "You can request a review supported by relevant evidence. Available dispute procedures depend on the policy and claim."
+    "answer": "You can request a review supported by relevant evidence. Available dispute procedures depend on the policy and claim.",
+    "seoTitle": "Total Loss Car Appraisal in Sacramento",
+    "description": "Review an insurance total loss offer, comparable vehicles, options and mileage with Collision Experts in Sacramento, California.",
+    "process": [
+      "Check the valuation report for correct VIN, trim, equipment, mileage and condition.",
+      "Review comparable vehicles for relevance and examine unsupported or inconsistent adjustments.",
+      "Prepare evidence of the vehicle's pre-loss market value and discuss available dispute options."
+    ],
+    "faq": [
+      {
+        "q": "Is the insurance company's first offer final?",
+        "a": "Not necessarily. You can request the valuation report and submit evidence of errors or relevant comparable vehicles."
+      },
+      {
+        "q": "Does my loan balance determine vehicle value?",
+        "a": "No. The loan balance and market value are different; any gap coverage is a separate issue."
+      }
+    ],
+    "related": [
+      "appraisal-clause",
+      "diminished-value",
+      "collision-estimates"
+    ]
   },
   {
     "slug": "appraisal-clause",
@@ -42,7 +130,29 @@
     "scope": "We review the valuation dispute and available market evidence and can discuss independent appraisal services where the policy permits them.",
     "prepare": "Provide the policy's appraisal provision, valuation report and claim correspondence.",
     "question": "Does appraisal resolve coverage disputes?",
-    "answer": "Typically appraisal addresses the amount of loss, not coverage. The policy language controls the process."
+    "answer": "Typically appraisal addresses the amount of loss, not coverage. The policy language controls the process.",
+    "seoTitle": "Auto Insurance Appraisal Clause in Sacramento",
+    "description": "Disagree with your insurer's vehicle valuation? Explore independent auto appraisal clause services with Collision Experts in Sacramento.",
+    "process": [
+      "Review the policy provision for deadlines, appointment requirements and scope.",
+      "Analyze the disputed amount and organize relevant valuation or damage evidence.",
+      "Where applicable, discuss the independent appraiser process and potential umpire involvement under the policy."
+    ],
+    "faq": [
+      {
+        "q": "Who pays for the appraisers?",
+        "a": "The policy controls costs. Many provisions require each party to pay its own appraiser and share umpire expenses."
+      },
+      {
+        "q": "Can I invoke appraisal on another driver's policy?",
+        "a": "An appraisal clause is generally a contractual right under one's own policy. Review the applicable policy and claim circumstances."
+      }
+    ],
+    "related": [
+      "total-loss",
+      "collision-estimates",
+      "insurance-supplements"
+    ]
   },
   {
     "slug": "vehicle-inspections",
@@ -51,7 +161,29 @@
     "scope": "Depending on the vehicle and agreed scope, inspection may include teardown, structural measurements and review of affected systems and repair requirements.",
     "prepare": "Bring accident details, photographs and any existing estimate. Arrange safe transport if the vehicle is not safe to drive.",
     "question": "Can photographs alone identify all damage?",
-    "answer": "No. Internal components and structural damage may require physical inspection or teardown."
+    "answer": "No. Internal components and structural damage may require physical inspection or teardown.",
+    "seoTitle": "Post-Accident Vehicle Inspection in Sacramento",
+    "description": "Document visible and hidden collision damage with a post-accident vehicle inspection in North Highlands, serving Greater Sacramento.",
+    "process": [
+      "Review impact areas, panel alignment and potentially affected internal components.",
+      "Discuss whether authorized disassembly, structural measurement or diagnostic scanning is appropriate.",
+      "Document findings to inform repair planning, supplement preparation or further valuation review."
+    ],
+    "faq": [
+      {
+        "q": "Should I drive a damaged vehicle to the inspection?",
+        "a": "If safety is uncertain, arrange towing rather than driving. A visual check alone cannot establish roadworthiness."
+      },
+      {
+        "q": "Will an inspection require teardown?",
+        "a": "It depends on the damage and agreed scope. Discuss authorization, cost and reassembly before disassembly."
+      }
+    ],
+    "related": [
+      "collision-estimates",
+      "insurance-supplements",
+      "collision-repair"
+    ]
   },
   {
     "slug": "collision-repair",
@@ -60,7 +192,29 @@
     "scope": "Our BAR-licensed facility can discuss repair options, parts, labor and additional damage discovered during repairs. Repair authorization is separate from appraisal services.",
     "prepare": "Bring your vehicle information and any insurance estimate so we can discuss the scope and next steps.",
     "question": "Do I have to authorize repairs to request an estimate?",
-    "answer": "Contact us to discuss a standalone estimate or inspection before deciding on repairs."
+    "answer": "Contact us to discuss a standalone estimate or inspection before deciding on repairs.",
+    "seoTitle": "Collision Repair in Sacramento",
+    "description": "Discuss accident repair options at Collision Experts, a BAR-licensed facility in North Highlands serving the Sacramento area.",
+    "process": [
+      "Review damage and agree on repair scope before work begins.",
+      "Consider manufacturer repair procedures, parts selection and necessary structural or safety-system operations.",
+      "Discuss additional findings and any required authorization during the repair process."
+    ],
+    "faq": [
+      {
+        "q": "Can I choose my own repair shop?",
+        "a": "California generally allows consumers to choose their repair facility. Discuss policy coverage and repair authorization separately."
+      },
+      {
+        "q": "How long will repairs take?",
+        "a": "Timing depends on damage, parts availability, repair procedures and approvals. An inspection helps establish a more realistic schedule."
+      }
+    ],
+    "related": [
+      "vehicle-inspections",
+      "collision-estimates",
+      "insurance-supplements"
+    ]
   },
   {
     "slug": "truck-estimates",
@@ -69,6 +223,28 @@
     "scope": "We review the vehicle configuration, damaged components, parts availability and relevant labor operations. The scope depends on the equipment and damage.",
     "prepare": "Provide the VIN, equipment specifications, photographs and any existing estimate.",
     "question": "Can you assess specialized equipment?",
-    "answer": "Contact us with the equipment type and damage details so we can confirm the available inspection and estimating scope."
+    "answer": "Contact us with the equipment type and damage details so we can confirm the available inspection and estimating scope.",
+    "seoTitle": "Commercial Truck Damage Appraisals in Sacramento",
+    "description": "Request a commercial truck damage estimate in Sacramento. Discuss vehicle configuration, repair scope and documentation with Collision Experts.",
+    "process": [
+      "Identify chassis, cab, body and equipment configuration before estimating.",
+      "Document accident-related damage and relevant parts and labor operations.",
+      "Discuss specialized equipment, inspection access and documentation needs before confirming scope."
+    ],
+    "faq": [
+      {
+        "q": "Can you review an existing commercial vehicle estimate?",
+        "a": "Contact us with the estimate, equipment details and photographs so we can confirm the review scope."
+      },
+      {
+        "q": "Can downtime be included in a repair estimate?",
+        "a": "Repair costs and business interruption or loss-of-use claims are distinct. Keep downtime records and discuss applicable claim requirements separately."
+      }
+    ],
+    "related": [
+      "collision-estimates",
+      "vehicle-inspections",
+      "insurance-supplements"
+    ]
   }
 ]
