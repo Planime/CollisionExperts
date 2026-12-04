@@ -76,7 +76,8 @@ const Hero = () => {
 					<img
 						className='h-[454px] w-full object-cover md:h-full'
 						src='/hero-bg.webp'
-						srcSet='/hero-bg.webp 1x, /hero-bg@2x.webp 2x'
+						srcSet='/hero-bg.webp 1206w, /hero-bg@2x.webp 2412w'
+						sizes='(max-width: 767px) 623px, (max-width: 1279px) 100vw, 1206px'
 						alt='Damaged car being inspected for a collision estimate'
 						fetchPriority='high'
 						width={1206}
