@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 
 export default function useLenis() {
 	useEffect(() => {
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 		const lenis = new Lenis({
 			// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 			// @ts-ignore
@@ -12,12 +13,16 @@ export default function useLenis() {
 			easing: t => t
 		})
 
+		let frame = 0
 		function raf(time: number) {
 			lenis.raf(time)
-			requestAnimationFrame(raf)
+			frame = requestAnimationFrame(raf)
 		}
-		requestAnimationFrame(raf)
+		frame = requestAnimationFrame(raf)
 
-		return () => lenis.destroy()
+		return () => {
+			cancelAnimationFrame(frame)
+			lenis.destroy()
+		}
 	}, [])
 }
