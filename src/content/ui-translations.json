@@ -334,5 +334,73 @@
   "Commercial Truck Estimates": {
     "ru": "Оценка ущерба грузовиков",
     "uk": "Оцінка збитків вантажівок"
+  },
+  "What should I do if insurance underestimates my car damage?": {
+    "ru": "Что делать, если страховая занизила ущерб?",
+    "uk": "Що робити, якщо страхова занизила збитки?"
+  },
+  "Keep the insurer's estimate and damage photos. Collision Experts can inspect the vehicle, document additional damage and prepare an independent estimate or supplement. Coverage and payment depend on the claim.": {
+    "ru": "Сохраните смету страховой и фотографии повреждений. Мы можем осмотреть автомобиль, зафиксировать дополнительные повреждения и подготовить независимую или дополнительную смету. Покрытие и выплата зависят от страхового случая.",
+    "uk": "Збережіть кошторис страхової та фотографії пошкоджень. Ми можемо оглянути автомобіль, зафіксувати додаткові пошкодження та підготувати незалежний або додатковий кошторис. Покриття й виплата залежать від страхового випадку."
+  },
+  "Can I dispute a total loss valuation?": {
+    "ru": "Можно ли оспорить оценку полной гибели?",
+    "uk": "Чи можна оскаржити оцінку повної загибелі?"
+  },
+  "You can request the valuation report and review comparable vehicles, mileage, options and condition. Collision Experts offers total loss valuation reviews and appraisal clause services where applicable.": {
+    "ru": "Запросите отчет об оценке и проверьте аналоги, пробег, комплектацию и состояние. Мы проверяем оценку полной гибели и помогаем с Appraisal Clause, когда это применимо.",
+    "uk": "Запросіть звіт про оцінку та перевірте аналоги, пробіг, комплектацію й стан. Ми перевіряємо оцінку повної загибелі та допомагаємо з Appraisal Clause, коли це застосовно."
+  },
+  "Who can inspect my vehicle after an accident in Sacramento?": {
+    "ru": "Кто может осмотреть автомобиль после ДТП в Сакраменто?",
+    "uk": "Хто може оглянути автомобіль після ДТП у Сакраменто?"
+  },
+  "Collision Experts offers post-accident vehicle inspections at its North Highlands facility. Contact us to discuss inspection scope, scheduling and any necessary disassembly.": {
+    "ru": "Мы проводим осмотр после ДТП в North Highlands. Свяжитесь с нами, чтобы обсудить объем осмотра, запись и необходимую разборку.",
+    "uk": "Ми проводимо огляд після ДТП у North Highlands. Зв’яжіться з нами, щоб обговорити обсяг огляду, запис і необхідне розбирання."
+  },
+  "Can I choose my own collision repair facility?": {
+    "ru": "Могу ли я самостоятельно выбрать ремонтную мастерскую?",
+    "uk": "Чи можу я самостійно вибрати ремонтну майстерню?"
+  },
+  "In California, you generally have the right to choose your repair shop. Collision Experts offers independent estimates and collision repair; ask about your options before authorizing work.": {
+    "ru": "В Калифорнии вы обычно вправе выбрать мастерскую. Мы предлагаем независимую оценку и кузовной ремонт. Уточните варианты до согласования работ.",
+    "uk": "У Каліфорнії ви зазвичай маєте право вибрати майстерню. Ми пропонуємо незалежну оцінку та кузовний ремонт. Уточніть варіанти до погодження робіт."
+  },
+  "How much does a diminished value appraisal cost?": {
+    "ru": "Сколько стоит оценка утраты товарной стоимости?",
+    "uk": "Скільки коштує оцінка втрати товарної вартості?"
+  },
+  "Contact Collision Experts for a quote based on the vehicle and claim. Have the vehicle details, accident history and repair documentation available.": {
+    "ru": "Свяжитесь с нами для расчета стоимости с учетом автомобиля и страхового случая. Подготовьте данные автомобиля, историю ДТП и документы о ремонте.",
+    "uk": "Зв’яжіться з нами для розрахунку вартості з урахуванням автомобіля та страхового випадку. Підготуйте дані автомобіля, історію ДТП та документи про ремонт."
+  },
+  "Do you work with insurance companies?": {
+    "ru": "Вы работаете со страховыми компаниями?",
+    "uk": "Ви працюєте зі страховими компаніями?"
+  },
+  "Can I get paid for the damage to my car?": {
+    "ru": "Могу ли я получить выплату за повреждение автомобиля?",
+    "uk": "Чи можу я отримати виплату за пошкодження автомобіля?"
+  },
+  "How long does the repair process take?": {
+    "ru": "Сколько времени занимает ремонт?",
+    "uk": "Скільки часу займає ремонт?"
+  },
+  "You can request a free estimate by filling out our online form, calling us, or visiting our service center. We’ll assess the damage and provide a no-obligation quote.": {
+    "ru": "Заполните онлайн-форму, позвоните или посетите наш центр. Мы оценим повреждения и предоставим смету без обязательств.",
+    "uk": "Заповніть онлайн-форму, зателефонуйте або відвідайте наш центр. Ми оцінимо пошкодження та надамо кошторис без зобов’язань."
+  },
+  "Yes, absolutely. We work with all insurance companies, handle the communication on your behalf, prepare supplements, and make sure the claim is processed correctly. Our goal is to ensure you receive the highest and most accurate payout for your repairs.": {
+    "ru": "Да. Мы работаем со всеми страховыми компаниями, ведем переговоры, готовим дополнительные сметы и стремимся к точной и обоснованной выплате за ремонт.",
+    "uk": "Так. Ми працюємо з усіма страховими компаніями, ведемо переговори, готуємо додаткові кошториси та прагнемо точної й обґрунтованої виплати за ремонт."
+  },
+  "In most cases, yes. If the at-fault driver’s insurance (or your own policy, depending on coverage) accepts liability, you’re entitled to payment for the damage to your vehicle. That payment can often be issued directly to you or to the repair shop, depending on how you choose to handle repairs and what your policy allows.": {
+    "ru": "В большинстве случаев да. Если страховая виновника или ваша страховая признает ответственность согласно покрытию, вы можете получить выплату за ущерб. В зависимости от полиса и способа ремонта выплата может поступить вам или мастерской.",
+    "uk": "У більшості випадків так. Якщо страхова винуватця або ваша страхова визнає відповідальність згідно з покриттям, ви можете отримати виплату за збитки. Залежно від поліса та способу ремонту виплата може надійти вам або майстерні."
+  },
+  "Repair times vary depending on the severity of the damage, parts availability, and insurance approval. In some cases, repairs can be completed in as little as 3 days, while more complex jobs may take several weeks or even longer. Once we inspect the vehicle, we’ll provide a more accurate timeline based on the specific work required.": {
+    "ru": "Срок ремонта зависит от повреждений, наличия деталей и согласования со страховой. Иногда достаточно трех дней, сложный ремонт может занять несколько недель или больше. После осмотра мы уточним сроки.",
+    "uk": "Термін ремонту залежить від пошкоджень, наявності деталей і погодження зі страховою. Іноді достатньо трьох днів, складний ремонт може тривати кілька тижнів або більше. Після огляду ми уточнимо терміни."
   }
 }
