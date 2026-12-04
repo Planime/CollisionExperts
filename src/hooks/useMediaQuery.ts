@@ -13,7 +13,7 @@ export function useMediaQuery(
 	query: string,
 	{
 		defaultValue = false,
-		initializeWithValue = true
+		initializeWithValue = false
 	}: UseMediaQueryOptions = {}
 ): boolean {
 	const getMatches = (query: string): boolean => {
