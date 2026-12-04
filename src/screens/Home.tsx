@@ -53,6 +53,7 @@ function Home() {
 
 				<div id='feedback' className='overlap-next'>
 					<DeferredSection fallback={<section className='p-6'><h2 className='text-2xl font-semibold'>{t("Customer reviews")}</h2><p>{t("Read customer feedback when this section loads.")}</p></section>}><Suspense fallback={<p role='status'>{t("Loading reviews...")}</p>}><Feedback /></Suspense></DeferredSection>
+					<Container className='pb-6 text-center'><a className='text-accent underline' href='https://maps.app.goo.gl/RAbmyLP1sFEEfxdMA' target='_blank' rel='noopener noreferrer'>{lang === 'ru' ? 'Читайте отзывы клиентов в Google' : lang === 'uk' ? 'Читайте відгуки клієнтів у Google' : 'Read our customer reviews on Google'}</a></Container>
 				</div>
 
 				<div id='payment'>
