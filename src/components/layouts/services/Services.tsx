@@ -1,3 +1,4 @@
+import { useTranslation } from '@hooks/useTranslation'
 // Updated Services.tsx with overlapping stack scroll
 import { servicesList } from '@assets/services.data'
 import Container from '@components/container/Container'
@@ -17,6 +18,7 @@ if (typeof window !== 'undefined') {
 }
 
 const Services: FC<ServicesProps> = ({ isMobileSlider }) => {
+ const { t } = useTranslation()
 	const { isMobile } = useBreakpoint()
 	const shouldUseSlider = isMobile && isMobileSlider
 	const servicesContainerRef = useRef<HTMLDivElement>(null)
@@ -103,15 +105,15 @@ const Services: FC<ServicesProps> = ({ isMobileSlider }) => {
 					>
 						{servicesList.map(service => (
 							<SwiperSlide
-								key={service.title}
+								key={t(service.title)}
 								className='h-auto!'
 							>
 								<Block
-									title={service.title}
+									title={t(service.title)}
 									imgUrl={service.imgUrl}
 									imgUrl2x={service.imgUrl2x}
-									subtitle={service.subtitle}
-									description={service.description}
+									subtitle={t(service.subtitle)}
+									description={t(service.description)}
 								/>
 							</SwiperSlide>
 						))}
@@ -121,16 +123,16 @@ const Services: FC<ServicesProps> = ({ isMobileSlider }) => {
 				<div className='flex flex-col'>
 					{servicesList.map(service => (
 						<div
-							key={service.title}
+							key={t(service.title)}
 							className='service-block relative z-10'
 						>
 							<Block
 								id={service.id}
-								title={service.title}
+								title={t(service.title)}
 								imgUrl={service.imgUrl}
 								imgUrl2x={service.imgUrl2x}
-								subtitle={service.subtitle}
-								description={service.description}
+								subtitle={t(service.subtitle)}
+								description={t(service.description)}
 							/>
 						</div>
 					))}
