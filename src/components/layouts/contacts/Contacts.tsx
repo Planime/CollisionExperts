@@ -6,6 +6,7 @@ const Contacts = () => {
 		<section>
 			<Container>
 				<Heading>Contacts</Heading>
+				<div className='mt-4'><p className='text-sm leading-normal'>We speak English, Russian and Ukrainian.<br /><span lang='ru'>Говорим по-русски</span> · <span lang='uk'>Розмовляємо українською</span></p></div>
 
 				<div className='mt-6 mb-8 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-8 md:mb-11 md:gap-y-10 lg:mt-10 lg:mb-14 lg:grid-cols-3 lg:gap-y-12'>
 

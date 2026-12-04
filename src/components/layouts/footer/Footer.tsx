@@ -20,6 +20,7 @@ const Footer = () => {
 					<div className='flex flex-col gap-8 border-b border-white/5 pb-8 md:gap-11 md:border-none md:pb-0 lg:gap-14'>
 						<div className='text-center md:text-start'>
 							<Logo />
+							<div className='mt-4 text-white/80'><p className='text-sm leading-normal'>We speak English, Russian and Ukrainian.<br /><span lang='ru'>Говорим по-русски</span> · <span lang='uk'>Розмовляємо українською</span></p></div>
 						</div>
 
 						<div className='flex gap-8 md:flex-col'>
