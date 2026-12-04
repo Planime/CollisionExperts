@@ -89,7 +89,7 @@ const Footer = () => {
 				<Container>
 					<div className='flex flex-col items-center justify-between gap-3 py-4 max-md:text-center md:flex-row'>
 						<div className='leading-normal text-white/70'>
-							{t("© Collision Experts 2025 | All rights reserved")}
+							{t("© Collision Experts 2025 | All rights reserved").replace("2025", `2025-${new Date().getFullYear()}`)}
 						</div>
 						<a className='leading-normal text-white/70' href='/privacy' target='_blank'>
 							{t("Privacy Policy")}
