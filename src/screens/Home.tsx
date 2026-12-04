@@ -111,6 +111,7 @@ function Home() {
                     <section className='my-10' aria-labelledby='case-study-heading'>
                         <h2 id='case-study-heading' className='text-2xl font-semibold mb-4'>Case study: {guidance.story.title}</h2>
                         <p>{guidance.story.body}</p>
+                        <p className='mt-3'><a className='text-accent underline' href='/case-studies/'>View our case studies</a></p>
                         <p className='mt-3'><a className='text-accent underline' href='/total-loss/'>Total loss valuations</a>{' | '}<a className='text-accent underline' href='/appraisal-clause/'>Appraisal clause services</a></p>
                     </section>
                 </Container>
