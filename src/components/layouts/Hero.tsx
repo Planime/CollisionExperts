@@ -28,7 +28,7 @@ const Hero = () => {
 			<section className='flex h-screen max-h-[897px] max-w-[682px] flex-col items-start justify-end gap-8 py-[50px] md:justify-center md:gap-10 lg:gap-12'>
 				{/* Обёртка с последовательной анимацией */}
 				<motion.div
-					initial='hidden'
+					initial={false}
 					animate='show'
 					transition={{ staggerChildren: 0.35 }} // задержка между элементами
 					className='flex flex-col gap-8 md:gap-10 lg:gap-12'
@@ -93,6 +93,7 @@ const Hero = () => {
 						src='/hero-bg.webp'
 						srcSet='/hero-bg.webp 1x, /hero-bg@2x.webp 2x'
 						alt='Damaged car being inspected for a collision estimate'
+						fetchPriority='high'
 						width={1206}
 						height={897}
 					/>
