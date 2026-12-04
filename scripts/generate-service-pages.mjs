@@ -30,13 +30,34 @@ for (const s of services) {
  html=html.replace(/<link[^>]*rel="preload"[^>]*as="image"[^>]*>/g,'').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'')
  html=html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(tag,raw)=>{const data=JSON.parse(raw); if (!data['@graph']) return tag; data['@graph']=data['@graph'].filter(item=>item['@type']!=='FAQPage'); return '<script type="application/ld+json">'+json(data)+'</script>'})
  html=html.replace('</head>',()=>'<style>'+css+'</style><script type="application/ld+json">'+json(schema)+'</script><script type="application/ld+json">'+json(breadcrumb)+'</script></head>')
- const body='<header><a href="/"><img src="/logo.png" alt="Collision Experts"></a><a href="tel:+19169997975">916-999-7975</a></header><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / '+esc(s.title)+'</nav><h1>'+esc(s.title)+' in Sacramento</h1><p>'+esc(s.intro)+'</p><a class="cta" href="/#contact">Request a consultation</a><a class="cta" href="tel:+19169997975">Call Collision Experts</a><section><h2>How we can help</h2><p>'+esc(s.scope)+'</p><h2>What to prepare</h2><p>'+esc(s.prepare)+'</p></section>'+processHtml+'<section><h2>Frequently asked questions</h2>'+faqHtml+'</section><section><h2>Serving the Sacramento area</h2><p>We speak English, Russian and Ukrainian.<br><span lang="ru">Говорим по-русски</span> · <span lang="uk">Розмовляємо українською</span></p><p>Collision Experts is located at 6315 Watt Ave #117, North Highlands, CA 95660. We welcome customers from Sacramento, Roseville, Citrus Heights, Rancho Cordova, Folsom, Elk Grove, Rocklin and Antelope. Contact us to discuss your vehicle and service needs.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=6315+Watt+Ave+%23117+North+Highlands+CA+95660">Get directions to our North Highlands facility</a> | <a href="tel:+19169997975">916-999-7975</a></p><nav aria-label="Related services"><h2>Related services</h2><ul>'+relatedLinks+'</ul><h2>All services</h2><ul>'+links+'</ul></nav></section></main><footer><a href="/">Collision Experts</a> | <a href="/privacy/">Privacy policy</a></footer>'
+ const body='<header><a href="/"><img src="/logo.png" alt="Collision Experts"></a><a href="tel:+19169997975">916-999-7975</a></header><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / '+esc(s.title)+'</nav><h1>'+esc(s.title)+' in Sacramento</h1><p>'+esc(s.intro)+'</p><a class="cta" href="/#contact">Request a consultation</a><a class="cta" href="tel:+19169997975">Call Collision Experts</a><section><h2>How we can help</h2><p>'+esc(s.scope)+'</p><h2>What to prepare</h2><p>'+esc(s.prepare)+'</p></section>'+processHtml+'<section><h2>Frequently asked questions</h2>'+faqHtml+'</section><section><h2>Serving the Sacramento area</h2><p>We speak English, Russian and Ukrainian.<br><span lang="ru">Говорим по-русски</span> · <span lang="uk">Розмовляємо українською</span></p><p>Collision Experts is located at 6315 Watt Ave #117, North Highlands, CA 95660. We welcome customers from Sacramento, Roseville, Citrus Heights, Rancho Cordova, Folsom, Elk Grove, Rocklin and Antelope. Contact us to discuss your vehicle and service needs.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=6315+Watt+Ave+%23117+North+Highlands+CA+95660">Get directions to our North Highlands facility</a> | <a href="tel:+19169997975">916-999-7975</a></p><nav aria-label="Related services"><h2>Related services</h2><ul>'+relatedLinks+'</ul><h2>All services</h2><ul>'+links+'</ul></nav></section></main><footer><a href="/">Collision Experts</a> | <a href="/about-us/">About Us</a> | <a href="/privacy/">Privacy policy</a></footer>'
  html=html.replace('<div id="root"></div>',()=>body)
  if (!html.includes(esc(description)) || !html.includes(faqHtml) || !html.includes(processHtml) || html.includes('<div id="root"></div>')) throw new Error('Incomplete service page: '+s.slug)
  await mkdir(join('dist',s.slug),{recursive:true})
  await writeFile(join('dist',s.slug,'index.html'),html)
 }
-const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['/', '/privacy/',...services.map(s=>'/'+s.slug+'/')].map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>\n'
+
+const about = JSON.parse(await readFile('src/content/about.json','utf8'))
+const aboutUrl = origin+'/about-us/'
+let aboutHtml = template.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(about.title)+'</title>')
+for (const [key,value] of [['description',about.description],['og:title',about.title],['og:description',about.description],['og:url',aboutUrl],['twitter:title',about.title],['twitter:description',about.description]]) {
+ aboutHtml=aboutHtml.replace(new RegExp('<meta\\s+(?:name|property)="'+key+'"\\s+content="[^"]*"\\s*/?>'),()=>'<meta '+((key==='description'||key.startsWith('twitter:'))?'name':'property')+'="'+key+'" content="'+esc(value)+'">')
+}
+aboutHtml=aboutHtml.replace(/<link rel="canonical"[^>]*>/,()=>'<link rel="canonical" href="'+aboutUrl+'">')
+ .replace(/<script\b[^>]*type="module"[^>]*>[\s\S]*?<\/script>/g,'')
+ .replace(/<link\b[^>]*rel="modulepreload"[^>]*>/g,'')
+ .replace(/<link\b[^>]*rel="stylesheet"[^>]*href="[^"]*\/assets\/[^"]*"[^>]*>/g,'')
+ .replace(/<link[^>]*rel="preload"[^>]*as="image"[^>]*>/g,'')
+ .replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(tag,raw)=>{const data=JSON.parse(raw);if(!data['@graph'])return tag;data['@graph']=data['@graph'].filter(item=>item['@type']!=='FAQPage');return '<script type="application/ld+json">'+json(data)+'</script>'})
+const aboutSchema={'@context':'https://schema.org','@graph':[{'@type':'AboutPage','@id':aboutUrl+'#page',url:aboutUrl,name:about.title,description:about.description,mainEntity:{'@id':origin+'/#business'}},{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name:'About Us',item:aboutUrl}]}]}
+aboutHtml=aboutHtml.replace('</head>',()=>'<style>'+css+'</style><script type="application/ld+json">'+json(aboutSchema)+'</script></head>')
+const aboutBody='<header><a href="/"><img src="/logo.png" alt="Collision Experts"></a><a href="tel:+19169997975">916-999-7975</a></header><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / About Us</nav><h1>About Collision Experts</h1><p>'+esc(about.description)+'</p><a class="cta" href="/#contact">Request a consultation</a><a class="cta" href="tel:+19169997975">Call Collision Experts</a>'+about.sections.map(s=>'<section><h2>'+esc(s.heading)+'</h2><p>'+esc(s.body)+'</p></section>').join('')+'<section><h2>Our services</h2><nav aria-label="Services"><ul>'+links+'</ul></nav></section><section><h2>Contact our facility</h2><address>6315 Watt Ave #117, North Highlands, CA 95660</address><p><a href="tel:+19169997975">916-999-7975</a> | <a href="mailto:collisionexperts.claims@gmail.com">Email us</a> | <a href="https://www.google.com/maps/search/?api=1&amp;query=6315+Watt+Ave+%23117+North+Highlands+CA+95660">Get directions</a></p></section></main><footer><a href="/">Home</a> | <a href="/privacy/">Privacy policy</a></footer>'
+aboutHtml=aboutHtml.replace('<div id="root"></div>',()=>aboutBody)
+if(!aboutHtml.includes(aboutBody)||!aboutHtml.includes(esc(about.description))||!aboutHtml.includes('href="'+aboutUrl+'"'))throw new Error('Incomplete About Us page')
+await mkdir('dist/about-us',{recursive:true})
+await writeFile('dist/about-us/index.html',aboutHtml)
+
+const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['/', '/privacy/', '/about-us/',...services.map(s=>'/'+s.slug+'/')].map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>\n'
 await writeFile('dist/sitemap.xml',sitemap)
 console.log('Generated '+services.length+' static service pages and sitemap.')
 
@@ -49,9 +70,9 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  if (!template.includes(root)) throw new Error('Missing React root in built HTML')
  const homepage = template.replace(root,()=>'<div id="root">'+home+'</div>').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'')
  await writeFile('dist/index.html',homepage)
- const overview = '# Collision Experts\n\n> Independent vehicle damage estimates and collision repair in Greater Sacramento, California.\n\n6315 Watt Ave #117, North Highlands, CA 95660. Phone: 916-999-7975. Email: collisionexperts.claims@gmail.com. Customer service in English, Russian and Ukrainian.\n\n## Services\n\n'+services.map(s=>'- ['+s.title+']('+origin+'/'+s.slug+'/): '+s.intro).join('\n')+'\n\n- [Homepage]('+origin+'/)\n'
+ const overview = '# Collision Experts\n\n> Independent vehicle damage estimates and collision repair in Greater Sacramento, California.\n\n6315 Watt Ave #117, North Highlands, CA 95660. Phone: 916-999-7975. Email: collisionexperts.claims@gmail.com. Customer service in English, Russian and Ukrainian.\n\n## Services\n\n'+services.map(s=>'- ['+s.title+']('+origin+'/'+s.slug+'/): '+s.intro).join('\n')+'\n\n- [About Us]('+aboutUrl+'): '+about.description+'\n- [Homepage]('+origin+'/)\n'
  await writeFile('dist/llms.txt',overview)
- await writeFile('dist/llms-full.txt',overview+'\n## Service details\n'+services.map(s=>'\n### '+s.title+'\n'+s.scope+'\n'+s.prepare+'\n'+s.process.join('\n')+'\n'+s.question+'\n'+s.answer+'\n'+s.faq.map(item=>item.q+'\n'+item.a).join('\n')).join('\n')+'\n## Claim questions\n'+guidance.faq.map(item=>'\n### '+item.q+'\n'+item.a).join('\n')+'\n## Case study\n'+guidance.story.body+'\n')
+ await writeFile('dist/llms-full.txt',overview+'\n## About Collision Experts\n'+about.sections.map(s=>'\n### '+s.heading+'\n'+s.body).join('\n')+'\n## Service details\n'+services.map(s=>'\n### '+s.title+'\n'+s.scope+'\n'+s.prepare+'\n'+s.process.join('\n')+'\n'+s.question+'\n'+s.answer+'\n'+s.faq.map(item=>item.q+'\n'+item.a).join('\n')).join('\n')+'\n## Claim questions\n'+guidance.faq.map(item=>'\n### '+item.q+'\n'+item.a).join('\n')+'\n## Case study\n'+guidance.story.body+'\n')
  // Render the existing privacy policy as HTML without duplicating its text.
  const privacySource = await readFile('src/screens/Privacy.tsx','utf8')
  const privacyMatch = privacySource.match(/return\s*\(\s*(<div[\s\S]*?<\/div>)\s*\)/)
@@ -65,7 +86,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  }
  await mkdir('dist/privacy',{recursive:true})
  await writeFile('dist/privacy/index.html',privacy)
- for (const path of ['index.html','privacy/index.html',...services.map(s=>s.slug+'/index.html')]) {
+ for (const path of ['index.html','privacy/index.html','about-us/index.html',...services.map(s=>s.slug+'/index.html')]) {
  const page=await readFile(join('dist',path),'utf8')
  if (!/<h1[\s>]/.test(page)||!/<link rel="canonical"/.test(page)) throw new Error('Missing crawler content: '+path)
  }
