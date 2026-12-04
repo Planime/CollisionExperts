@@ -178,5 +178,161 @@
   "Get directions": {
     "ru": "Как проехать",
     "uk": "Як доїхати"
+  },
+  "Vehicle insurance claim questions": {
+    "ru": "Вопросы о страховых выплатах",
+    "uk": "Запитання про страхові виплати"
+  },
+  "Case study:": {
+    "ru": "Пример из практики:",
+    "uk": "Приклад із практики:"
+  },
+  "Total loss valuation dispute": {
+    "ru": "Оспаривание оценки полной гибели автомобиля",
+    "uk": "Оскарження оцінки повної загибелі автомобіля"
+  },
+  "Collision Experts helped a client challenge an initial insurance valuation of $9,047 through the appraisal clause process. After reviewing market data and comparable vehicles, the final agreed value was $11,787, an increase of $2,740. Individual results vary.": {
+    "ru": "Collision Experts помогли клиенту оспорить первоначальную оценку страховой в $9,047 через процедуру Appraisal Clause. После анализа рынка и аналогичных автомобилей согласованная стоимость составила $11,787, на $2,740 больше. Результаты индивидуальны.",
+    "uk": "Collision Experts допомогли клієнту оскаржити початкову оцінку страхової в $9,047 через процедуру Appraisal Clause. Після аналізу ринку та аналогічних автомобілів погоджена вартість становила $11,787, на $2,740 більше. Результати індивідуальні."
+  },
+  "Auto damage assessments in Greater Sacramento": {
+    "ru": "Оценка повреждений автомобилей в районе Сакраменто",
+    "uk": "Оцінка пошкоджень автомобілів у районі Сакраменто"
+  },
+  "Visit our North Highlands facility for independent collision estimates, insurance supplements, diminished value assessments, total loss reviews, appraisal clause services and collision repair. We welcome customers from Sacramento, Roseville, Citrus Heights, Rancho Cordova, Folsom, Elk Grove, Rocklin and Antelope.": {
+    "ru": "В нашем центре в North Highlands мы проводим независимую оценку после ДТП, составляем дополнительные сметы, оцениваем утрату товарной стоимости и полную гибель автомобиля, помогаем с Appraisal Clause и выполняем кузовной ремонт. Обслуживаем клиентов из Sacramento, Roseville, Citrus Heights, Rancho Cordova, Folsom, Elk Grove, Rocklin и Antelope.",
+    "uk": "У нашому центрі в North Highlands ми проводимо незалежну оцінку після ДТП, складаємо додаткові кошториси, оцінюємо втрату товарної вартості й повну загибель автомобіля, допомагаємо з Appraisal Clause та виконуємо кузовний ремонт. Обслуговуємо клієнтів із Sacramento, Roseville, Citrus Heights, Rancho Cordova, Folsom, Elk Grove, Rocklin та Antelope."
+  },
+  "more reviews": {
+    "ru": "Больше отзывов",
+    "uk": "Більше відгуків"
+  },
+  "Review": {
+    "ru": "Отзыв",
+    "uk": "Відгук"
+  },
+  "Mon-Fri: 10:00 AM – 6:00 PM": {
+    "ru": "Пн-Пт: 10:00-18:00",
+    "uk": "Пн-Пт: 10:00-18:00"
+  },
+  "Saturday: 10:00 AM – 2:00 PM": {
+    "ru": "Суббота: 10:00-14:00",
+    "uk": "Субота: 10:00-14:00"
+  },
+  "Sunday – closed": {
+    "ru": "Воскресенье - выходной",
+    "uk": "Неділя - вихідний"
+  },
+  "Free damage estimate, full insurance support, and professional repairs — all in one place. Let us handle the stress, while you get paid.": {
+    "ru": "Бесплатная оценка ущерба, помощь со страховой и профессиональный ремонт в одном месте. Мы возьмем на себя заботы о вашем страховом случае.",
+    "uk": "Безкоштовна оцінка збитків, допомога зі страховою та професійний ремонт в одному місці. Ми подбаємо про ваш страховий випадок."
+  },
+  "Free estimate?": {
+    "ru": "Бесплатная оценка?",
+    "uk": "Безкоштовна оцінка?"
+  },
+  "We are in touch": {
+    "ru": "Мы на связи",
+    "uk": "Ми на зв’язку"
+  },
+  "© Collision Experts 2025 | All rights reserved": {
+    "ru": "© Collision Experts 2025 | Все права защищены",
+    "uk": "© Collision Experts 2025 | Усі права захищені"
+  },
+  "Read customer feedback when this section loads.": {
+    "ru": "Отзывы клиентов появятся после загрузки раздела.",
+    "uk": "Відгуки клієнтів з’являться після завантаження розділу."
+  },
+  "Loading reviews...": {
+    "ru": "Загрузка отзывов...",
+    "uk": "Завантаження відгуків..."
+  },
+  "Loading contact form...": {
+    "ru": "Загрузка формы...",
+    "uk": "Завантаження форми..."
+  },
+  "Call": {
+    "ru": "Позвоните",
+    "uk": "Зателефонуйте"
+  },
+  "or": {
+    "ru": "или",
+    "uk": "або"
+  },
+  "email Collision Experts": {
+    "ru": "напишите Collision Experts",
+    "uk": "напишіть Collision Experts"
+  },
+  "View our case studies": {
+    "ru": "Примеры нашей работы",
+    "uk": "Приклади нашої роботи"
+  },
+  "Total loss valuations": {
+    "ru": "Оценка полной гибели",
+    "uk": "Оцінка повної загибелі"
+  },
+  "Appraisal clause services": {
+    "ru": "Услуги Appraisal Clause",
+    "uk": "Послуги Appraisal Clause"
+  },
+  "Call 916-999-7975": {
+    "ru": "Позвонить 916-999-7975",
+    "uk": "Зателефонувати 916-999-7975"
+  },
+  "About Collision Experts": {
+    "ru": "О компании Collision Experts",
+    "uk": "Про компанію Collision Experts"
+  },
+  "Vehicle insurance claim guides": {
+    "ru": "Руководства по автострахованию",
+    "uk": "Посібники з автострахування"
+  },
+  "Explore vehicle brands": {
+    "ru": "Марки автомобилей",
+    "uk": "Марки автомобілів"
+  },
+  "learn about our independent assessments and repair facility.": {
+    "ru": "узнайте о нашей независимой оценке и ремонтном центре.",
+    "uk": "дізнайтеся про нашу незалежну оцінку та ремонтний центр."
+  },
+  "practical information about estimates and valuation disputes.": {
+    "ru": "практическая информация о сметах и спорах об оценке.",
+    "uk": "практична інформація про кошториси та спори щодо оцінки."
+  },
+  "vehicle-specific assessment and valuation considerations.": {
+    "ru": "особенности оценки разных марок автомобилей.",
+    "uk": "особливості оцінки різних марок автомобілів."
+  },
+  "Collision Damage Estimates": {
+    "ru": "Оценка ущерба после ДТП",
+    "uk": "Оцінка збитків після ДТП"
+  },
+  "Insurance Supplement Estimates": {
+    "ru": "Дополнительные страховые сметы",
+    "uk": "Додаткові страхові кошториси"
+  },
+  "Diminished Value": {
+    "ru": "Утрата товарной стоимости",
+    "uk": "Втрата товарної вартості"
+  },
+  "Total Loss Valuations": {
+    "ru": "Оценка полной гибели автомобиля",
+    "uk": "Оцінка повної загибелі автомобіля"
+  },
+  "Appraisal Clause": {
+    "ru": "Независимая оценка Appraisal Clause",
+    "uk": "Незалежна оцінка Appraisal Clause"
+  },
+  "Post-Accident Inspections": {
+    "ru": "Осмотр после ДТП",
+    "uk": "Огляд після ДТП"
+  },
+  "Collision Repair": {
+    "ru": "Кузовной ремонт",
+    "uk": "Кузовний ремонт"
+  },
+  "Commercial Truck Estimates": {
+    "ru": "Оценка ущерба грузовиков",
+    "uk": "Оцінка збитків вантажівок"
   }
 }
