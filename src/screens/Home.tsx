@@ -12,6 +12,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { lazy, Suspense, useLayoutEffect, useRef } from 'react'
 import usePageMeta from '@hooks/usePageMeta'
+import guidance from '../content/claim-guidance.json'
 import DeferredSection from '@components/DeferredSection'
 
 const ContactForm = lazy(() => import('@components/layouts/contact-form/ContactForm'))
@@ -101,6 +102,17 @@ function Home() {
 
 				<div id='faq'>
 					<Faq />
+                <Container className='my-12'>
+                    <section aria-labelledby='claim-guidance-heading'>
+                        <h2 id='claim-guidance-heading' className='text-2xl font-semibold mb-4'>Vehicle insurance claim questions</h2>
+                        {guidance.faq.map(item => <details key={item.q} className='border-b border-gray-200 py-4'><summary className='font-semibold cursor-pointer'>{item.q}</summary><p className='mt-3'>{item.a}</p></details>)}
+                    </section>
+                    <section className='my-10' aria-labelledby='case-study-heading'>
+                        <h2 id='case-study-heading' className='text-2xl font-semibold mb-4'>Case study: {guidance.story.title}</h2>
+                        <p>{guidance.story.body}</p>
+                        <p className='mt-3'><a className='text-accent underline' href='/total-loss/'>Total loss valuations</a>{' | '}<a className='text-accent underline' href='/appraisal-clause/'>Appraisal clause services</a></p>
+                    </section>
+                </Container>
 				</div>
 
 				<div id='contact'>
