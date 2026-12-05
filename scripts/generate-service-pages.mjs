@@ -260,11 +260,13 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  @media(max-width:760px){.site-header{gap:10px}.site-brand{font-size:16px}.site-brand img{width:40px;height:40px}.site-nav{order:3;width:100%;gap:16px;justify-content:space-between}.site-nav details ul{position:static;min-width:0;max-width:100%;box-shadow:none}.site-nav details[open]{width:100%}.site-call{padding:8px 12px;font-size:14px}}
  `
  const sharedFooters={}
+ let privacyHeader=''
  for(const lang of ['en','ru','uk']){
   const markup=lang==='en'?home:renderHome('/'+lang+'/')
   const match=markup.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)
   if(!match)throw new Error('Missing shared React footer: '+lang)
   sharedFooters[lang]=match[0]
+  if(lang==='en') privacyHeader=markup.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0] || ''
  }
  const serviceCss = `
  .service-main{max-width:1160px;padding:24px clamp(16px,4vw,48px) 56px;box-sizing:border-box}
@@ -311,4 +313,4 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  }
  const privacyFile='dist/privacy/index.html'
  const privacyPage=await readFile(privacyFile,'utf8')
- await writeFile(privacyFile,privacyPage.replace('<div id="root">'+privacyBody+'</div>',()=>'<div id="root">'+privacyBody+sharedFooters.en+'</div>'))
+ await writeFile(privacyFile,privacyPage.replace('<div id="root">'+privacyBody+'</div>',()=>'<div id="root">'+privacyHeader+privacyBody+sharedFooters.en+'</div>'))
