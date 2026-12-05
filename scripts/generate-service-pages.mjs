@@ -173,7 +173,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  // content on mount; the same HTML is served to visitors and crawlers.
  const { renderHome } = await import('../.prerender/entry-server.js')
  const home = renderHome()
- if (!home.includes('Vehicle insurance claim questions') || !home.includes('Case study:') || !home.includes('Розмовляємо українською')) throw new Error('React prerender missing expected homepage content')
+ if (!home.includes('Vehicle insurance claim questions') || !home.includes('href="/case-studies/"') || !home.includes('href="/collision-estimates/"') || !home.includes('Розмовляємо українською')) throw new Error('React prerender missing expected homepage content')
  const root = '<div id="root"></div>'
  if (!template.includes(root)) throw new Error('Missing React root in built HTML')
  const homepage = template.replace(root,()=>'<div id="root">'+home+'</div>').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'')
