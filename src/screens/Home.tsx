@@ -40,7 +40,17 @@ function Home() {
 
 				</div>
 
-				{/* Next block for scroll animation anchor */}
+				<Container className='my-6 md:my-8'>
+                    <section aria-label={lang === 'ru' ? 'Наш опыт' : lang === 'uk' ? 'Наш досвід' : 'Our expertise'} className='grid grid-cols-2 gap-3 rounded-2xl border border-gray-200 bg-white p-4 text-center md:grid-cols-4 md:p-6'>
+                        {[
+                            ['1,000+', lang === 'ru' ? 'Кейсов в работе за годы опыта' : lang === 'uk' ? 'Кейсів за роки досвіду' : 'Cases handled'],
+                            ['BAR #313071', lang === 'ru' ? 'Регистрация в Калифорнии' : lang === 'uk' ? 'Реєстрація в Каліфорнії' : 'California registration'],
+                            ['OEM', lang === 'ru' ? 'Процедуры производителя' : lang === 'uk' ? 'Процедури виробника' : 'Manufacturer repair procedures'],
+                            [lang === 'ru' ? 'Независимая' : lang === 'uk' ? 'Незалежна' : 'Independent', lang === 'ru' ? 'Оценка повреждений' : lang === 'uk' ? 'Оцінка пошкоджень' : 'Damage assessments']
+                        ].map(([title,description]) => <div key={title} className='p-2'><p className='text-lg font-bold text-[#1C68FF] md:text-2xl'>{title}</p><p className='mt-1 text-xs text-slate-600 md:text-sm'>{description}</p></div>)}
+                    </section>
+                </Container>
+                {/* Next block for scroll animation anchor */}
 				<div>
 					<Services />
 
