@@ -23,6 +23,9 @@ export default function HeaderMenu() {
    { label: t('Post-Accident Inspections'), href: prefix + '/vehicle-inspections/' },
    { label: t('Collision Repair'), href: prefix + '/collision-repair/' },
    { label: t('Commercial Truck Estimates'), href: prefix + '/truck-estimates/' },
+   { label: label("Classic & Collector Car Appraisals", "Оценка классических и коллекционных автомобилей", "Оцінка класичних і колекційних автомобілів"), href: prefix + '/classic-car-appraisals/' },
+   { label: label("Exotic & Luxury Vehicle Appraisals", "Оценка экзотических и премиальных автомобилей", "Оцінка екзотичних і преміальних автомобілів"), href: prefix + '/exotic-car-appraisals/' },
+   { label: label("Accident Towing Services", "Эвакуатор после ДТП", "Евакуатор після ДТП"), href: prefix + '/accident-towing/' },
    { label: t('Auto Property Damage Claim Handling'), id: 'damage' },
    { label: t('Rental Reimbursement Support'), id: 'rental' }
   ] },

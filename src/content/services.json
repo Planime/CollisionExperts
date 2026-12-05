@@ -246,5 +246,98 @@
       "vehicle-inspections",
       "insurance-supplements"
     ]
+  },
+  {
+    "slug": "classic-car-appraisals",
+    "title": "Classic & Collector Car Appraisals",
+    "intro": "Independent collision damage assessments and vehicle valuations for classic, vintage and collector cars.",
+    "scope": "We consider originality, restoration history, condition, rarity, parts availability and relevant market evidence. Repair estimates account for vehicle-specific construction and appropriate repair methods.",
+    "prepare": "Provide photographs, VIN or chassis number, restoration records and any insurance estimate.",
+    "question": "Can you assess a restored classic car?",
+    "answer": "Yes. Restoration documentation and condition records help establish the appropriate scope.",
+    "seoTitle": "Classic & Collector Car Appraisals in Sacramento",
+    "description": "Independent collision damage assessments and vehicle valuations for classic, vintage and collector cars. Contact Collision Experts in Sacramento.",
+    "process": [
+      "Review vehicle identity and restoration history.",
+      "Document collision damage and research relevant parts and repair methods.",
+      "Evaluate comparable market evidence when valuation is requested."
+    ],
+    "faq": [
+      {
+        "q": "Does rarity affect valuation?",
+        "a": "It can, when supported by relevant market evidence."
+      },
+      {
+        "q": "Can I request an appraisal without repairs?",
+        "a": "Yes. Contact us to agree on the assessment scope."
+      }
+    ],
+    "related": [
+      "collision-estimates",
+      "vehicle-inspections",
+      "total-loss"
+    ]
+  },
+  {
+    "slug": "exotic-car-appraisals",
+    "title": "Exotic & Luxury Vehicle Appraisals",
+    "intro": "Independent collision damage assessments for exotic, luxury and high-performance vehicles.",
+    "scope": "We review specialized materials, vehicle configuration, justified original parts, applicable manufacturer repair procedures and market evidence for valuation disputes.",
+    "prepare": "Provide VIN, options, damage photographs and any insurer estimate.",
+    "question": "Can you assess high-performance vehicles?",
+    "answer": "Yes. Contact us to confirm the inspection scope for your specific vehicle.",
+    "seoTitle": "Exotic & Luxury Vehicle Appraisals in Sacramento",
+    "description": "Independent collision damage assessments for exotic, luxury and high-performance vehicles. Contact Collision Experts in Sacramento.",
+    "process": [
+      "Identify the vehicle configuration and affected components.",
+      "Review applicable repair procedures and parts requirements.",
+      "Document repair costs or relevant market evidence for the agreed appraisal."
+    ],
+    "faq": [
+      {
+        "q": "Are original parts always required?",
+        "a": "Parts selection depends on technical requirements and applicable coverage."
+      },
+      {
+        "q": "Can you review a total loss valuation?",
+        "a": "Yes. Relevant comparable vehicles and options are reviewed individually."
+      }
+    ],
+    "related": [
+      "collision-estimates",
+      "vehicle-inspections",
+      "total-loss"
+    ]
+  },
+  {
+    "slug": "accident-towing",
+    "title": "Accident Towing Services",
+    "intro": "Towing assistance for Collision Experts customers who need vehicle transportation after an accident.",
+    "scope": "Contact us to coordinate transportation to our North Highlands facility for inspection, damage assessment or collision repair. Availability and transportation costs are confirmed individually.",
+    "prepare": "Provide pickup location, vehicle details and destination. Tell us if the vehicle cannot roll or steer.",
+    "question": "Can you help transport a vehicle that is unsafe to drive?",
+    "answer": "Yes. Contact us to coordinate appropriate towing arrangements.",
+    "seoTitle": "Accident Towing Services in Sacramento",
+    "description": "Towing assistance for Collision Experts customers who need vehicle transportation after an accident. Contact Collision Experts in Sacramento.",
+    "process": [
+      "Confirm the pickup location and vehicle condition.",
+      "Discuss transportation requirements, availability and costs.",
+      "Coordinate arrival for the agreed inspection or repair service."
+    ],
+    "faq": [
+      {
+        "q": "Is towing free?",
+        "a": "Contact us to confirm costs and any applicable insurance coverage."
+      },
+      {
+        "q": "Is towing available around the clock?",
+        "a": "Call to confirm current availability; we do not promise 24-hour dispatch."
+      }
+    ],
+    "related": [
+      "collision-estimates",
+      "vehicle-inspections",
+      "collision-repair"
+    ]
   }
 ]
