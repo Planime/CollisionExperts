@@ -12,7 +12,6 @@ import Services from '@components/layouts/services/Services'
 import Steps from '@components/layouts/steps/Steps'
 import { lazy, Suspense } from 'react'
 import usePageMeta from '@hooks/usePageMeta'
-import guidance from '../content/claim-guidance.json'
 import DeferredSection from '@components/DeferredSection'
 
 const ContactForm = lazy(() => import('@components/layouts/contact-form/ContactForm'))
@@ -78,14 +77,7 @@ function Home() {
 
 				<div id='faq'>
 					<Faq />
-                <Container className='my-6'>
-                    <section aria-labelledby='claim-guidance-heading' className='rounded-2xl border border-gray-200 bg-white p-5 md:p-8'>
-                        <h2 id='claim-guidance-heading' className='text-2xl font-semibold mb-4'>{t("Vehicle insurance claim questions")}</h2>
-                        {guidance.faq.map(item => <details key={item.q} className='border-b border-gray-200 py-4'><summary className='font-semibold cursor-pointer'>{t(item.q)}</summary><p className='mt-3'>{t(item.a)}</p></details>)}
-                    </section>
-                    {locale && <section className='my-6 rounded-2xl border border-gray-200 bg-white p-5 md:p-8' aria-labelledby='local-faq-heading'><h2 id='local-faq-heading' className='text-2xl font-semibold mb-4'>{locale.faqHeading}</h2>{locale.faq.map(([q,a]) => <details key={q} className='border-b border-gray-200 py-4'><summary className='font-semibold cursor-pointer'>{q}</summary><p className='mt-3'>{a}</p></details>)}<p className='mt-4'>{locale.note}</p></section>}
-                    
-                </Container>
+
 				</div>
 
 				<div id='contact'>
