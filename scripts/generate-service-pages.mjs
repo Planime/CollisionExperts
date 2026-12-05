@@ -133,7 +133,7 @@ for(const page of brandPages){
 const cities=JSON.parse(await readFile('src/content/cities.json','utf8'))
 const areasUrl=origin+'/service-areas/'
 const cityLinks=cities.map(c=>'<li><a href="/service-areas/'+c.slug+'/">'+esc(c.name)+'</a></li>').join('')
-const cityPages=[{path:'service-areas',title:'Greater Sacramento Service Areas',description:'Independent vehicle damage assessments and collision repair for Greater Sacramento customers at our North Highlands facility.',body:'<section><h2>Communities we serve</h2><ul>'+cityLinks+'</ul></section>'},...cities.map(city=>({path:'service-areas/'+city.slug,city,title:'Collision Estimates and Vehicle Appraisals for '+city.name+', CA',description:'Collision Experts serves '+city.name+' vehicle owners with independent damage estimates, insurance supplements and valuation reviews from our North Highlands facility.',body:'<section><h2>Vehicle claim guidance for '+esc(city.name)+' customers</h2><p>'+esc(city.intro)+'</p><h2>What to prepare</h2><p>'+esc(city.prepare)+'</p><h2>Relevant services</h2><ul>'+city.related.map(slug=>{const s=services.find(s=>s.slug===slug);return '<li><a href="/'+s.slug+'/">'+esc(s.title)+'</a>: '+esc(s.intro)+'</li>'}).join('')+'</ul><p>Claim coverage, eligibility and outcomes vary.</p></section>'}))]
+const cityPages=[{path:'service-areas',title:'Greater Sacramento Service Areas',description:'Independent vehicle damage assessments and collision repair for Greater Sacramento customers at our North Highlands facility.',body:'<section><h2>Communities we serve</h2><ul>'+cityLinks+'</ul></section>'},...cities.map(city=>({path:'service-areas/'+city.slug,city,title:'Collision Estimates and Vehicle Appraisals for '+city.name+', CA',description:'Independent vehicle damage estimates, insurance supplements and valuation reviews for '+city.name+' customers at our North Highlands facility.',body:'<section><h2>Vehicle claim guidance for '+esc(city.name)+' customers</h2><p>'+esc(city.intro)+'</p><h2>What to prepare</h2><p>'+esc(city.prepare)+'</p><h2>Relevant services</h2><ul>'+city.related.map(slug=>{const s=services.find(s=>s.slug===slug);return '<li><a href="/'+s.slug+'/">'+esc(s.title)+'</a>: '+esc(s.intro)+'</li>'}).join('')+'</ul><p>Claim coverage, eligibility and outcomes vary.</p></section>'}))]
 for(const page of cityPages){
  const url=origin+'/'+page.path+'/'
  const title=page.city ? 'Collision Estimates & Appraisals | '+page.city.name+', CA' : page.title+' | Collision Experts'
@@ -250,7 +250,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
    const [heading,detail]=localizedDetails[l.lang][i];
    const ru=l.lang==='ru', path='/'+l.lang+'/'+s.slug+'/', url=origin+path;
    const title=heading+(ru?' в Сакраменто':' у Сакраменто');
-   const description=l.services[i].body+' '+detail;
+   const description=l.services[i].body;
    const nav=variants.map(([lang,p])=>'<a hreflang="'+lang+'" href="'+p+'">'+lang.toUpperCase()+'</a>').join(' | ');
    const schema={'@context':'https://schema.org','@type':'Service',name:title,description,url,provider:{'@id':origin+'/#business',name:'Collision Experts LLC'},areaServed:{'@type':'City',name:'Sacramento, CA'}};
    const body='<header><a href="/'+l.lang+'/">Collision Experts</a><nav>'+nav+'</nav></header><main class="service-main"><div class="service-hero"><div class="service-kicker">COLLISION EXPERTS · SACRAMENTO</div><h1>'+esc(title)+'</h1><p>'+esc(l.services[i].body)+'</p><a class="cta" href="/'+l.lang+'/#payment">'+esc(l.contact)+'</a><a class="cta" href="tel:+19169997975">916-999-7975</a></div><section><h2>'+(ru?'Как мы можем помочь':'Як ми можемо допомогти')+'</h2><p>'+esc(detail)+'</p><p>'+esc(l.note)+'</p></section><section class="service-contact"><h2>'+esc(l.contact)+'</h2><address>6315 Watt Ave #117, North Highlands, CA 95660</address><p><a href="tel:+19169997975">916-999-7975</a></p><a href="/'+l.lang+'/#payment">'+esc(l.contact)+'</a></section><nav><h2>'+esc(l.servicesHeading)+'</h2><ul>'+l.services.map((item,j)=>'<li><a href="/'+l.lang+'/'+item.slug+'/">'+esc(localizedDetails[l.lang][j][0])+'</a></li>').join('')+'</ul></nav></main><footer>Collision Experts LLC | BAR #313071 | <a href="https://search.dca.ca.gov/">DCA</a></footer>';
@@ -327,3 +327,17 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  const privacyFile='dist/privacy/index.html'
  const privacyPage=await readFile(privacyFile,'utf8')
  await writeFile(privacyFile,privacyPage.replace('<div id="root">'+privacyBody+'</div>',()=>'<div id="root">'+privacyHeader+privacyBody+sharedFooters.en+'</div>'))
+
+
+ // Validate the final sitemap HTML, counting decoded characters rather than HTML entities.
+ const finalSitemap = await readFile('dist/sitemap.xml','utf8')
+ for (const [,url] of finalSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const path = new URL(url).pathname
+  const file = join('dist',path.replace(/^\//,''),'index.html')
+  const html = await readFile(file,'utf8')
+  const tags = [...html.matchAll(/<meta\s+name="description"\s+content="([^"]*)"\s*\/?>/gi)]
+  if (tags.length !== 1) throw new Error('Expected one meta description: '+path)
+  const decoded = tags[0][1].replace(/&(amp|lt|gt|quot|#39);/g,(_,entity)=>({'amp':'&','lt':'<','gt':'>','quot':'"','#39':"'"}[entity]))
+  const length = [...decoded].length
+  if (length < 25 || length > 160) throw new Error('Meta description length '+length+': '+path)
+ }
