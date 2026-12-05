@@ -16,8 +16,8 @@ for (const s of services) {
  const faq = [{q:s.question,a:s.answer},...s.faq]
  const related = s.related.map(slug=>services.find(item=>item.slug===slug))
  const relatedLinks = related.map(item=>'<li><a href="/'+item.slug+'/">'+esc(item.title)+'</a></li>').join('')
- const processHtml = '<section><h2>Assessment and service process</h2><ol>'+s.process.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol></section>'
- const faqHtml = faq.map(item=>'<h3>'+esc(item.q)+'</h3><p>'+esc(item.a)+'</p>').join('')
+ const processHtml = '<section class="service-process"><h2>Assessment and service process</h2><ol>'+s.process.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol></section>'
+ const faqHtml = faq.map(item=>'<details><summary>'+esc(item.q)+'</summary><p>'+esc(item.a)+'</p></details>').join('')
  const schema = {'@context':'https://schema.org','@type':'Service',name:s.title,description,url,provider:{'@id':origin+'/#business'},areaServed:['Sacramento','Roseville','Citrus Heights','Rancho Cordova','Folsom','Elk Grove','Rocklin'].map(name=>({'@type':'City',name:name+', CA'})).concat(['North Highlands','Antelope'].map(name=>({'@type':'Place',name:name+', CA'})))}
  const breadcrumb = {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name:s.title,item:url}]}
  let html = template.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(title)+'</title>')
@@ -30,7 +30,7 @@ for (const s of services) {
  html=html.replace(/<link[^>]*rel="preload"[^>]*as="image"[^>]*>/g,'').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'')
  html=html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(tag,raw)=>{const data=JSON.parse(raw); if (!data['@graph']) return tag; data['@graph']=data['@graph'].filter(item=>item['@type']!=='FAQPage'); return '<script type="application/ld+json">'+json(data)+'</script>'})
  html=html.replace('</head>',()=>'<style>'+css+'</style><script type="application/ld+json">'+json(schema)+'</script><script type="application/ld+json">'+json(breadcrumb)+'</script></head>')
- const body='<header><a href="/"><img src="/ce-logo.svg" alt="Collision Experts"></a><a href="tel:+19169997975">916-999-7975</a></header><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / '+esc(s.title)+'</nav><h1>'+esc(s.title)+' in Sacramento</h1><p>'+esc(s.intro)+'</p><a class="cta" href="/#contact">Request a consultation</a><a class="cta" href="tel:+19169997975">Call Collision Experts</a><section><h2>How we can help</h2><p>'+esc(s.scope)+'</p><h2>What to prepare</h2><p>'+esc(s.prepare)+'</p></section>'+processHtml+'<section><h2>Frequently asked questions</h2>'+faqHtml+'</section><section><h2>Serving the Sacramento area</h2><p>We speak English, Russian and Ukrainian.<br><span lang="ru">Говорим по-русски</span> · <span lang="uk">Розмовляємо українською</span></p><p>Collision Experts is located at 6315 Watt Ave #117, North Highlands, CA 95660. We welcome customers from Sacramento, Roseville, Citrus Heights, Rancho Cordova, Folsom, Elk Grove, Rocklin and Antelope. Contact us to discuss your vehicle and service needs.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=6315+Watt+Ave+%23117+North+Highlands+CA+95660">Get directions to our North Highlands facility</a> | <a href="tel:+19169997975">916-999-7975</a></p><nav aria-label="Related services"><h2>Related services</h2><ul>'+relatedLinks+'</ul><h2>All services</h2><ul>'+links+'</ul></nav></section></main><footer><a href="/">Collision Experts</a> | <a href="/about-us/">About Us</a> | <a href="/case-studies/">Case Studies</a> | <a href="/resources/">Resources</a> | <a href="/privacy/">Privacy policy</a><p>Collision Experts LLC | California BAR Automotive Repair Dealer registration #313071 | <a href="tel:+19169997975">916-999-7975</a> | <a href="https://search.dca.ca.gov/">Verify registration in the California DCA registry</a></p></footer>'
+ const body='<header><a href="/"><img src="/ce-logo.svg" alt="Collision Experts"></a><a href="tel:+19169997975">916-999-7975</a></header><main class="service-main"><nav aria-label="Breadcrumb"><a href="/">Home</a> / '+esc(s.title)+'</nav><div class="service-hero"><div class="service-kicker">COLLISION EXPERTS · SACRAMENTO</div><h1>'+esc(s.title)+' in Sacramento</h1><p>'+esc(s.intro)+'</p><a class="cta" href="/#payment">Request a consultation</a><a class="cta" href="tel:+19169997975">Call Collision Experts</a></div><section class="service-overview"><div><h2>How we can help</h2><p>'+esc(s.scope)+'</p></div><div><h2>What to prepare</h2><p>'+esc(s.prepare)+'</p></div></section>'+processHtml+'<section class="service-faq"><h2>Frequently asked questions</h2>'+faqHtml+'</section><section><h2>Serving the Sacramento area</h2><p>We speak English, Russian and Ukrainian.<br><span lang="ru">Говорим по-русски</span> · <span lang="uk">Розмовляємо українською</span></p><p>Collision Experts is located at 6315 Watt Ave #117, North Highlands, CA 95660. We welcome customers from Sacramento, Roseville, Citrus Heights, Rancho Cordova, Folsom, Elk Grove, Rocklin and Antelope. Contact us to discuss your vehicle and service needs.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=6315+Watt+Ave+%23117+North+Highlands+CA+95660">Get directions to our North Highlands facility</a> | <a href="tel:+19169997975">916-999-7975</a></p><nav aria-label="Related services"><h2>Related services</h2><ul>'+relatedLinks+'</ul><h2>All services</h2><ul>'+links+'</ul></nav></section></main><footer><a href="/">Collision Experts</a> | <a href="/about-us/">About Us</a> | <a href="/case-studies/">Case Studies</a> | <a href="/resources/">Resources</a> | <a href="/privacy/">Privacy policy</a><p>Collision Experts LLC | California BAR Automotive Repair Dealer registration #313071 | <a href="tel:+19169997975">916-999-7975</a> | <a href="https://search.dca.ca.gov/">Verify registration in the California DCA registry</a></p></footer>'
  html=html.replace('<div id="root"></div>',()=>body)
  if (!html.includes(esc(description)) || !html.includes(faqHtml) || !html.includes(processHtml) || html.includes('<div id="root"></div>')) throw new Error('Incomplete service page: '+s.slug)
  await mkdir(join('dist',s.slug),{recursive:true})
@@ -240,7 +240,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
    const description=l.services[i].body+' '+detail;
    const nav=variants.map(([lang,p])=>'<a hreflang="'+lang+'" href="'+p+'">'+lang.toUpperCase()+'</a>').join(' | ');
    const schema={'@context':'https://schema.org','@type':'Service',name:title,description,url,provider:{'@id':origin+'/#business',name:'Collision Experts LLC'},areaServed:{'@type':'City',name:'Sacramento, CA'}};
-   const body='<header><a href="/'+l.lang+'/">Collision Experts</a><nav>'+nav+'</nav></header><main><h1>'+esc(title)+'</h1><p>'+esc(l.services[i].body)+'</p><section><h2>'+(ru?'Как мы можем помочь':'Як ми можемо допомогти')+'</h2><p>'+esc(detail)+'</p><p>'+esc(l.note)+'</p></section><section><h2>'+esc(l.contact)+'</h2><address>6315 Watt Ave #117, North Highlands, CA 95660</address><p><a href="tel:+19169997975">916-999-7975</a></p><a href="/'+l.lang+'/#payment">'+esc(l.contact)+'</a></section><nav><h2>'+esc(l.servicesHeading)+'</h2><ul>'+l.services.map((item,j)=>'<li><a href="/'+l.lang+'/'+item.slug+'/">'+esc(localizedDetails[l.lang][j][0])+'</a></li>').join('')+'</ul></nav></main><footer>Collision Experts LLC | BAR #313071 | <a href="https://search.dca.ca.gov/">DCA</a></footer>';
+   const body='<header><a href="/'+l.lang+'/">Collision Experts</a><nav>'+nav+'</nav></header><main class="service-main"><div class="service-hero"><div class="service-kicker">COLLISION EXPERTS · SACRAMENTO</div><h1>'+esc(title)+'</h1><p>'+esc(l.services[i].body)+'</p><a class="cta" href="/'+l.lang+'/#payment">'+esc(l.contact)+'</a><a class="cta" href="tel:+19169997975">916-999-7975</a></div><section><h2>'+(ru?'Как мы можем помочь':'Як ми можемо допомогти')+'</h2><p>'+esc(detail)+'</p><p>'+esc(l.note)+'</p></section><section class="service-contact"><h2>'+esc(l.contact)+'</h2><address>6315 Watt Ave #117, North Highlands, CA 95660</address><p><a href="tel:+19169997975">916-999-7975</a></p><a href="/'+l.lang+'/#payment">'+esc(l.contact)+'</a></section><nav><h2>'+esc(l.servicesHeading)+'</h2><ul>'+l.services.map((item,j)=>'<li><a href="/'+l.lang+'/'+item.slug+'/">'+esc(localizedDetails[l.lang][j][0])+'</a></li>').join('')+'</ul></nav></main><footer>Collision Experts LLC | BAR #313071 | <a href="https://search.dca.ca.gov/">DCA</a></footer>';
    const html='<!doctype html><html lang="'+l.lang+'"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+' | Collision Experts</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+url+'">'+hreflang+'<link rel="icon" href="/ce-logo.svg"><style>'+css+'</style><script type="application/ld+json">'+json(schema)+'</script></head><body>'+body+'</body></html>';
    await mkdir(join('dist',l.lang,s.slug),{recursive:true});
    await writeFile(join('dist',l.lang,s.slug,'index.html'),html);
@@ -266,6 +266,28 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
   if(!match)throw new Error('Missing shared React footer: '+lang)
   sharedFooters[lang]=match[0]
  }
+ const serviceCss = `
+ .service-main{max-width:1160px;padding:24px clamp(16px,4vw,48px) 56px;box-sizing:border-box}
+ .service-main *{box-sizing:border-box}
+ .service-main .service-hero{background:#fff;border:1px solid #e5e7eb;border-radius:24px;padding:clamp(24px,5vw,64px);margin:20px 0 28px;position:relative;overflow:hidden;border-top:4px solid #1c68ff}
+ .service-kicker{font-size:12px;letter-spacing:.12em;font-weight:700;color:#1554c9}
+ .service-hero h1{max-width:850px;margin:16px 0;font-size:clamp(2rem,4.5vw,3.4rem);overflow-wrap:anywhere}
+ .service-hero p{max-width:72ch;font-size:clamp(16px,2vw,19px);color:#475569}
+ .service-main .cta{border-radius:999px;margin:8px 8px 0 0;max-width:100%;white-space:normal}
+ .service-hero .cta[href^="tel:"]{background:white;color:#1554c9;border:1px solid #1554c9}
+ .service-main section{margin:20px 0;padding:clamp(20px,3vw,36px)}
+ .service-main h2{margin-top:0;font-size:clamp(1.35rem,2.5vw,1.8rem)}
+ .service-overview{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+ .service-overview>div+div{border-left:1px solid #e5e7eb;padding-left:28px}
+ .service-process ol{list-style:none;counter-reset:steps;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+ .service-process li{counter-increment:steps;background:#f5f7fa;border-radius:14px;padding:20px}
+ .service-process li:before{content:counter(steps,decimal-leading-zero);display:block;color:#1554c9;font-weight:700;font-size:1.4rem;margin-bottom:10px}
+ .service-faq details{border-top:1px solid #e5e7eb;padding:16px 0}
+ .service-faq summary{cursor:pointer;font-weight:600}
+ .service-faq details p{color:#475569;margin-bottom:0}
+ .service-main nav ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+ @media(max-width:640px){.service-overview{grid-template-columns:1fr;gap:12px}.service-overview>div+div{border-left:0;border-top:1px solid #e5e7eb;padding:20px 0 0}.service-hero .cta{display:block;text-align:center;margin-right:0}}
+ `
  const shellPages=[...services.map(s=>s.slug), 'about-us','case-studies',...resourcePages.map(p=>p.path),...brandPages.map(p=>p.path),...cityPages.map(p=>p.path),...localizedUrls.map(url=>new URL(url).pathname.replace(/^\/|\/$/g,''))]
  for(const path of shellPages){
   const file=join('dist',path,'index.html')
@@ -283,7 +305,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
   const languageItems=[['English',''],['Русский','/ru'],['Українська','/uk']].map(([name,p])=>[name,p+'/'+(isService?slug+'/':'')])
   const header='<header class="site-header"><a class="site-brand" href="'+home+'"><img src="/ce-logo.svg" alt=""><span>COLLISION<br>EXPERTS</span></a><nav class="site-nav" aria-label="'+tr('Main navigation','Главное меню','Головне меню')+'">'+group(tr('Services','Услуги','Послуги'),serviceItems)+group(tr('Resources','Полезное','Корисне'),resourceItems)+group(tr('About Us','О нас','Про нас'),aboutItems)+group(lang==='uk'?'UA':lang.toUpperCase(),languageItems)+'</nav><a class="site-call" href="tel:+19169997975">'+tr('Call Us','Позвонить','Зателефонувати')+'</a></header>'
   const footer=sharedFooters[lang]
-  page=page.replace(/<header>[\s\S]*?<\/header>/,()=>header).replace(/<footer>[\s\S]*?<\/footer>/,()=>footer).replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'').replace('</head>',()=>'<style>'+shellCss+'</style></head>')
+  page=page.replace(/<header>[\s\S]*?<\/header>/,()=>header).replace(/<footer>[\s\S]*?<\/footer>/,()=>footer).replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'').replace('</head>',()=>'<style>'+shellCss+(isService?serviceCss:'')+'</style></head>')
   if(!page.includes(header)||!page.includes(footer))throw new Error('Missing common navigation: '+path)
   await writeFile(file,page)
  }
