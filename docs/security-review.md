@@ -1,0 +1,3 @@
+# Security review
+Stripe: VITE_STRIPE_SECRET_KEY is referenced in browser code. Confirm whether it is a public payment link identifier or a secret. If secret, revoke and rotate immediately. Replace configuration with a complete public Stripe Payment Link before removing legacy configuration. Never place secret keys in VITE variables.
+EmailJS: client-side CAPTCHA presence is not server verification. Enable CAPTCHA verification in EmailJS or migrate to a server endpoint with verification and rate limiting. Restrict allowed origins. Review Maps key referrer and API restrictions. No live credentials were inspected.
