@@ -105,10 +105,7 @@ const FeedbackCard: FC<FeedbackCardProps> = ({ review }) => {
 				<div className='mb-3 leading-normal font-semibold'>
 					{review.title}
 				</div>
-				<div
-					dangerouslySetInnerHTML={{ __html: review.description }}
-					className='leading-normal'
-				/>
+				<div className='leading-normal whitespace-pre-line'>{review.description}</div>
 			</div>
 
 			<div>
