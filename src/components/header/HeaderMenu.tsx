@@ -27,7 +27,7 @@ export default function HeaderMenu() {
    { label: t('Rental Reimbursement Support'), id: 'rental' }
   ] },
   { key: 'resources', label: label('Resources', 'Полезное', 'Корисне'), entries: [
-   { label: label('Articles & Guides', 'Статьи и руководства', 'Статті та посібники'), href: '/resources/' },
+   { label: label('Articles & Guides', 'Статьи и руководства', 'Статті та посібники'), href: lang === 'ru' ? '/ru/resources/' : '/resources/' },
    { label: label('Case Studies', 'Наши кейсы', 'Наші кейси'), href: '/case-studies/' },
    { label: label('Vehicle Brands', 'Марки автомобилей', 'Марки автомобілів'), href: '/vehicle-brands/' },
    { label: t('FAQ'), id: 'faq' }
