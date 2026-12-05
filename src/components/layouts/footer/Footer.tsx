@@ -1,21 +1,18 @@
 import { useTranslation } from '@hooks/useTranslation'
-import { footerNavs } from '@assets/footer-nav.data'
+import cities from '../../../content/cities.json'
 import Container from '@components/container/Container'
 import Logo from '@components/logo/Logo'
 import SocialBtn from '@components/ui/social-btn/SocialBtn'
-import { useScrollStore } from '@store/scroll.store'
-import clsx from 'clsx'
 
 const Footer = () => {
  const {t, lang} = useTranslation()
-	const { scrollToSection } = useScrollStore()
-
-	const handleScrollClick = (id?: string) => {
-		if (!id) return
-		scrollToSection(id)
-	}
-
-	return (
+ const prefix = lang === 'en' ? '' : '/' + lang
+ const groups = [
+ {title: t('Services'), links: [['Collision Damage Estimates','collision-estimates'],['Insurance Supplement Estimates','insurance-supplements'],['Total Loss Valuations','total-loss'],['Diminished Value','diminished-value'],['Appraisal Clause','appraisal-clause'],['Post-Accident Inspections','vehicle-inspections'],['Collision Repair','collision-repair'],['Commercial Truck Estimates','truck-estimates']].map(([name,slug])=>({name:t(name),href:prefix+'/'+slug+'/'}))},
+ {title: lang === 'ru' ? 'Полезное' : lang === 'uk' ? 'Корисне' : 'Resources', links: [{name:t('Vehicle insurance claim guides'),href:'/resources/'},{name:t('View our case studies'),href:'/case-studies/'},{name:t('Explore vehicle brands'),href:'/vehicle-brands/'},{name:t('Service areas'),href:'/service-areas/'},{name:t('FAQ'),href:prefix+'/#faq'},{name:'Sitemap',href:'/sitemap.xml'}]},
+ {title: lang === 'ru' ? 'Компания' : lang === 'uk' ? 'Компанія' : 'Company', links: [{name:t('About Collision Experts'),href:'/about-us/'},{name:t('Customer reviews'),href:prefix+'/#feedback'},{name:t('Contact Us'),href:prefix+'/#payment'},{name:t('Privacy Policy'),href:'/privacy'},{name:'Google Maps',href:'https://www.google.com/maps/search/?api=1&query=6315+Watt+Ave+%23117+North+Highlands+CA+95660'}]}
+ ]
+ return (
 		<footer className='bg-[#0D1113]'>
 			<Container>
 				<div className='grid gap-8 py-8 text-white md:grid-cols-2 md:py-10 lg:grid-cols-4 lg:py-12'>
@@ -52,42 +49,12 @@ const Footer = () => {
 						</div>
 					</div>
 
-					{footerNavs.map((item, index) => (
-						<div
-							key={index}
-							className='group flex flex-col gap-6 not-last:border-b not-last:border-white/5 not-last:pb-8 md:gap-8 md:border-none md:pb-0 md:last:col-span-2'
-						>
-							<div className={clsx('text-white', !item.title && 'opacity-0')}>
-								<b>{t(item.title ?? 'Other')}</b>
-							</div>
-
-							<div className='flex flex-col gap-3 group-last:grid group-last:grid-cols-2 md:gap-4'>
-								{item.list.map((link, i) =>
-									link.id ? (
-										<button
-											key={i}
-											type='button'
-											className='text-left cursor-pointer hover:text-white/80 transition'
-											onClick={() => handleScrollClick(link.id)}
-										>
-											{t(link.title)}
-										</button>
-									) : (
-										<span
-											key={i}
-											className='text-left text-white/60 cursor-default'
-										>
-											{t(link.title)}
-										</span>
-									)
-								)}
-							</div>
-						</div>
-					))}
+					{groups.map(group => <nav key={group.title} aria-label={group.title} className='flex flex-col gap-3'><h2 className='font-semibold'>{group.title}</h2>{group.links.map(link=><a key={link.href} href={link.href} className='text-sm text-white/80 hover:text-white hover:underline'>{link.name}</a>)}</nav>)}
 				</div>
 			</Container>
 
-			<Container><div className='border-t border-white/10 py-4 text-sm leading-normal text-white/80'>
+			<Container><div className='border-t border-white/10 py-4 text-sm text-white/80'><p className='mb-2 font-semibold'>{t('Service areas')}</p><div className='flex flex-wrap gap-x-4 gap-y-2'>{cities.map(city=><a key={city.slug} href={'/service-areas/'+city.slug+'/'} className='hover:underline'>{city.name}</a>)}</div><p className='mt-3'>6315 Watt Ave #117, North Highlands, CA 95660</p></div></Container>
+<Container><div className='border-t border-white/10 py-4 text-sm leading-normal text-white/80'>
   <p>Collision Experts LLC | {lang === 'ru' ? 'Регистрация BAR (Automotive Repair Dealer)' : lang === 'uk' ? 'Реєстрація BAR (Automotive Repair Dealer)' : 'California BAR Automotive Repair Dealer registration'} #313071</p>
   <p><a href='tel:+19169997975'>916-999-7975</a> | <a className='underline' href='https://search.dca.ca.gov/' target='_blank' rel='noopener noreferrer'>{lang === 'ru' ? 'Проверить регистрацию в реестре DCA' : lang === 'uk' ? 'Перевірити реєстрацію в реєстрі DCA' : 'Verify registration in the California DCA registry'}</a></p>
 </div></Container>
