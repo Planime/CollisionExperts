@@ -1,5 +1,6 @@
 import { useTranslation } from '@hooks/useTranslation'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { FiGlobe, FiChevronDown } from 'react-icons/fi'
 import Container from '@components/container/Container'
 import Logo from '@components/logo/Logo'
 import { useScrollStore } from '@store/scroll.store'
@@ -7,6 +8,7 @@ import HeaderMenu from './HeaderMenu'
 
 const Header = () => {
  const { t, lang } = useTranslation()
+ const navigate = useNavigate()
 	const { scrollToSection } = useScrollStore()
 
 	const handleScrollToBlock = (id: string) => {
@@ -16,7 +18,7 @@ const Header = () => {
 	return (
 		<header className="fixed top-0 left-0 z-50 isolate w-full px-2 md:px-[52px] bg-white opacity-100">
 			<Container>
-				<div className="relative z-1 flex h-14 items-center gap-3 py-1.5 md:h-20 md:gap-8 md:py-3">
+				<div className="relative z-1 flex h-14 items-center gap-1 py-1.5 md:h-20 md:gap-8 md:py-3">
 
 					{/* Background shape */}
 					<span className="clip-custom absolute top-0 left-1/2 -z-10 h-full w-[calc(100%+48px)] -translate-x-1/2 md:w-[calc(100%+104px)]" />
@@ -30,9 +32,19 @@ const Header = () => {
 					</div>
 
 					{/* RIGHT SIDE BUTTONS */}
-					<div className="ml-auto flex items-center gap-2">
+					<div className="ml-auto flex items-center gap-1 md:gap-2">
 
-						<nav className="flex gap-2 text-xs font-medium whitespace-nowrap" aria-label="Languages">{(['en','ru','uk'] as const).map(code => <Link key={code} to={code === 'en' ? '/' : '/'+code+'/'} lang={code} hrefLang={code} aria-current={lang === code ? 'page' : undefined} className={lang === code ? 'font-bold underline' : ''}>{code === 'uk' ? 'UA' : code.toUpperCase()}</Link>)}</nav>
+						<nav className="hidden md:flex gap-2 text-xs font-medium whitespace-nowrap" aria-label="Languages">{(['en','ru','uk'] as const).map(code => <Link key={code} to={code === 'en' ? '/' : '/'+code+'/'} lang={code} hrefLang={code} aria-current={lang === code ? 'page' : undefined} className={lang === code ? 'font-bold underline' : ''}>{code === 'uk' ? 'UA' : code.toUpperCase()}</Link>)}</nav>
+						<div className="relative flex h-10 shrink-0 items-center rounded-full border border-gray-300 px-2 md:hidden">
+							<FiGlobe aria-hidden="true" className="h-4 w-4" />
+							<span aria-hidden="true" className="mx-1 text-xs font-semibold">{lang === 'uk' ? 'UA' : lang.toUpperCase()}</span>
+							<FiChevronDown aria-hidden="true" className="h-3 w-3" />
+							<select aria-label={lang === 'ru' ? 'Язык' : lang === 'uk' ? 'Мова' : 'Language'} value={lang} onChange={event => navigate(event.target.value === 'en' ? '/' : '/' + event.target.value + '/')} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">
+								<option value="en">English</option>
+								<option value="ru">Русский</option>
+								<option value="uk">Українська</option>
+							</select>
+						</div>
 						{/* CONTACT US (icon only on mobile) */}
 						<button
 							type="button"
@@ -45,7 +57,7 @@ const Header = () => {
 								text-sm font-semibold text-[#1F4FFF]
 								hover:bg-[#1F4FFF] hover:text-white
 								transition
-								max-md:h-10
+								max-md:h-10 max-md:w-10 max-md:justify-center max-md:px-0
 							"
 						>
 							{/* Chat Icon */}
@@ -75,7 +87,7 @@ const Header = () => {
 								text-sm font-semibold text-white
 								hover:bg-[#28A24F]
 								transition
-								max-md:h-10
+								max-md:h-10 max-md:w-10 max-md:justify-center max-md:px-0
 							"
 						>
 							<svg
