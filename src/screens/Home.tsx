@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useTranslation } from '@hooks/useTranslation'
 import locales from '../content/locales.json'
 import articles from '../content/articles.json'
+import ruArticles from '../content/articles-ru.json'
 import Container from '@components/container/Container'
 import Header from '@components/header/Header'
 import Hero from '@components/layouts/Hero'
@@ -69,14 +70,14 @@ function Home() {
                     <section aria-labelledby='articles-heading'>
                         <div className='mb-6 flex flex-wrap items-center justify-between gap-4'>
                             <h2 id='articles-heading' className='text-2xl font-semibold md:text-3xl'>{lang === 'ru' ? 'Полезные статьи' : lang === 'uk' ? 'Корисні статті' : 'Featured Articles'}</h2>
-                            <a className='rounded-full border border-[#1C68FF] px-5 py-2 text-sm font-semibold text-[#1C68FF]' href='/resources/'>{lang === 'ru' ? 'Все статьи' : lang === 'uk' ? 'Усі статті' : 'All articles'}</a>
+                            <a className='rounded-full border border-[#1C68FF] px-5 py-2 text-sm font-semibold text-[#1C68FF]' href={lang === 'ru' ? '/ru/resources/' : '/resources/'}>{lang === 'ru' ? 'Все статьи' : lang === 'uk' ? 'Усі статті' : 'All articles'}</a>
                         </div>
                         <div className='grid gap-4 md:grid-cols-3'>
-                            {articles.slice(0,3).map(article => <article key={article.slug} lang='en' className='flex flex-col gap-3 rounded-2xl border border-gray-200 bg-[#FAFAFA] p-6'>
-                                <span className='text-xs font-semibold uppercase tracking-wide text-[#1C68FF]'>Claim guide</span>
-                                <h3 className='text-lg font-semibold'><a href={'/resources/'+article.slug+'/'}>{article.title}</a></h3>
+                            {(lang === 'ru' ? ruArticles : articles).slice(0,3).map(article => <article key={article.slug} lang={lang === 'ru' ? 'ru' : 'en'} className='flex flex-col gap-3 rounded-2xl border border-gray-200 bg-[#FAFAFA] p-6'>
+                                <span className='text-xs font-semibold uppercase tracking-wide text-[#1C68FF]'>{lang === 'ru' ? 'Экспертная статья' : 'Claim guide'}</span>
+                                <h3 className='text-lg font-semibold'><a href={(lang === 'ru' ? '/ru/resources/' : '/resources/')+article.slug+'/'}>{article.title}</a></h3>
                                 <p className='text-sm leading-relaxed'>{article.description}</p>
-                                <a className='mt-auto text-sm font-semibold text-[#1C68FF] underline' href={'/resources/'+article.slug+'/'}>Read article →</a>
+                                <a className='mt-auto text-sm font-semibold text-[#1C68FF] underline' href={(lang === 'ru' ? '/ru/resources/' : '/resources/')+article.slug+'/'}>{lang === 'ru' ? 'Читать статью' : 'Read article →'}</a>
                             </article>)}
                         </div>
                     </section>
