@@ -1,6 +1,6 @@
 import { useTranslation } from '@hooks/useTranslation'
 import { useNavigate } from 'react-router-dom'
-import { FiGlobe, FiChevronDown } from 'react-icons/fi'
+import { FiChevronDown } from 'react-icons/fi'
 import Container from '@components/container/Container'
 import Logo from '@components/logo/Logo'
 import HeaderMenu from './HeaderMenu'
@@ -28,13 +28,15 @@ const Header = () => {
 					<div className="ml-auto flex items-center gap-1 md:gap-2">
 
 						<div className="relative flex h-10 shrink-0 items-center rounded-full border border-gray-300 px-2 focus-within:ring-2 focus-within:ring-blue-500">
-							<FiGlobe aria-hidden="true" className="h-4 w-4" />
+							<svg aria-hidden="true" viewBox="0 0 20 14" className="h-[14px] w-5 shrink-0 rounded-[2px] ring-1 ring-black/10">
+								{lang === 'uk' ? <><path fill="#0057B7" d="M0 0h20v7H0z"/><path fill="#FFD700" d="M0 7h20v7H0z"/></> : lang === 'ru' ? <><path fill="#fff" d="M0 0h20v14H0z"/><path fill="#0039A6" d="M0 4.67h20v4.66H0z"/><path fill="#D52B1E" d="M0 9.33h20V14H0z"/></> : <><path fill="#fff" d="M0 0h20v14H0z"/>{Array.from({length:7},(_,i)=><rect key={i} x="0" y={i*28/13} width="20" height={14/13} fill="#B22234"/>)}<rect width="8" height={98/13} fill="#3C3B6E"/>{Array.from({length:9},(_,r)=>Array.from({length:r%2?5:6},(_,c)=><circle key={r+'-'+c} cx={0.7+c*1.3+(r%2?0.65:0)} cy={0.55+r*0.8} r="0.23" fill="white"/>))}</>}
+							</svg>
 							<span aria-hidden="true" className="mx-1 text-xs font-semibold">{lang === 'uk' ? 'UA' : lang.toUpperCase()}</span>
 							<FiChevronDown aria-hidden="true" className="h-3 w-3" />
 							<select aria-label={lang === 'ru' ? 'Язык' : lang === 'uk' ? 'Мова' : 'Language'} value={lang} onChange={event => navigate(event.target.value === 'en' ? '/' : '/' + event.target.value + '/')} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">
-								<option value="en">English</option>
-								<option value="ru">Русский</option>
-								<option value="uk">Українська</option>
+								<option value="en">🇺🇸 English</option>
+								<option value="ru">🇷🇺 Русский</option>
+								<option value="uk">🇺🇦 Українська</option>
 							</select>
 						</div>
 						
