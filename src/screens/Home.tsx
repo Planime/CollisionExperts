@@ -55,7 +55,7 @@ function Home() {
 
 				<div id='feedback' className='overlap-next'>
 					<DeferredSection fallback={<section className='p-6'><h2 className='text-2xl font-semibold'>{t("Customer reviews")}</h2><p>{t("Read customer feedback when this section loads.")}</p></section>}><Suspense fallback={<p role='status'>{t("Loading reviews...")}</p>}><Feedback /></Suspense></DeferredSection>
-					<Container className='pb-6 text-center'><a className='text-accent underline' href='https://maps.app.goo.gl/RAbmyLP1sFEEfxdMA' target='_blank' rel='noopener noreferrer'>{lang === 'ru' ? 'Читайте отзывы клиентов в Google' : lang === 'uk' ? 'Читайте відгуки клієнтів у Google' : 'Read our customer reviews on Google'}</a></Container>
+					
 				</div>
 
                 <Container className='my-12 md:my-16'>
@@ -86,12 +86,7 @@ function Home() {
                         {guidance.faq.map(item => <details key={item.q} className='border-b border-gray-200 py-4'><summary className='font-semibold cursor-pointer'>{t(item.q)}</summary><p className='mt-3'>{t(item.a)}</p></details>)}
                     </section>
                     {locale && <section className='my-6 rounded-2xl border border-gray-200 bg-white p-5 md:p-8' aria-labelledby='local-faq-heading'><h2 id='local-faq-heading' className='text-2xl font-semibold mb-4'>{locale.faqHeading}</h2>{locale.faq.map(([q,a]) => <details key={q} className='border-b border-gray-200 py-4'><summary className='font-semibold cursor-pointer'>{q}</summary><p className='mt-3'>{a}</p></details>)}<p className='mt-4'>{locale.note}</p></section>}
-                    <section className='my-6 rounded-2xl bg-[#FAFAFA] p-5 md:p-8' aria-labelledby='case-study-heading'>
-                        <h2 id='case-study-heading' className='text-2xl font-semibold mb-4'>{t('Case study:')} {t(guidance.story.title)}</h2>
-                        <p>{t(guidance.story.body)}</p>
-                        <p className='mt-3'><a className='text-accent underline' href='/case-studies/'>{t("View our case studies")}</a></p>
-                        <p className='mt-3'><a className='text-accent underline' href={(lang === 'en' ? '' : '/'+lang) + '/total-loss/'}>{t("Total loss valuations")}</a>{' | '}<a className='text-accent underline' href={(lang === 'en' ? '' : '/'+lang) + '/appraisal-clause/'}>{t("Appraisal clause services")}</a></p>
-                    </section>
+                    
                 </Container>
 				</div>
 
@@ -99,7 +94,7 @@ function Home() {
 					<Contacts />
 				</div>
 
-				<Container className='my-28'>
+				<Container className='my-12 md:my-16'>
 					<Banner />
 				</Container>
 				<Container className='my-12'>
@@ -111,7 +106,7 @@ function Home() {
 						<a className='text-accent underline' href='tel:+19169997975'>{t("Call 916-999-7975")}</a>
 					</section>
 					<p className='mb-6'><a className='text-accent underline' href='/about-us/'>{t("About Collision Experts")}</a> - {t("learn about our independent assessments and repair facility.")}</p>
-					<p className='mb-6'><a className='text-accent underline' href='/resources/'>{t("Vehicle insurance claim guides")}</a> - {t("practical information about estimates and valuation disputes.")}</p>
+					
 					<p className='mb-6'><a className='text-accent underline' href='/vehicle-brands/'>{t("Explore vehicle brands")}</a> - {t("vehicle-specific assessment and valuation considerations.")}</p>
 					<nav className='mb-6 rounded-2xl border border-gray-200 p-5 md:p-8' aria-label={t('Service areas')}><h2 className='text-2xl font-semibold mb-4'>{t('Service areas')}</h2><ul className='grid gap-3 sm:grid-cols-2'>{cities.map(city => <li key={city.slug}><a className='text-accent underline' href={'/service-areas/'+city.slug+'/'} hrefLang='en'>{city.name}</a></li>)}</ul><p className='mt-3'><a className='text-accent underline' href='/service-areas/' hrefLang='en'>{t('All service areas')}</a>{lang !== 'en' && ' (EN)'}</p></nav>
 					<nav id='service-directory' className='rounded-2xl border border-gray-200 p-5 md:p-8' aria-label={t('Explore our services')}>
