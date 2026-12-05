@@ -173,7 +173,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  // content on mount; the same HTML is served to visitors and crawlers.
  const { renderHome } = await import('../.prerender/entry-server.js')
  const home = renderHome()
- if (!home.includes('Vehicle insurance claim questions') || !home.includes('href="/case-studies/"') || !home.includes('href="/collision-estimates/"') || !home.includes('Розмовляємо українською')) throw new Error('React prerender missing expected homepage content')
+ if (!home.includes('What should I do if insurance underestimates my car damage?') || !home.includes('href="/case-studies/"') || !home.includes('href="/collision-estimates/"') || !home.includes('Розмовляємо українською')) throw new Error('React prerender missing expected homepage content')
  const root = '<div id="root"></div>'
  if (!template.includes(root)) throw new Error('Missing React root in built HTML')
  const homepage = template.replace(root,()=>'<div id="root">'+home+'</div>').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'')
@@ -193,11 +193,11 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
    if(!data['@graph'])return tag
    data['@graph']=data['@graph'].filter(item=>item['@type']!=='FAQPage')
    data['@graph'].push({'@type':'WebPage','@id':origin+path+'#page',url:origin+path,name:l.title,description:l.description,inLanguage:l.lang,isPartOf:{'@id':origin+'/#website'},publisher:{'@id':origin+'/#business'}})
-   const questions=[...guidance.faq.map(item=>({q:translate(item.q),a:translate(item.a)})).filter(item=>item.q&&item.a),...l.faq.map(([q,a])=>({q,a}))]
+   const questions=[...guidance.faq.filter((_,i)=>[3,4].includes(i)).map(item=>({q:translate(item.q),a:translate(item.a)})).filter(item=>item.q&&item.a),...l.faq.filter((_,i)=>![7,8,11].includes(i)).map(([q,a])=>({q,a}))]
    if(questions.length)data['@graph'].push({'@type':'FAQPage','@id':origin+path+'#faq',inLanguage:l.lang,mainEntity:questions.map(item=>({'@type':'Question',name:item.q,acceptedAnswer:{'@type':'Answer',text:item.a}}))})
    return '<script type="application/ld+json">'+json(data)+'</script>'
   })
-  if (!localized.includes(l.heroHeading) || !l.faq.every(([q])=>localized.includes(esc(q)) || localized.includes(q))) throw new Error('Missing localized SEO content: '+l.lang)
+  if (!localized.includes(l.heroHeading) || !l.faq.filter((_,i)=>![7,8,11].includes(i)).every(([q])=>localized.includes(esc(q)) || localized.includes(q))) throw new Error('Missing localized SEO content: '+l.lang)
   await writeFile('dist'+path+'index.html',page)
  }
  const overview = '# Collision Experts\n\n> Independent vehicle damage estimates and collision repair in Greater Sacramento, California.\n\n6315 Watt Ave #117, North Highlands, CA 95660. Phone: 916-999-7975. Email: collisionexperts.claims@gmail.com. Customer service in English, Russian and Ukrainian.\n\nLegal name: Collision Experts LLC. California BAR Automotive Repair Dealer registration #313071. Verify current status: https://search.dca.ca.gov/\n\n## Services\n\n'+services.map(s=>'- ['+s.title+']('+origin+'/'+s.slug+'/): '+s.intro).join('\n')+'\n\n- [About Us]('+aboutUrl+'): '+about.description+'\n- [Case Studies]('+casesUrl+')\n- [Homepage]('+origin+'/)\n'
@@ -259,6 +259,13 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  main>section{border:1px solid #e5e7eb;box-shadow:0 4px 16px #00000006}main>nav[aria-label="Breadcrumb"]{font-size:14px;color:#555}main>h1{margin-bottom:16px}main>p{max-width:80ch}
  @media(max-width:760px){.site-header{gap:10px}.site-brand{font-size:16px}.site-brand img{width:40px;height:40px}.site-nav{order:3;width:100%;gap:16px;justify-content:space-between}.site-nav details ul{position:static;min-width:0;max-width:100%;box-shadow:none}.site-nav details[open]{width:100%}.site-call{padding:8px 12px;font-size:14px}}
  `
+ const sharedFooters={}
+ for(const lang of ['en','ru','uk']){
+  const markup=lang==='en'?home:renderHome('/'+lang+'/')
+  const match=markup.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)
+  if(!match)throw new Error('Missing shared React footer: '+lang)
+  sharedFooters[lang]=match[0]
+ }
  const serviceCss = `
  .service-main{max-width:1160px;padding:24px clamp(16px,4vw,48px) 56px;box-sizing:border-box}
  .service-main *{box-sizing:border-box}
@@ -297,8 +304,11 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
   const isService=services.some(s=>s.slug===slug)
   const languageItems=[['English',''],['Русский','/ru'],['Українська','/uk']].map(([name,p])=>[name,p+'/'+(isService?slug+'/':'')])
   const header='<header class="site-header"><a class="site-brand" href="'+home+'"><img src="/ce-logo.svg" alt=""><span>COLLISION<br>EXPERTS</span></a><nav class="site-nav" aria-label="'+tr('Main navigation','Главное меню','Головне меню')+'">'+group(tr('Services','Услуги','Послуги'),serviceItems)+group(tr('Resources','Полезное','Корисне'),resourceItems)+group(tr('About Us','О нас','Про нас'),aboutItems)+group(lang==='uk'?'UA':lang.toUpperCase(),languageItems)+'</nav><a class="site-call" href="tel:+19169997975">'+tr('Call Us','Позвонить','Зателефонувати')+'</a></header>'
-  const footer='<footer class="site-footer">'+[[tr('Home','Главная','Головна'),home],...resourceItems.slice(0,3),...aboutItems.slice(0,3),[tr('Privacy policy','Конфиденциальность','Конфіденційність'),'/privacy/']].map(([name,href])=>'<a href="'+esc(href)+'">'+esc(name)+'</a>').join('')+'<p>Collision Experts LLC | California BAR Automotive Repair Dealer registration #313071 | <a href="https://search.dca.ca.gov/">DCA</a><br>6315 Watt Ave #117, North Highlands, CA 95660 | <a href="tel:+19169997975">916-999-7975</a></p></footer>'
+  const footer=sharedFooters[lang]
   page=page.replace(/<header>[\s\S]*?<\/header>/,()=>header).replace(/<footer>[\s\S]*?<\/footer>/,()=>footer).replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'').replace('</head>',()=>'<style>'+shellCss+(isService?serviceCss:'')+'</style></head>')
   if(!page.includes(header)||!page.includes(footer))throw new Error('Missing common navigation: '+path)
   await writeFile(file,page)
  }
+ const privacyFile='dist/privacy/index.html'
+ const privacyPage=await readFile(privacyFile,'utf8')
+ await writeFile(privacyFile,privacyPage.replace('<div id="root">'+privacyBody+'</div>',()=>'<div id="root">'+privacyBody+sharedFooters.en+'</div>'))
