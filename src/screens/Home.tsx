@@ -45,6 +45,7 @@ function Home() {
 				{/* Next block for scroll animation anchor */}
 				<div>
 					<Services />
+<Container className='my-6 text-center'><a className='text-accent underline' href='#service-directory'>{t('Explore our services')}</a></Container>
 				</div>
 
 				<div className='overlap-next'>
@@ -96,7 +97,7 @@ function Home() {
 					<p className='mb-6'><a className='text-accent underline' href='/resources/'>{t("Vehicle insurance claim guides")}</a> - {t("practical information about estimates and valuation disputes.")}</p>
 					<p className='mb-6'><a className='text-accent underline' href='/vehicle-brands/'>{t("Explore vehicle brands")}</a> - {t("vehicle-specific assessment and valuation considerations.")}</p>
 					<nav className='mb-10' aria-label={t('Service areas')}><h2 className='text-2xl font-semibold mb-4'>{t('Service areas')}</h2><ul className='grid gap-3 sm:grid-cols-2'>{cities.map(city => <li key={city.slug}><a className='text-accent underline' href={'/service-areas/'+city.slug+'/'} hrefLang='en'>{city.name}</a></li>)}</ul><p className='mt-3'><a className='text-accent underline' href='/service-areas/' hrefLang='en'>{t('All service areas')}</a>{lang !== 'en' && ' (EN)'}</p></nav>
-					<nav aria-label='Explore our services'>
+					<nav id='service-directory' aria-label={t('Explore our services')}>
 						<h2 className='text-2xl font-semibold mb-4'>{t("Explore our services")}</h2>
 						<ul className='grid gap-3 sm:grid-cols-2'>
 							<li><a className='text-accent underline' href={(lang === 'en' ? '' : '/'+lang) + '/collision-estimates/'}>{t("Collision Damage Estimates")}</a></li>
