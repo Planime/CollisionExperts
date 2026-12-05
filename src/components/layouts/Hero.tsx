@@ -30,7 +30,7 @@ const Hero = () => {
 
 						className='text-[30px] font-semibold md:text-[48px] lg:text-[56px]'
 					>
-						{locale?.heroHeading ?? t("PROFESSIONAL COLLISION ESTIMATES & CLAIM HANDLING")}
+						{locale?.heroHeading ?? t("Independent Auto Damage Appraisals & Collision Estimates in Sacramento")}
 					</h1>
 
 					<div
