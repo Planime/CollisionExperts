@@ -249,3 +249,34 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  }
  await writeFile('dist/sitemap.xml',(await readFile('dist/sitemap.xml','utf8')).replace('</urlset>',()=>localizedUrls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>'));
  for(const name of ['llms.txt','llms-full.txt'])await writeFile('dist/'+name,(await readFile('dist/'+name,'utf8'))+'\n## Localized service pages\n'+localizedUrls.map(url=>'- '+url).join('\n')+'\n');
+
+ // Apply a common, script-free navigation shell to generated content pages.
+ const shellCss = `
+ .site-header{max-width:none;margin:0;padding:14px clamp(16px,4vw,64px);background:white;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:10}
+ .site-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#dc2626;font-weight:800;line-height:1.05;font-size:20px}.site-brand img{width:48px;height:48px;object-fit:contain}
+ .site-nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.site-nav details{position:relative}.site-nav summary{cursor:pointer;font-weight:600;list-style:none}.site-nav summary::after{content:" ▾"}.site-nav details ul{position:absolute;top:100%;left:0;min-width:240px;max-height:65vh;overflow:auto;display:block;background:white;padding:10px;list-style:none;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 8px 24px #0002;z-index:20}.site-nav li a{display:block;padding:8px;text-decoration:none;color:#151515}.site-nav li a:hover{background:#f3f4f6}
+ .site-call{background:#2fb45a;color:white;text-decoration:none;border-radius:999px;padding:10px 18px;font-weight:600;white-space:nowrap}.site-footer{display:flex;flex-wrap:wrap;gap:12px 24px}.site-footer p{flex-basis:100%;font-size:14px}.site-footer a{text-decoration:none}
+ main>section{border:1px solid #e5e7eb;box-shadow:0 4px 16px #00000006}main>nav[aria-label="Breadcrumb"]{font-size:14px;color:#555}main>h1{margin-bottom:16px}main>p{max-width:80ch}
+ @media(max-width:760px){.site-header{gap:10px}.site-brand{font-size:16px}.site-brand img{width:40px;height:40px}.site-nav{order:3;width:100%;gap:16px;justify-content:space-between}.site-nav details ul{position:static;min-width:0;max-width:100%;box-shadow:none}.site-nav details[open]{width:100%}.site-call{padding:8px 12px;font-size:14px}}
+ `
+ const shellPages=[...services.map(s=>s.slug), 'about-us','case-studies',...resourcePages.map(p=>p.path),...brandPages.map(p=>p.path),...cityPages.map(p=>p.path),...localizedUrls.map(url=>new URL(url).pathname.replace(/^\\/|\\/$/g,''))]
+ for(const path of shellPages){
+  const file=join('dist',path,'index.html')
+  let page=await readFile(file,'utf8')
+  const lang=path.startsWith('ru/')?'ru':path.startsWith('uk/')?'uk':'en'
+  const prefix=lang==='en'?'':'/'+lang
+  const tr=(en,ru,uk)=>lang==='ru'?ru:lang==='uk'?uk:en
+  const home=prefix+'/'
+  const group=(title,items)=>'<details><summary>'+esc(title)+'</summary><ul>'+items.map(([name,href])=>'<li><a href="'+esc(href)+'">'+esc(name)+'</a></li>').join('')+'</ul></details>'
+  const serviceItems=services.map(s=>[lang==='en'?s.title:localizedDetails[lang][locales.find(l=>l.lang===lang).services.findIndex(item=>item.slug===s.slug)][0],prefix+'/'+s.slug+'/'])
+  const resourceItems=[[tr('Articles & Guides','Статьи','Статті'),'/resources/'],[tr('Case Studies','Наши кейсы','Наші кейси'),'/case-studies/'],[tr('Vehicle Brands','Марки автомобилей','Марки автомобілів'),'/vehicle-brands/'],['FAQ',home+'#faq']]
+  const aboutItems=[[tr('About Us','О нас','Про нас'),'/about-us/'],[tr('Customer Reviews','Отзывы','Відгуки'),home+'#feedback'],[tr('Service Areas','Районы обслуживания','Райони обслуговування'),'/service-areas/'],[tr('Contact Us','Связаться с нами','Зв’язатися з нами'),home+'#payment']]
+  const slug=path.split('/').pop()
+  const isService=services.some(s=>s.slug===slug)
+  const languageItems=[['English',''],['Русский','/ru'],['Українська','/uk']].map(([name,p])=>[name,p+'/'+(isService?slug+'/':'')])
+  const header='<header class="site-header"><a class="site-brand" href="'+home+'"><img src="/ce-logo.svg" alt=""><span>COLLISION<br>EXPERTS</span></a><nav class="site-nav" aria-label="'+tr('Main navigation','Главное меню','Головне меню')+'">'+group(tr('Services','Услуги','Послуги'),serviceItems)+group(tr('Resources','Полезное','Корисне'),resourceItems)+group(tr('About Us','О нас','Про нас'),aboutItems)+group(lang==='uk'?'UA':lang.toUpperCase(),languageItems)+'</nav><a class="site-call" href="tel:+19169997975">'+tr('Call Us','Позвонить','Зателефонувати')+'</a></header>'
+  const footer='<footer class="site-footer">'+[[tr('Home','Главная','Головна'),home],...resourceItems.slice(0,3),...aboutItems.slice(0,3),[tr('Privacy policy','Конфиденциальность','Конфіденційність'),'/privacy/']].map(([name,href])=>'<a href="'+esc(href)+'">'+esc(name)+'</a>').join('')+'<p>Collision Experts LLC | California BAR Automotive Repair Dealer registration #313071 | <a href="https://search.dca.ca.gov/">DCA</a><br>6315 Watt Ave #117, North Highlands, CA 95660 | <a href="tel:+19169997975">916-999-7975</a></p></footer>'
+  page=page.replace(/<header>[\\s\\S]*?<\\/header>/,()=>header).replace(/<footer>[\\s\\S]*?<\\/footer>/,()=>footer).replace(/<noscript>\\s*<h1>[\\s\\S]*?<\\/noscript>/g,'').replace('</head>',()=>'<style>'+shellCss+'</style></head>')
+  if(!page.includes(header)||!page.includes(footer))throw new Error('Missing common navigation: '+path)
+  await writeFile(file,page)
+ }
