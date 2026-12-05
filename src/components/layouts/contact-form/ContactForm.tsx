@@ -92,6 +92,8 @@ const ContactForm = () => {
 		},
 
 		onSuccess: () => {
+ const analytics = window as Window & { dataLayer?: Record<string, unknown>[] }
+ ;(analytics.dataLayer ??= []).push({ event: 'generate_lead', lead_method: 'contact_form' })
 			toast.success(t('Message sent successfully!'))
 
 			reset(
