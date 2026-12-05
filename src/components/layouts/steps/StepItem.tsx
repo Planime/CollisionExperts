@@ -16,9 +16,9 @@ const StepItem: FC<StepItemProps> = ({ step, idx }) => {
 					{idx + 1}
 				</div>
 				<div className='flex flex-col gap-1 leading-normal md:gap-3'>
-					<h5 className='text-lg font-semibold md:text-xl lg:text-2xl'>
+					<h3 className='text-lg font-semibold md:text-xl lg:text-2xl'>
 						{step.title}
-					</h5>
+					</h3>
 					<p>{step.description}</p>
 				</div>
 			</div>

@@ -40,7 +40,7 @@ const Hero = () => {
 
 						className='flex flex-col gap-3 md:gap-6'
 					>
-						<h3
+						<p
 
 
 
@@ -48,7 +48,7 @@ const Hero = () => {
 							className='text-lg leading-normal font-medium md:text-xl lg:text-2xl'
 						>
 							{t("Accident damage?")}
-						</h3>
+						</p>
 
 						<p
 
