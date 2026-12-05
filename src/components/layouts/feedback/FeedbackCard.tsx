@@ -1,166 +1,30 @@
-import clsx from 'clsx'
-// import type { FC } from 'react'
-import type { FC } from 'react'
+import { useState } from 'react'
+import { useTranslation } from '@hooks/useTranslation'
 
-// type FeedbackCardProps = {
-// 	review: {
-// 		title: string
-// 		description: string
-// 		name: string
-// 		avatarColor: string
-// 		rating: number
-// 	}
-// }
-// const FeedbackCard: FC<FeedbackCardProps> = ({ review }) => {
-// 	const totalStars = 5
-// 	return (
-// 		<div className='flex h-full flex-col gap-6 rounded-3xl bg-[#FAFAFA] p-8'>
-// 			<div className='aspect-square w-6'>
-// 				<img src='/quotes.svg' alt='' className='object-fit' />
-// 			</div>
-// 			<div className='flex-1'>
-// 				<div className='mb-3 leading-normal font-semibold'>
-// 					{review.title}
-// 				</div>
-// 				<div
-// 					dangerouslySetInnerHTML={{ __html: review.description }}
-// 					className='leading-normal'
-// 				/>
-// 			</div>
-// 			<div>
-// 				<div className='flex items-center gap-4'>
-// 					<div
-// 						className={clsx(
-// 							'flex aspect-square w-14 shrink-0 items-center justify-center rounded-full text-2xl font-bold text-white md:w-16'
-// 						)}
-// 						style={{
-// 							backgroundColor:
-// 								review.avatarColor || 'var(--accent)'
-// 						}}
-// 					>
-// 						{review.name.slice(0, 1)}
-// 					</div>
-// 					<div className='flex flex-col gap-2'>
-// 						<div className='text-xs font-bold md:text-sm'>
-// 							{review.name}
-// 						</div>
-// 						<div className='grid w-[88px] grid-cols-5 gap-0.5'>
-// 							{Array.from({ length: totalStars }, (_, i) => {
-// 								const isActive = i < review.rating
-// 								return (
-// 									<svg
-// 										key={i}
-// 										width='16'
-// 										height='16'
-// 										viewBox='0 0 16 16'
-// 										fill='none'
-// 										xmlns='http://www.w3.org/2000/svg'
-// 									>
-// 										<path
-// 											d='M8.00128 2L9.56795 5.84L13.7079 6.14667L10.5346 8.82667L11.5279 12.8533L8.00128 10.6667L4.47462 12.8533L5.46795 8.82667L2.29462 6.14667L6.43462 5.84L8.00128 2Z'
-// 											fill={
-// 												isActive ? '#1C68FF' : '#DBDBDB'
-// 											}
-// 										/>
-// 										<path
-// 											d='M8.00128 2L6.43462 5.84L2.29462 6.14667L5.46795 8.82667L4.47462 12.8533L8.00128 10.6667M8.00128 2L9.56795 5.84L13.7079 6.14667L10.5346 8.82667L11.5279 12.8533L8.00128 10.6667'
-// 											stroke={
-// 												isActive ? '#1C68FF' : '#DBDBDB'
-// 											}
-// 											strokeWidth='2.28571'
-// 											strokeLinecap='round'
-// 											strokeLinejoin='round'
-// 										/>
-// 									</svg>
-// 								)
-// 							})}
-// 						</div>
-// 					</div>
-// 				</div>
-// 			</div>
-// 		</div>
-// 	)
-// }
-
-// export default FeedbackCard
 type FeedbackCardProps = {
-	review: {
-		title: string
-		description: string
-		name: string
-		avatarColor: string
-		rating: number
-	}
-}
-const FeedbackCard: FC<FeedbackCardProps> = ({ review }) => {
-	const totalStars = 5
-
-	return (
-		<div className='flex h-full flex-col gap-6 rounded-3xl bg-[#FAFAFA] p-8'>
-			<div className='aspect-square w-6'>
-				<img src='/quotes.svg' alt='' className='object-fit' />
-			</div>
-
-			<div className='flex-1'>
-				<div className='mb-3 leading-normal font-semibold'>
-					{review.title}
-				</div>
-				<div className='leading-normal whitespace-pre-line'>{review.description}</div>
-			</div>
-
-			<div>
-				<div className='flex items-center gap-4'>
-					<div
-						className={clsx(
-							'flex aspect-square w-14 shrink-0 items-center justify-center rounded-full text-2xl font-bold text-white md:w-16'
-						)}
-						style={{
-							backgroundColor:
-								review.avatarColor || 'var(--accent)'
-						}}
-					>
-						{review.name.slice(0, 1)}
-					</div>
-					<div className='flex flex-col gap-2'>
-						<div className='text-xs font-bold md:text-sm'>
-							{review.name}
-						</div>
-						<div className='grid w-[88px] grid-cols-5 gap-0.5'>
-							{Array.from({ length: totalStars }, (_, i) => {
-								const isActive = i < review.rating
-								return (
-									<svg
-										key={i}
-										width='16'
-										height='16'
-										viewBox='0 0 16 16'
-										fill='none'
-										xmlns='http://www.w3.org/2000/svg'
-									>
-										<path
-											d='M8.00128 2L9.56795 5.84L13.7079 6.14667L10.5346 8.82667L11.5279 12.8533L8.00128 10.6667L4.47462 12.8533L5.46795 8.82667L2.29462 6.14667L6.43462 5.84L8.00128 2Z'
-											fill={
-												isActive ? '#1C68FF' : '#DBDBDB'
-											}
-										/>
-										<path
-											d='M8.00128 2L6.43462 5.84L2.29462 6.14667L5.46795 8.82667L4.47462 12.8533L8.00128 10.6667M8.00128 2L9.56795 5.84L13.7079 6.14667L10.5346 8.82667L11.5279 12.8533L8.00128 10.6667'
-											stroke={
-												isActive ? '#1C68FF' : '#DBDBDB'
-											}
-											strokeWidth='2.28571'
-											strokeLinecap='round'
-											strokeLinejoin='round'
-										/>
-									</svg>
-								)
-							})}
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	)
+ review: { description: string; name: string; rating: number; authorUrl?: string }
 }
 
-export default FeedbackCard
+export default function FeedbackCard({ review }: FeedbackCardProps) {
+ const { lang } = useTranslation()
+ const [expanded, setExpanded] = useState(false)
+ const long = review.description.length > 180
+ const readMore = lang === 'ru' ? 'Читать далее' : lang === 'uk' ? 'Читати далі' : 'Read more'
+ const readLess = lang === 'ru' ? 'Свернуть' : lang === 'uk' ? 'Згорнути' : 'Read less'
+ return (
+  <article className='flex h-full flex-col gap-3 rounded-2xl border border-gray-100 bg-[#FAFAFA] p-5 shadow-sm'>
+   <div className='flex items-center gap-3'>
+    <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white font-bold text-[#4285F4]' aria-hidden='true'>G</span>
+    <div className='min-w-0'>
+     <div className='truncate text-sm font-semibold'>{review.authorUrl ? <a href={review.authorUrl} target='_blank' rel='noopener noreferrer'>{review.name}</a> : review.name}</div>
+     <div className='flex items-center gap-2 text-xs'>
+      <span aria-label={review.rating + '/5'}>{Array.from({length: 5}, (_, i) => <span key={i} aria-hidden='true' className={i < review.rating ? 'text-amber-500' : 'text-gray-300'}>★</span>)}</span>
+      <span className='text-gray-500'>Google</span>
+     </div>
+    </div>
+   </div>
+   <p className={'text-sm leading-6 whitespace-pre-line break-words ' + (expanded ? '' : 'line-clamp-5 min-h-[120px]')}>{!expanded && long ? review.description.slice(0, 180).trimEnd() + '…' : review.description}</p>
+   {long && <button type='button' aria-expanded={expanded} onClick={() => setExpanded(!expanded)} className='mt-auto self-start text-sm font-medium text-[#1C68FF] underline'>{expanded ? readLess : readMore}</button>}
+  </article>
+ )
+}
