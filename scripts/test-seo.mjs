@@ -17,3 +17,6 @@ for(const url of urls){
 for(const path of ['/','/ru/','/uk/'])assert(urls.includes(origin+path));
 for(const file of ['robots.txt','llms.txt','llms-full.txt'])assert((await readFile('dist/'+file,'utf8')).length>0);
 console.log('Validated '+urls.length+' sitemap pages');
+
+const services=['collision-estimates','insurance-supplements','diminished-value','total-loss','appraisal-clause','vehicle-inspections','collision-repair','truck-estimates'];
+for(const slug of services){for(const lang of ['en','ru','uk']){const path=(lang==='en'?'':'/'+lang)+'/'+slug+'/';assert(urls.includes(origin+path),path+' missing from sitemap');const html=await readFile('dist'+path+'index.html','utf8');assert(new RegExp('<html[^>]*lang=["\\\']'+lang+'["\\\']').test(html),path+' language mismatch');for(const alternate of ['en','ru','uk']){const target=origin+(alternate==='en'?'':'/'+alternate)+'/'+slug+'/';assert(html.includes(target),path+' alternate missing '+target);}}}
