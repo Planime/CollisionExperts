@@ -55,7 +55,18 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 	return (
 		<div
 			ref={containerRef}
-			className='relative aspect-1180/505 w-full overflow-hidden rounded-2xl shadow-lg select-none'
+			role='slider'
+			tabIndex={0}
+			aria-label='Compare vehicle before and after repair'
+			aria-valuemin={0}
+			aria-valuemax={100}
+			aria-valuenow={Math.round(position)}
+			onKeyDown={e => {
+				if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key)) return
+				e.preventDefault()
+				setPosition(p => e.key === 'Home' ? 0 : e.key === 'End' ? 100 : Math.max(0, Math.min(100, p + (['ArrowRight','ArrowUp'].includes(e.key) ? 5 : -5))))
+			}}
+			className='relative aspect-1180/505 w-full overflow-hidden rounded-2xl shadow-lg select-none focus-visible:outline-2 focus-visible:outline-offset-4'
 			onMouseDown={handleMouseDown}
 			onTouchStart={handleMouseDown}
 		>
