@@ -57,7 +57,7 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 			ref={containerRef}
 			role='slider'
 			tabIndex={0}
-			aria-label='Compare vehicle before and after repair'
+			aria-label='Compare vehicle before and after disassembly'
 			aria-valuemin={0}
 			aria-valuemax={100}
 			aria-valuenow={Math.round(position)}
@@ -66,7 +66,7 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 				e.preventDefault()
 				setPosition(p => e.key === 'Home' ? 0 : e.key === 'End' ? 100 : Math.max(0, Math.min(100, p + (['ArrowRight','ArrowUp'].includes(e.key) ? 5 : -5))))
 			}}
-			className='relative aspect-1180/505 w-full overflow-hidden rounded-2xl shadow-lg select-none focus-visible:outline-2 focus-visible:outline-offset-4'
+			className='relative aspect-1180/505 w-full overflow-hidden rounded-2xl shadow-lg touch-pan-y select-none focus-visible:outline-2 focus-visible:outline-offset-4'
 			onMouseDown={handleMouseDown}
 			onTouchStart={handleMouseDown}
 		>
@@ -75,7 +75,7 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 				src={after}
 				loading='lazy'
 				decoding='async'
-				alt='Vehicle after collision repair'
+				alt='Illustrative vehicle after disassembly'
 				className='absolute inset-0 h-full w-full object-cover'
 				draggable={false}
 			/>
@@ -91,7 +91,7 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 					src={before}
 				loading='lazy'
 				decoding='async'
-					alt='Vehicle collision damage before repair'
+					alt='Illustrative vehicle before disassembly'
 					className='absolute inset-0 h-full w-full object-cover'
 					draggable={false}
 				/>
