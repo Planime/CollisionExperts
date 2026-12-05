@@ -8,7 +8,11 @@
     "related": [
       "insurance-supplements",
       "vehicle-inspections"
-    ]
+    ],
+    "seoTitle": "Auto Damage Appraisal & Collision Estimates",
+    "detail": "After a crash on a busy Sacramento commute, an exterior photo may not capture damage behind bumper covers or underbody panels. An authorized teardown, measurements and diagnostic checks can help document additional repair operations.",
+    "question": "Can I request an independent estimate after receiving an insurance estimate?",
+    "answer": "Yes. Bring the existing estimate so we can compare documented damage and applicable repair procedures."
   },
   {
     "slug": "north-highlands",
@@ -19,7 +23,11 @@
     "related": [
       "collision-estimates",
       "collision-repair"
-    ]
+    ],
+    "seoTitle": "Auto Body Repair & Vehicle Damage Inspection",
+    "detail": "At our actual North Highlands facility on Watt Avenue, customers can discuss inspection, authorized disassembly and repair options in person. Confirm whether the vehicle can be driven safely or needs transport before arriving.",
+    "question": "Where is the inspection facility?",
+    "answer": "Our facility is at 6315 Watt Ave #117, North Highlands, CA 95660. Call ahead to arrange an inspection."
   },
   {
     "slug": "roseville",
@@ -30,7 +38,11 @@
     "related": [
       "total-loss",
       "appraisal-clause"
-    ]
+    ],
+    "seoTitle": "Total Loss Appraisal & Vehicle Valuation",
+    "detail": "Roseville owners comparing a replacement vehicle with an insurer valuation should review trim, options, mileage and condition adjustments rather than relying on asking prices alone.",
+    "question": "What if my total loss offer seems too low?",
+    "answer": "Request the valuation report and discuss whether market evidence or a policy appraisal provision supports further review."
   },
   {
     "slug": "citrus-heights",
@@ -41,7 +53,11 @@
     "related": [
       "vehicle-inspections",
       "insurance-supplements"
-    ]
+    ],
+    "seoTitle": "Hidden Damage Inspection & Insurance Supplements",
+    "detail": "A bumper that appears lightly scratched can conceal broken mounts or distorted reinforcement. For Citrus Heights customers, we can discuss whether authorized disassembly is appropriate before a repair plan is finalized.",
+    "question": "Can hidden damage change a repair estimate?",
+    "answer": "Yes, documented additional damage may support a supplement, subject to insurer review and coverage."
   },
   {
     "slug": "rancho-cordova",
@@ -52,7 +68,11 @@
     "related": [
       "collision-estimates",
       "insurance-supplements"
-    ]
+    ],
+    "seoTitle": "Independent Collision Estimates & OEM Repair Procedures",
+    "detail": "Rancho Cordova customers comparing estimates can review labor operations, parts selection, diagnostic scans and applicable manufacturer procedures. These details can affect the scope of a safe repair.",
+    "question": "What should I bring for an estimate comparison?",
+    "answer": "Bring the insurer estimate, VIN, photos and any existing repair shop documentation."
   },
   {
     "slug": "folsom",
@@ -63,7 +83,11 @@
     "related": [
       "diminished-value",
       "vehicle-inspections"
-    ]
+    ],
+    "seoTitle": "Diminished Value Appraisal After an Accident",
+    "detail": "Folsom vehicle owners may want to understand how a documented accident affects resale value even after repairs. A review considers vehicle history, repair severity and relevant market evidence.",
+    "question": "Does every repaired vehicle qualify for diminished value?",
+    "answer": "No. Eligibility and the amount depend on claim circumstances, vehicle history and applicable rules."
   },
   {
     "slug": "elk-grove",
@@ -74,7 +98,11 @@
     "related": [
       "appraisal-clause",
       "total-loss"
-    ]
+    ],
+    "seoTitle": "Appraisal Clause & Total Loss Disputes",
+    "detail": "Elk Grove owners should distinguish a disagreement about vehicle value from a coverage dispute. An appraisal provision may address certain valuation disagreements depending on policy language.",
+    "question": "Is the appraisal clause available for every claim?",
+    "answer": "No. Review the policy and the nature of the disagreement before deciding whether appraisal is appropriate."
   },
   {
     "slug": "rocklin",
@@ -85,6 +113,25 @@
     "related": [
       "truck-estimates",
       "collision-estimates"
-    ]
+    ],
+    "seoTitle": "Truck & Commercial Vehicle Damage Estimates",
+    "detail": "Rocklin customers with work trucks or commercial vehicles should document equipment configuration, body modifications and damage to mounted components. Confirm vehicle size and inspection arrangements before transport.",
+    "question": "Can I request an estimate for a work truck?",
+    "answer": "Contact us with the VIN, vehicle configuration and damage photos so we can confirm the inspection scope."
+  },
+  {
+    "slug": "antelope",
+    "name": "Antelope",
+    "type": "Place",
+    "intro": "Antelope drivers can request a review of collision damage and an existing insurance estimate at our nearby North Highlands facility.",
+    "prepare": "Bring photos, VIN and any insurer estimate; arrange transport if the vehicle is unsafe to drive.",
+    "related": [
+      "collision-estimates",
+      "vehicle-inspections"
+    ],
+    "seoTitle": "Collision Estimates & Post-Accident Inspections",
+    "detail": "Damage to brackets, sensors and structural components may not be obvious from exterior photos. An inspection can help identify whether further diagnostics or authorized disassembly are appropriate.",
+    "question": "Do you have an office in Antelope?",
+    "answer": "We serve Antelope customers from our North Highlands facility, not a separate Antelope branch."
   }
 ]
