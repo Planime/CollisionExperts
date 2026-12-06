@@ -19,6 +19,34 @@
       {
         "heading": "Submit a supplement",
         "body": "Provide the original estimate, claim number and new documentation to the insurer. Ask for a written explanation of disputed items and whether reinspection is needed. Keep records of authorizations and correspondence."
+      },
+      {
+        "heading": "Audit the repair plan, not just the total",
+        "body": "Start with the VIN, trim, impact location and pre-existing damage. Compare each operation with the physical findings. Separate repair from replacement, labor from materials, and included operations from separately justified work. A higher estimate is not automatically more accurate; the evidence must explain the difference."
+      },
+      {
+        "heading": "Parts and manufacturer procedures",
+        "body": "Check whether the proposed part is original equipment, aftermarket, recycled or reconditioned. Consider fit, condition, material and vehicle-specific repair restrictions. Manufacturer procedures can help explain why a particular joining method, corrosion protection step or replacement is necessary. OEM parts are not automatically covered in every claim."
+      },
+      {
+        "heading": "Labor and materials",
+        "body": "Compare body, refinishing, mechanical and structural labor separately. Ask how rates and hours were determined. Document necessary access operations, one-time-use fasteners, seam sealer and corrosion protection when applicable. Avoid charging twice for operations already included in another line."
+      },
+      {
+        "heading": "Illustrative supplement",
+        "body": "Suppose an initial estimate is $3,000 and authorized disassembly reveals $1,500 in additional parts, $1,200 in labor and $800 in materials and other justified operations. The revised estimate would be $6,500. This hypothetical example illustrates the calculation, not a promised settlement."
+      },
+      {
+        "heading": "When the insurer disagrees",
+        "body": "Request a written explanation identifying disputed items. Determine whether the disagreement concerns causation, coverage, repair methods or price. Preserve correspondence and ask about reinspection. An appraisal provision may address amount-of-loss disputes under your own policy, depending on its wording."
+      },
+      {
+        "heading": "Can I request a review after payment?",
+        "body": "Possibly. Review the payment terms, claim status and any release before proceeding. A payment does not necessarily settle every issue, but a signed release may limit further claims."
+      },
+      {
+        "heading": "Can I obtain an estimate without repairs?",
+        "body": "Collision Experts offers independent assessments separately from repair authorization. Discuss inspection fees, teardown and transport before work begins. Insurance reimbursement is not guaranteed."
       }
     ],
     "source": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/01-auto/hadaccident.cfm"
@@ -115,6 +143,34 @@
       {
         "heading": "Document findings",
         "body": "Record the location and extent of damage and identify relevant repair procedures. A supplement can communicate additional findings to the insurer. If roadworthiness is uncertain, arrange safe transport rather than driving."
+      },
+      {
+        "heading": "How impact travels through a vehicle",
+        "body": "A bumper cover may rebound after impact while its reinforcement or mounting brackets remain distorted. Loads can travel through rails, floor structures and suspension attachment points. The impact direction and vehicle construction determine which areas require closer inspection."
+      },
+      {
+        "heading": "What an authorized teardown involves",
+        "body": "A technician may remove covers, liners, lamps or adjacent panels to expose damaged components. The scope should be limited to what is needed for assessment. Before authorization, clarify disassembly, reassembly, storage and transport costs if repairs do not proceed."
+      },
+      {
+        "heading": "Structural measurements",
+        "body": "Measurements compare relevant control points with vehicle-specific reference dimensions. Visual panel gaps can suggest a problem but cannot establish structural alignment on their own. Record the measurement results and explain their relevance to the repair plan."
+      },
+      {
+        "heading": "Modern vehicle systems",
+        "body": "Sensors, wiring, cooling components and mounting points can be affected even when exterior damage looks minor. Follow applicable manufacturer inspection requirements. Suspected high-voltage damage requires appropriate qualified handling; do not drive a vehicle whose safety is uncertain."
+      },
+      {
+        "heading": "Who pays for hidden damage?",
+        "body": "Additional accident-related damage may be covered when supported by evidence and applicable policy terms or liability limits. Submit photographs, measurements and an itemized supplement. Authorization of teardown and reimbursement are separate questions; clarify both before work."
+      },
+      {
+        "heading": "Can hidden damage change a total loss decision?",
+        "body": "Yes. Additional necessary repair costs can change the economic assessment. If the insurer declares a total loss, review the valuation separately, including vehicle configuration, mileage, condition and comparable vehicles."
+      },
+      {
+        "heading": "What should I bring to an inspection?",
+        "body": "Bring the claim number, original estimate, accident photographs and any relevant prior repair records. Explain symptoms that began after the collision. Collision Experts can discuss independent inspection and transport arrangements without requiring repair authorization."
       }
     ],
     "source": null
@@ -139,6 +195,34 @@
       {
         "heading": "Before authorizing repairs",
         "body": "Discuss coverage, deductible, storage, teardown and potential out-of-pocket costs. Shop choice does not mean every requested charge is automatically covered. Keep the estimate and authorization records."
+      },
+      {
+        "heading": "What is a direct repair program?",
+        "body": "A direct repair program is an arrangement between an insurer and a repair facility that can streamline estimates and communication. Participation alone does not establish repair quality. Compare the facility's capabilities, documentation and proposed repair plan."
+      },
+      {
+        "heading": "Check registration and capabilities",
+        "body": "Verify the facility's California BAR registration through the DCA license search. Ask how it obtains vehicle-specific repair procedures, documents structural damage and handles specialized work. Do not assume registration is the same as manufacturer certification."
+      },
+      {
+        "heading": "Compare estimates line by line",
+        "body": "Ask each facility to explain parts selection, repair versus replacement, labor operations and additional damage procedures. A low initial estimate may omit work that becomes apparent after authorized disassembly. Compare equivalent scopes rather than totals alone."
+      },
+      {
+        "heading": "Understand your financial responsibility",
+        "body": "Ask about deductible, coverage limits, disputed charges, storage, teardown and reassembly. Obtain written authorization terms before work begins. Your right to select a shop does not guarantee that every charge will be reimbursed."
+      },
+      {
+        "heading": "Changing shops after authorization",
+        "body": "Request an itemized account of completed work, ordered parts and storage charges before moving the vehicle. Clarify whether it can be safely transported and whether additional authorization or payment is needed. Keep copies of all documents."
+      },
+      {
+        "heading": "Where to raise concerns",
+        "body": "The California Department of Insurance handles insurance-related consumer concerns. The Bureau of Automotive Repair handles repair business concerns. For disputed legal rights or releases, consult a qualified attorney."
+      },
+      {
+        "heading": "Can I obtain an independent estimate first?",
+        "body": "Yes. Collision Experts offers independent damage assessments separately from repair. Discuss the inspection scope and fees before authorizing work. You can then evaluate repair options using the documented findings."
       }
     ],
     "source": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/01-auto/hadaccident.cfm"
