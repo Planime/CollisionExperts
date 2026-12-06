@@ -63,6 +63,7 @@ const ContactForm = () => {
 	const mutation = useMutation({
 		mutationFn: async (data: ContactFormValues) => {
 			if (!recaptchaValue) throw new Error('Please complete the reCAPTCHA')
+			if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) throw new Error('EmailJS configuration missing')
 
 			// =============================
 			// ATTACHMENTS LOGIC (DISABLED)
@@ -82,7 +83,8 @@ const ContactForm = () => {
 					from_name: data.name,
 					from_email: data.email,
 					phone: data.phone,
-					message: data.message
+					message: data.message,
+					'g-recaptcha-response': recaptchaValue
 					// attachments: JSON.stringify(attachments) // <— ENABLE WHEN PAID PLAN
 				},
 				EMAILJS_PUBLIC_KEY
@@ -116,7 +118,7 @@ const ContactForm = () => {
 
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		onError: (error: any) => {
-			console.log(error)
+			console.error('Contact form delivery failed', { status: error?.status, text: error?.text, message: error?.message })
 			toast.error(t(error.message === 'Please complete the reCAPTCHA' ? error.message : 'Failed to send message'))
 			recaptchaRef.current?.reset()
 			setRecaptchaValue(null)
@@ -232,11 +234,13 @@ const ContactForm = () => {
 								size={isMobile ? 'compact' : 'normal'}
 								sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
 								onChange={value => setRecaptchaValue(value)}
+								onExpired={() => setRecaptchaValue(null)}
+								onErrored={() => setRecaptchaValue(null)}
 							/>
 						</div>
 					</div>
 
-					<Button type="submit" size="md" disabled={!isValid || mutation.isPending}>
+					<Button type="submit" size="md" disabled={!isValid || !recaptchaValue || mutation.isPending}>
 						{mutation.isPending ? (
 							<ImSpinner width={24} height={24} className="animate-spin" />
 						) : (
