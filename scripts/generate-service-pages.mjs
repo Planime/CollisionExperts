@@ -1,3 +1,4 @@
+import { generateEstimateReview } from './generate-estimate-review.mjs'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
 
@@ -329,6 +330,9 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  await writeFile(privacyFile,privacyPage.replace('<div id="root">'+privacyBody+'</div>',()=>'<div id="root">'+privacyHeader+privacyBody+sharedFooters.en+'</div>'))
 
 
+ const reviewUrls=await generateEstimateReview(origin,css)
+ await writeFile('dist/sitemap.xml',(await readFile('dist/sitemap.xml','utf8')).replace('</urlset>',()=>reviewUrls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>'))
+ for(const name of ['llms.txt','llms-full.txt'])await writeFile('dist/'+name,(await readFile('dist/'+name,'utf8'))+'\n## Insurance estimate review\n'+reviewUrls.join('\n')+'\n')
  // Validate the final sitemap HTML, counting decoded characters rather than HTML entities.
  const finalSitemap = await readFile('dist/sitemap.xml','utf8')
  for (const [,url] of finalSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {

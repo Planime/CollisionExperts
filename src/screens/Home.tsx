@@ -82,7 +82,8 @@ function Home() {
                         </div>
                     </section>
                 </Container>
-				<div id='payment'>
+				<Container className='my-12'><section className='rounded-2xl border border-gray-200 bg-white p-6 md:p-10'><h2 className='text-2xl font-semibold'>{lang === 'ru' ? 'Страховая занизила эстимейт?' : lang === 'uk' ? 'Страхова занизила кошторис?' : 'Insurance estimate too low?'}</h2><p className='my-4'>{lang === 'ru' ? 'Отправьте страховой эстимейт на рассмотрение.' : lang === 'uk' ? 'Надішліть страховий кошторис на розгляд.' : 'Submit your insurance estimate for review.'}</p><a className='inline-block rounded-full bg-[#1554D1] px-6 py-3 font-semibold text-white' href={(lang === 'en' ? '' : '/'+lang)+'/estimate-review/'}>{lang === 'ru' ? 'Отправить эстимейт' : lang === 'uk' ? 'Надіслати кошторис' : 'Submit estimate for review'}</a></section></Container>
+                <div id='payment'>
 					<DeferredSection fallback={<section className='p-6'><h2 className='text-2xl font-semibold'>{t("Request a consultation")}</h2><p>{t("Call")} <a href='tel:+19169997975'>916-999-7975</a> {t("or")} <a href='mailto:collisionexperts.claims@gmail.com'>{t("email Collision Experts")}</a>.</p></section>}><Suspense fallback={<p role='status'>{t("Loading contact form...")}</p>}><ContactForm /></Suspense></DeferredSection>
 				</div>
 
