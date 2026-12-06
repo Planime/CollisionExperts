@@ -304,7 +304,28 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  .service-main nav ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
  @media(max-width:640px){.service-overview{grid-template-columns:1fr;gap:12px}.service-overview>div+div{border-left:0;border-top:1px solid #e5e7eb;padding:20px 0 0}.service-hero .cta{display:block;text-align:center;margin-right:0}}
  `
- const shellPages=[...services.map(s=>s.slug), 'about-us','case-studies',...resourcePages.map(p=>p.path),...brandPages.map(p=>p.path),...cityPages.map(p=>p.path),...localizedUrls.map(url=>new URL(url).pathname.replace(/^\/|\/$/g,''))]
+
+ // Russian educational resources: static, crawlable pages.
+ const ruArticles=JSON.parse(await readFile('src/content/articles-ru.json','utf8'))
+ const ruResourcePaths=['ru/resources',...ruArticles.map(a=>'ru/resources/'+a.slug)]
+ const ruDirectory=ruArticles.map(a=>'<section><h2><a href="/ru/resources/'+a.slug+'/">'+esc(a.title)+'</a></h2><p>'+esc(a.description)+'</p></section>').join('')
+ for(const path of ruResourcePaths){
+  const a=ruArticles.find(item=>path==='ru/resources/'+item.slug)
+  const title=a?.title || 'Полезные статьи об оценке авто после ДТП'
+  const description=a?.description || 'Экспертные статьи Collision Experts об оценке повреждений, страховых эстимейтах и Total Loss в Сакраменто.'
+  const url=origin+'/'+path+'/'
+  const schema={'@context':'https://schema.org','@type':a?'Article':'CollectionPage',headline:title,name:title,description,inLanguage:'ru',url,mainEntityOfPage:url,author:{'@type':'Organization',name:'Collision Experts',url:origin+'/'},publisher:{'@type':'Organization',name:'Collision Experts',url:origin+'/',logo:{'@type':'ImageObject',url:origin+'/ce-logo.svg'}}}
+  const crumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Главная',item:origin+'/ru/'},{'@type':'ListItem',position:2,name:'Полезные статьи',item:origin+'/ru/resources/'},...(a?[{'@type':'ListItem',position:3,name:title,item:url}]:[])]}
+  const content=a?'<article><p>Автор: Collision Experts</p><p>'+esc(description)+'</p>'+a.sections.map(s=>'<section><h2>'+esc(s.heading)+'</h2><p>'+esc(s.body)+'</p></section>').join('')+'<p><a href="/ru/'+a.related+'/">Подробнее об услуге</a></p></article><nav><h2>Другие статьи</h2><ul>'+ruArticles.filter(item=>item!==a).map(item=>'<li><a href="/ru/resources/'+item.slug+'/">'+esc(item.title)+'</a></li>').join('')+'</ul></nav>':ruDirectory
+  const body='<header><a href="/ru/">Collision Experts</a></header><main class="service-main"><nav aria-label="Навигационная цепочка"><a href="/ru/">Главная</a> / <a href="/ru/resources/">Полезные статьи</a></nav><h1>'+esc(title)+'</h1><a class="cta" href="tel:+19169997975">Позвонить: (916) 999-7975</a>'+content+'<section><h2>Нужна оценка автомобиля в Сакраменто?</h2><p>Collision Experts LLC | California BAR #313071</p><address>6315 Watt Ave #117, North Highlands, CA 95660</address><p>Говорим на русском, украинском и английском.</p><a class="cta" href="tel:+19169997975">Позвонить: (916) 999-7975</a><a class="cta" href="/ru/#payment">Записаться на оценку</a></section></main><footer>Collision Experts</footer>'
+  const html='<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+' | Collision Experts</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+url+'"><link rel="icon" href="/ce-logo.svg"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+url+'"><meta property="og:locale" content="ru_RU"><style>'+css+'</style><script type="application/ld+json">'+json(schema)+'</script><script type="application/ld+json">'+json(crumbs)+'</script></head><body>'+body+'</body></html>'
+  await mkdir(join('dist',path),{recursive:true})
+  await writeFile(join('dist',path,'index.html'),html)
+ }
+ await writeFile('dist/sitemap.xml',(await readFile('dist/sitemap.xml','utf8')).replace('</urlset>',()=>ruResourcePaths.map(path=>'  <url><loc>'+origin+'/'+path+'/</loc></url>').join('\n')+'\n</urlset>'))
+ for(const name of ['llms.txt','llms-full.txt'])await writeFile('dist/'+name,(await readFile('dist/'+name,'utf8'))+'\n## Russian educational guides\n'+ruArticles.map(a=>'- ['+a.title+']('+origin+'/ru/resources/'+a.slug+'/): '+a.description+(name==='llms-full.txt'?'\n'+a.sections.map(s=>s.heading+'\n'+s.body).join('\n'):'')).join('\n')+'\n')
+
+ const shellPages=[...ruResourcePaths,...services.map(s=>s.slug), 'about-us','case-studies',...resourcePages.map(p=>p.path),...brandPages.map(p=>p.path),...cityPages.map(p=>p.path),...localizedUrls.map(url=>new URL(url).pathname.replace(/^\/|\/$/g,''))]
  for(const path of shellPages){
   const file=join('dist',path,'index.html')
   let page=await readFile(file,'utf8')
@@ -314,7 +335,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
   const home=prefix+'/'
   const group=(title,items)=>'<details><summary>'+esc(title)+'</summary><ul>'+items.map(([name,href])=>'<li><a href="'+esc(href)+'">'+esc(name)+'</a></li>').join('')+'</ul></details>'
   const serviceItems=services.map(s=>[lang==='en'?s.title:localizedDetails[lang][locales.find(l=>l.lang===lang).services.findIndex(item=>item.slug===s.slug)][0],prefix+'/'+s.slug+'/'])
-  const resourceItems=[[tr('Articles & Guides','Статьи','Статті'),'/resources/'],[tr('Case Studies','Наши кейсы','Наші кейси'),'/case-studies/'],[tr('Vehicle Brands','Марки автомобилей','Марки автомобілів'),'/vehicle-brands/'],['FAQ',home+'#faq']]
+  const resourceItems=[[tr('Articles & Guides','Статьи','Статті'),lang==='ru'?'/ru/resources/':'/resources/'],[tr('Case Studies','Наши кейсы','Наші кейси'),'/case-studies/'],[tr('Vehicle Brands','Марки автомобилей','Марки автомобілів'),'/vehicle-brands/'],['FAQ',home+'#faq']]
   const aboutItems=[[tr('About Us','О нас','Про нас'),'/about-us/'],[tr('Customer Reviews','Отзывы','Відгуки'),home+'#feedback'],[tr('Service Areas','Районы обслуживания','Райони обслуговування'),'/service-areas/'],[tr('Contact Us','Связаться с нами','Зв’язатися з нами'),home+'#payment']]
   const slug=path.split('/').pop()
   const isService=services.some(s=>s.slug===slug)
