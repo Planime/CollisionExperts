@@ -226,5 +226,95 @@
       }
     ],
     "source": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/01-auto/hadaccident.cfm"
+  },
+  {
+    "slug": "after-car-accident-california",
+    "title": "What to Do After a Car Accident in California",
+    "description": "A practical guide to safety, documenting collision damage, insurance claims and independent vehicle assessments.",
+    "related": [
+      "collision-estimates",
+      "vehicle-inspections",
+      "total-loss"
+    ],
+    "source": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/01-auto/hadaccident.cfm",
+    "sections": [
+      {
+        "heading": "Safety comes first",
+        "body": "Check for injuries and call 911 when emergency assistance is needed. Follow dispatcher instructions. Do not drive if steering, suspension, cooling, structural integrity or electrical safety is uncertain. Arrange safe transport."
+      },
+      {
+        "heading": "Preserve evidence",
+        "body": "Exchange required driver, vehicle and insurance information. Photograph the scene and vehicles when safe, preserve dashcam recordings and obtain witness contacts. Keep original files and any police report number."
+      },
+      {
+        "heading": "Report the collision",
+        "body": "Notify your insurer promptly under your policy. Check California DMV SR-1 reporting requirements separately from police reporting. Record the claim number, deductible, coverage limits and rental or towing provisions."
+      },
+      {
+        "heading": "Review the initial estimate",
+        "body": "Request an itemized estimate. Compare vehicle configuration, parts, labor and visible damage. Photos cannot reliably establish the condition of concealed components. An authorized inspection may identify additional accident-related damage."
+      },
+      {
+        "heading": "Authorize inspection carefully",
+        "body": "Discuss inspection, teardown, reassembly and storage fees in advance. Obtain written terms and clarify whether the insurer has agreed to reimburse them. Keep photographs and measurements supporting the repair plan."
+      },
+      {
+        "heading": "Choose a repair facility",
+        "body": "California protects your choice of repair shop. Verify BAR registration and ask about manufacturer procedures, parts selection and supplements. Shop choice does not guarantee coverage of every charge."
+      },
+      {
+        "heading": "If the vehicle is totaled",
+        "body": "Review the valuation report for trim, mileage, options and pre-loss condition. Gather relevant comparable vehicles. Check whether your own policy includes an appraisal provision."
+      },
+      {
+        "heading": "Before accepting settlement",
+        "body": "Read any release and distinguish property damage from other claims. Ask for written explanations of disputed items. Consult an attorney for legal disputes. Collision Experts offers independent damage assessments without requiring repair authorization."
+      }
+    ]
+  },
+  {
+    "slug": "insurance-payment-without-repair",
+    "title": "Can You Keep Insurance Money Without Repairing Your Car in California?",
+    "description": "Understand cash settlements, lender restrictions, vehicle safety and independent estimates before deciding whether to repair.",
+    "related": [
+      "collision-estimates",
+      "vehicle-inspections",
+      "insurance-supplements"
+    ],
+    "source": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/01-auto/hadaccident.cfm",
+    "sections": [
+      {
+        "heading": "Ownership and settlement terms",
+        "body": "There is no universal requirement to repair after every insurance payment. Your options depend on ownership, policy terms, settlement conditions and vehicle safety. A cash payment does not establish that a vehicle is roadworthy."
+      },
+      {
+        "heading": "If you own the vehicle outright",
+        "body": "You may have more flexibility to repair later or sell the damaged vehicle, subject to settlement terms and applicable law. Document its condition and disclose material damage as required."
+      },
+      {
+        "heading": "Financed vehicles",
+        "body": "A lender may have an interest in the proceeds and require repairs under the loan agreement. Checks may name both owner and lender. Contact the lender before spending funds."
+      },
+      {
+        "heading": "Leased vehicles",
+        "body": "The leasing company owns the vehicle. Lease terms may require repairs and specify return condition. Unrepaired damage can result in charges. Obtain instructions from the lessor."
+      },
+      {
+        "heading": "What a cash settlement includes",
+        "body": "Review parts, labor, materials, deductible and applicable limits. Some expenses may require proof of actual work or expenditure. Do not assume an estimate is a guarantee of payment."
+      },
+      {
+        "heading": "Independent inspection without repair",
+        "body": "A physical assessment may identify hidden damage and establish a documented repair scope. Agree on inspection and disassembly fees first. Collision Experts offers assessments separately from repair authorization."
+      },
+      {
+        "heading": "Future claims and resale",
+        "body": "Keep the original estimate, photos and settlement documents. Prior unrepaired damage must not be claimed again as new damage. Total loss and salvage status can trigger separate title and registration requirements."
+      },
+      {
+        "heading": "Read releases before signing",
+        "body": "A final settlement or property damage release may restrict further claims. Ask for clarification in writing and seek legal advice when necessary. Never drive a vehicle whose safety is uncertain."
+      }
+    ]
   }
 ]
