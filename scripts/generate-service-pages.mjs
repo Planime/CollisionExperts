@@ -327,7 +327,8 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  }
  const privacyFile='dist/privacy/index.html'
  const privacyPage=await readFile(privacyFile,'utf8')
- await writeFile(privacyFile,privacyPage.replace('<div id="root">'+privacyBody+'</div>',()=>'<div id="root">'+privacyHeader+privacyBody+sharedFooters.en+'</div>'))
+ const privacySchema={'@context':'https://schema.org','@type':'WebPage','@id':origin+'/privacy/#page',url:origin+'/privacy/',name:'Privacy Policy',inLanguage:'en',publisher:{'@type':'Organization','@id':origin+'/#business',name:'Collision Experts LLC'}}
+ await writeFile(privacyFile,privacyPage.replace('</head>',()=>'<script type="application/ld+json">'+json(privacySchema)+'</script></head>').replace('<div id="root">'+privacyBody+'</div>',()=>'<div id="root">'+privacyHeader+privacyBody+sharedFooters.en+'</div>'))
 
 
  const reviewUrls=await generateEstimateReview(origin,css)
