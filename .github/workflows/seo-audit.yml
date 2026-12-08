@@ -1,0 +1,27 @@
+name: SEO Audit
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 16 * * 1'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install audit parser
+        run: npm install --no-save --package-lock=false --ignore-scripts cheerio@1.1.2
+      - name: Audit production website
+        run: node scripts/seo-audit.mjs
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-audit-report
+          path: seo-report/
+          retention-days: 30
