@@ -35,7 +35,12 @@ for(const url of urls){
  if(!row.schemaTypes.length) warnings.push('No JSON-LD types found');
  row.alternates={};
  $('link[rel="alternate"][hreflang]').each((_,e)=>{const lang=$(e).attr('hreflang'),href=$(e).attr('href');if(!href){errors.push('Missing hreflang URL');return;}if(row.alternates[lang])warnings.push('Duplicate hreflang '+lang);row.alternates[lang]=new URL(href,url).href;});
- if(!Object.keys(row.alternates).length) warnings.push('No hreflang tags');
+ const basePath=new URL(url).pathname.replace(/^\/(ru|uk)(?=\/)/,'');
+ const expected=['', '/ru','/uk'].map(prefix=>origin+prefix+basePath).filter(u=>known.has(u));
+ if(expected.length>1){for(const target of expected)if(!Object.values(row.alternates).includes(target))errors.push('Missing hreflang alternate: '+target);}
+ row.language=$('html').attr('lang')||'';
+ if(!row.language)warnings.push('Missing HTML language');
+ if(row.schemaTypes.some(t=>typeof t!=='string'||!t.trim()))errors.push('Invalid JSON-LD type');
  docs.set(url,row);
  $('a[href]').each((_,e)=>{try{const target=normalize(new URL($(e).attr('href'),url));if(new URL(target).origin===origin&&!known.has(target)){if(!links.has(target))links.set(target,new Set());links.get(target).add(row);}}catch{}});
  }catch(e){errors.push(String(e));}
