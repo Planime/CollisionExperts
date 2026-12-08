@@ -2,7 +2,7 @@ name: SEO Audit
 on:
   workflow_dispatch:
   schedule:
-    - cron: '30 16 * * 1'
+    - cron: '30 16 * * *'
 permissions:
   contents: read
 jobs:
@@ -16,6 +16,8 @@ jobs:
           node-version: '22'
       - name: Install audit parser
         run: npm install --no-save --package-lock=false --ignore-scripts cheerio@1.1.2
+      - name: Check audit script syntax
+        run: node --check scripts/seo-audit.mjs
       - name: Audit production website
         run: node scripts/seo-audit.mjs
       - name: Upload audit report
