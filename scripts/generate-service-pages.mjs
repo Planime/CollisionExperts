@@ -423,6 +423,23 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  await writeFile('dist/sitemap.xml',(await readFile('dist/sitemap.xml','utf8')).replace('</urlset>',()=>reviewUrls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>'))
  for(const name of ['llms.txt','llms-full.txt'])await writeFile('dist/'+name,(await readFile('dist/'+name,'utf8'))+'\n## Insurance estimate review\n'+reviewUrls.join('\n')+'\n')
  await writeFile('dist/favicon.svg',await readFile('dist/ce-logo.svg','utf8'))
+
+ // Generate a human-readable directory from the complete XML inventory.
+ const sitemapXml=await readFile('dist/sitemap.xml','utf8')
+ const directoryPaths=[...new Set([...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname))]
+ const directoryTitles=new Map([['/','Home'],['/privacy/','Privacy Policy'],['/about-us/','About Collision Experts'],['/case-studies/','Case Studies'],['/ru/','Главная'],['/uk/','Головна'],...services.map(s=>['/'+s.slug+'/',s.title]),...resourcePages.map(p=>['/'+p.path+'/',p.title]),...brandPages.map(p=>['/'+p.path+'/',p.title]),...cityPages.map(p=>['/'+p.path+'/',p.title]),...ruArticles.map(a=>['/ru/resources/'+a.slug+'/',a.title])])
+ for(const l of locales)for(const [i,item] of l.services.entries())directoryTitles.set('/'+l.lang+'/'+item.slug+'/',localizedDetails[l.lang][i][0])
+ const directoryGroups=new Map()
+ for(const p of directoryPaths){
+  const group=p.startsWith('/ru/')?'Русские страницы':p.startsWith('/uk/')?'Українські сторінки':p.startsWith('/resources/')?'Resources & Guides':p.startsWith('/vehicle-brands/')?'Vehicle Brands':p.startsWith('/service-areas/')?'Service Areas':services.some(s=>p==='/'+s.slug+'/')?'Services':p==='/case-studies/'?'Case Studies':'Company & Other Pages'
+  if(!directoryGroups.has(group))directoryGroups.set(group,[])
+  directoryGroups.get(group).push(p)
+ }
+ const directoryBody=[...directoryGroups].map(([name,paths])=>'<section><h2>'+esc(name)+'</h2><ul>'+paths.map(p=>'<li><a href="'+esc(p)+'">'+esc(directoryTitles.get(p)||p.split('/').filter(Boolean).pop().replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase()))+'</a></li>').join('')+'</ul></section>').join('')
+ const directoryHtml='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Site Map | Collision Experts</title><meta name="description" content="Explore Collision Experts services, insurance claim guides, vehicle brands, service areas and multilingual resources in one organized site directory."><link rel="canonical" href="'+origin+'/sitemap/"><style>body{margin:0;background:#f7f7f7;color:#202020;font:16px/1.6 system-ui,sans-serif}header,footer{background:#151515;color:white;padding:20px max(5%,calc((100% - 1100px)/2))}header a,footer a{color:white}header img{width:44px;vertical-align:middle;margin-right:12px}main{max-width:1100px;margin:auto;padding:28px 20px 48px}h1{font-size:clamp(32px,5vw,46px);margin:12px 0}h2{font-size:21px;border-bottom:2px solid #c92128;padding-bottom:10px}a{color:#a71920;text-underline-offset:3px}.directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;align-items:start}section{background:white;border:1px solid #ddd;border-radius:8px;padding:20px}ul{padding-left:20px}li{margin:8px 0;overflow-wrap:anywhere}</style></head><body><header><a href="/"><img src="/ce-logo.svg" alt="">Collision Experts</a></header><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / Site Map</nav><h1>Site Map</h1><p>Find our services, guides and other pages by category.</p><div class="directory">'+directoryBody+'</div></main><footer><a href="/">Home</a> | <a href="/sitemap.xml">XML sitemap</a> | <a href="tel:+19169997975">916-999-7975</a></footer></body></html>'
+ await mkdir('dist/sitemap',{recursive:true})
+ await writeFile('dist/sitemap/index.html',directoryHtml)
+ await writeFile('dist/sitemap.xml',sitemapXml.replace('</urlset>','  <url><loc>'+origin+'/sitemap/</loc></url>\n</urlset>'))
  // Validate the final sitemap HTML, counting decoded characters rather than HTML entities.
  const finalSitemap = await readFile('dist/sitemap.xml','utf8')
  for (const [,url] of finalSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
