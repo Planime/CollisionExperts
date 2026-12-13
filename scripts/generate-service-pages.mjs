@@ -382,12 +382,15 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  const reviewUrls=await generateEstimateReview(origin,css)
  await writeFile('dist/sitemap.xml',(await readFile('dist/sitemap.xml','utf8')).replace('</urlset>',()=>reviewUrls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>'))
  for(const name of ['llms.txt','llms-full.txt'])await writeFile('dist/'+name,(await readFile('dist/'+name,'utf8'))+'\n## Insurance estimate review\n'+reviewUrls.join('\n')+'\n')
+ await writeFile('dist/favicon.svg',await readFile('dist/ce-logo.svg','utf8'))
  // Validate the final sitemap HTML, counting decoded characters rather than HTML entities.
  const finalSitemap = await readFile('dist/sitemap.xml','utf8')
  for (const [,url] of finalSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const path = new URL(url).pathname
   const file = join('dist',path.replace(/^\//,''),'index.html')
-  const html = await readFile(file,'utf8')
+  let html = await readFile(file,'utf8')
+  html = html.replace(/<link\b[^>]*\brel=["'](?:shortcut icon|icon|apple-touch-icon)["'][^>]*>/gi,'').replace('</head>',()=>'<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg"></head>')
+  await writeFile(file,html)
   const tags = [...html.matchAll(/<meta\s+name="description"\s+content="([^"]*)"\s*\/?>/gi)]
   if (tags.length !== 1) throw new Error('Expected one meta description: '+path)
   const decoded = tags[0][1].replace(/&(amp|lt|gt|quot|#39);/g,(_,entity)=>({'amp':'&','lt':'<','gt':'>','quot':'"','#39':"'"}[entity]))
