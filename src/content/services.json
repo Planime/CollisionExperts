@@ -22,6 +22,30 @@
       {
         "q": "Can I request an estimate without authorizing repairs?",
         "a": "Yes, contact us to arrange the scope and price of a standalone assessment. Repair authorization is separate."
+      },
+      {
+        "q": "What documents should I send first?",
+        "a": "Send the VIN, mileage, accident photographs, insurer estimate and claim number if available. Identify any prior damage separately."
+      },
+      {
+        "q": "Why do two estimates differ?",
+        "a": "They may use different parts, labor operations, repair methods or assumptions about hidden damage. Compare individual line items rather than totals alone."
+      },
+      {
+        "q": "Are diagnostic scans included?",
+        "a": "Scan requirements depend on vehicle equipment, damage and applicable manufacturer procedures. Necessary operations should be documented individually."
+      },
+      {
+        "q": "Can you review an estimate remotely?",
+        "a": "Contact us with the available documents. A document review cannot replace a physical inspection where hidden damage or measurements are involved."
+      },
+      {
+        "q": "What happens if more damage is discovered?",
+        "a": "Additional findings can be documented in a supplement after appropriate inspection and authorization."
+      },
+      {
+        "q": "Will an independent estimate guarantee payment?",
+        "a": "No. The estimate documents repair requirements; coverage and payment decisions remain separate."
       }
     ],
     "related": [
@@ -53,6 +77,30 @@
       {
         "q": "What if the insurer disagrees?",
         "a": "Ask for the specific reason and compare it with the supporting evidence. Payment depends on coverage and the insurer's review."
+      },
+      {
+        "q": "What evidence supports a supplement?",
+        "a": "Itemized differences, photographs, parts information and applicable repair procedures help explain why additional operations are necessary."
+      },
+      {
+        "q": "Can a supplement include labor operations?",
+        "a": "Yes, where the operation is necessary and supported by the vehicle-specific repair scope."
+      },
+      {
+        "q": "Can there be multiple supplements?",
+        "a": "Yes. New findings during authorized disassembly or repair may require further revisions."
+      },
+      {
+        "q": "Should I keep the original estimate?",
+        "a": "Yes. Keep all versions, correspondence and photographs so changes can be traced."
+      },
+      {
+        "q": "Does a supplement authorize repair?",
+        "a": "No. Repair authorization and insurer payment approval are separate matters."
+      },
+      {
+        "q": "Can you review a partially approved supplement?",
+        "a": "Provide the submitted supplement and insurer response so disputed line items can be identified."
       }
     ],
     "related": [
@@ -84,6 +132,30 @@
       {
         "q": "Can I claim diminished value from my own insurer?",
         "a": "Eligibility depends on the policy, applicable law and claim circumstances. First-party and third-party claims can differ."
+      },
+      {
+        "q": "Can an accident history affect resale value?",
+        "a": "It may influence buyer demand even after repairs, depending on the vehicle and market."
+      },
+      {
+        "q": "Is a fixed percentage formula sufficient?",
+        "a": "A formula alone may not reflect the actual vehicle or relevant market evidence."
+      },
+      {
+        "q": "Do I need a completed repair invoice?",
+        "a": "It helps establish the repair scope and condition. Contact us to discuss the appropriate timing of an assessment."
+      },
+      {
+        "q": "Can prior accidents affect the assessment?",
+        "a": "Yes. Prior damage and history must be distinguished from the current collision."
+      },
+      {
+        "q": "Can I request a review from another state?",
+        "a": "Contact us with your state and claim details so we can confirm available services and applicable limitations."
+      },
+      {
+        "q": "Is diminished value the same as repair cost?",
+        "a": "No. Repair cost concerns restoring the vehicle; diminished value concerns potential market value loss."
       }
     ],
     "related": [
@@ -115,6 +187,30 @@
       {
         "q": "Does my loan balance determine vehicle value?",
         "a": "No. The loan balance and market value are different; any gap coverage is a separate issue."
+      },
+      {
+        "q": "Can I request a review from another state?",
+        "a": "Send your valuation report and state of loss. We will confirm whether remote review or appraisal services are available for your circumstances."
+      },
+      {
+        "q": "What if the report lists the wrong trim?",
+        "a": "Provide VIN-based equipment information and records supporting the correct configuration."
+      },
+      {
+        "q": "Do recent repairs increase market value?",
+        "a": "Maintenance and upgrades may support condition or equipment evidence, but their cost does not automatically increase market value dollar for dollar."
+      },
+      {
+        "q": "What makes a comparable vehicle relevant?",
+        "a": "Model year, trim, mileage, equipment, condition, location and market timing all matter."
+      },
+      {
+        "q": "What if I want to keep the salvage?",
+        "a": "Ask the insurer for the retention deduction and applicable title requirements before agreeing to a settlement."
+      },
+      {
+        "q": "Can appraisal help resolve the dispute?",
+        "a": "An applicable policy provision may provide a process for resolving disagreements about the amount of loss."
       }
     ],
     "related": [
@@ -146,6 +242,30 @@
       {
         "q": "Can I invoke appraisal on another driver's policy?",
         "a": "An appraisal clause is generally a contractual right under one's own policy. Review the applicable policy and claim circumstances."
+      },
+      {
+        "q": "Can I request appraisal services outside California?",
+        "a": "Contact us with your state, policy provision and valuation report. Availability depends on applicable requirements and the scope of the assignment."
+      },
+      {
+        "q": "When should I review my appraisal provision?",
+        "a": "Review it before accepting a disputed settlement, paying appraisal fees or appointing an appraiser. Check any applicable deadlines."
+      },
+      {
+        "q": "What is an umpire?",
+        "a": "An umpire may help resolve differences between appraisers when the applicable policy provides for that procedure."
+      },
+      {
+        "q": "Is appraisal the same as filing a lawsuit?",
+        "a": "No. Appraisal is a contractual valuation procedure, not legal representation or a court proceeding."
+      },
+      {
+        "q": "What documents are useful?",
+        "a": "The policy, insurer valuation, VIN, mileage, equipment records, photographs and written claim correspondence are useful starting points."
+      },
+      {
+        "q": "Is a higher settlement guaranteed?",
+        "a": "No. Independent evidence may support a higher, lower or unchanged valuation. Consider costs and the policy procedure before proceeding."
       }
     ],
     "related": [
@@ -208,6 +328,30 @@
       {
         "q": "How long will repairs take?",
         "a": "Timing depends on damage, parts availability, repair procedures and approvals. An inspection helps establish a more realistic schedule."
+      },
+      {
+        "q": "What should I do if the vehicle is unsafe to drive?",
+        "a": "Arrange appropriate transportation and contact us before bringing the vehicle in."
+      },
+      {
+        "q": "How are hidden damages handled?",
+        "a": "Additional findings are documented and discussed before additional authorized work proceeds."
+      },
+      {
+        "q": "Can I bring an insurance estimate?",
+        "a": "Yes. It provides a starting point for reviewing damage and the proposed repair scope."
+      },
+      {
+        "q": "Are calibrations always required?",
+        "a": "Requirements depend on the vehicle, affected systems and applicable manufacturer procedures."
+      },
+      {
+        "q": "How are replacement parts selected?",
+        "a": "Technical requirements, availability, coverage and the agreed repair scope are considered."
+      },
+      {
+        "q": "Can I get an estimate before choosing a repair shop?",
+        "a": "Contact us to arrange an independent assessment and discuss its scope and price."
       }
     ],
     "related": [
