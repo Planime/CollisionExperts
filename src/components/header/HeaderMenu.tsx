@@ -21,7 +21,7 @@ export default function HeaderMenu() {
    { label: t('Diminished Value'), href: prefix + '/diminished-value/' },
    { label: t('Appraisal Clause'), href: prefix + '/appraisal-clause/' },
    { label: t('Collision Repair'), href: prefix + '/collision-repair/' },
-   { label: t('Auto Property Damage Claim Handling'), id: 'damage' },
+   { label: t('Auto Property Damage Claim Handling'), href: prefix + '/property-damage-claims/' },
   ] },
   { key: 'resources', label: label('Resources', 'Полезное', 'Корисне'), entries: [
    { label: label('Articles & Guides', 'Статьи и руководства', 'Статті та посібники'), href: lang === 'ru' ? '/ru/resources/' : '/resources/' },
