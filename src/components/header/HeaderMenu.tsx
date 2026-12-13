@@ -20,17 +20,11 @@ export default function HeaderMenu() {
    { label: t('Total Loss Valuations'), href: prefix + '/total-loss/' },
    { label: t('Diminished Value'), href: prefix + '/diminished-value/' },
    { label: t('Appraisal Clause'), href: prefix + '/appraisal-clause/' },
-   { label: t('Post-Accident Inspections'), href: prefix + '/vehicle-inspections/' },
    { label: t('Collision Repair'), href: prefix + '/collision-repair/' },
-   { label: t('Commercial Truck Estimates'), href: prefix + '/truck-estimates/' },
-   { label: label("Classic & Collector Car Appraisals", "Оценка классических и коллекционных автомобилей", "Оцінка класичних і колекційних автомобілів"), href: prefix + '/classic-car-appraisals/' },
-   { label: label("Exotic & Luxury Vehicle Appraisals", "Оценка экзотических и премиальных автомобилей", "Оцінка екзотичних і преміальних автомобілів"), href: prefix + '/exotic-car-appraisals/' },
-   { label: label("Accident Towing Services", "Эвакуатор после ДТП", "Евакуатор після ДТП"), href: prefix + '/accident-towing/' },
    { label: t('Auto Property Damage Claim Handling'), id: 'damage' },
-   { label: t('Rental Reimbursement Support'), id: 'rental' }
   ] },
   { key: 'resources', label: label('Resources', 'Полезное', 'Корисне'), entries: [
-   { label: label('Articles & Guides', 'Статьи и руководства', 'Статті та посібники'), href: '/resources/' },
+   { label: label('Articles & Guides', 'Статьи и руководства', 'Статті та посібники'), href: lang === 'ru' ? '/ru/resources/' : '/resources/' },
    { label: label('Case Studies', 'Наши кейсы', 'Наші кейси'), href: '/case-studies/' },
    { label: label('Vehicle Brands', 'Марки автомобилей', 'Марки автомобілів'), href: '/vehicle-brands/' },
    { label: t('FAQ'), id: 'faq' }
