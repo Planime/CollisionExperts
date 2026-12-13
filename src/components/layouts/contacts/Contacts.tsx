@@ -46,7 +46,7 @@ const Contacts = () => {
 						<div className='leading-[140%] text-[#6B6B6B]'>{t("Email us:")}</div>
 
 						<a
-							href='mailto:collisionexperts.claims@gmail.com'
+							href='mailto:claims@collisionexperts.us'
 							className='flex items-center gap-3 rounded-lg px-4 py-2.5 hover:bg-black/[0.04] transition cursor-pointer break-all'
 						>
 							{/* Email Icon */}
@@ -65,7 +65,7 @@ const Contacts = () => {
 							</svg>
 
 							<span className='text-base font-semibold text-[#111]'>
-								collisionexperts.claims@gmail.com
+								claims@collisionexperts.us
 							</span>
 						</a>
 					</div>

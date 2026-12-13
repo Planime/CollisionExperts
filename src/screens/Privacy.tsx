@@ -66,7 +66,7 @@ const Privacy = () => {
 			</ul>
 			<p className="mb-4">
 				To exercise these rights contact us at:{' '}
-				<a className="break-all font-semibold text-blue-700 underline" href="mailto:collisionexperts.claims@gmail.com">collisionexperts.claims@gmail.com</a>
+				<a className="break-all font-semibold text-blue-700 underline" href="mailto:claims@collisionexperts.us">claims@collisionexperts.us</a>
 			</p>
 
 			<h2 id="consent" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">Consent</h2>
