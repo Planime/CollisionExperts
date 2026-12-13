@@ -93,6 +93,28 @@ if(!casesHtml.includes(caseBody)||!casesHtml.includes(esc(caseDescription))||!ca
 await mkdir('dist/case-studies',{recursive:true})
 await writeFile('dist/case-studies/index.html',casesHtml)
 
+const toyotaPath='case-studies/toyota-sequoia-total-loss-appraisal'
+const toyotaUrl=origin+'/'+toyotaPath+'/'
+const toyotaTitle='2016 Toyota Sequoia Total Loss Appraisal: $5,200 Increase'
+const toyotaDescription='A 2016 Toyota Sequoia Platinum total loss appraisal increased the agreed vehicle valuation from approximately $25,800 to $31,000 through appraisal.'
+const toyotaSections=[
+ ['The initial total loss offer','Progressive declared our customer’s 2016 Toyota Sequoia Platinum a total loss after an accident. On Friday, the insurer informed her that approximately $25,800 was its final offer and that settlement documents needed to be signed on Monday. Unaware of her options, she initially agreed.'],
+ ['Independent valuation review','Collision Experts reviewed the valuation and identified discrepancies indicating that the vehicle was worth more. We helped the customer exercise her Appraisal Clause rights. Progressive hired an independent appraiser, who initially offered $26,500 and later increased the offer to $30,000, describing it as the maximum.'],
+ ['Supporting the revised valuation','We continued negotiations with supporting documentation, comparable vehicles and evidence of additional equipment and upgrades. These materials supported our position on the vehicle’s value. The final agreed vehicle valuation was $31,000.'],
+ ['The outcome','Compared with the approximate original valuation of $25,800, the agreed value increased by approximately $5,200, or 20.2%. These figures describe vehicle valuations, not necessarily the net insurance payment after any applicable deductions. Each claim is different and this result does not guarantee a similar outcome.'],
+ ['What to do before signing settlement documents','If you believe a total loss valuation is inaccurate, obtain the complete valuation report and review the vehicle details, equipment and comparable vehicles. Ask about the applicable appraisal provision and seek appropriate advice before signing documents. Contact Collision Experts to discuss a valuation review.']
+]
+const toyotaStats='<dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px">'+[['Initial valuation','Approximately $25,800'],['First appraiser offer','$26,500'],['Revised offer','$30,000'],['Final agreed valuation','$31,000'],['Increase','Approximately $5,200 (20.2%)']].map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd style="margin:0;font-size:1.3rem;font-weight:700">'+esc(value)+'</dd></div>').join('')+'</dl>'
+const toyotaBody='<header><a href="/"><img src="/ce-logo.svg" alt="Collision Experts"></a></header><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/case-studies/">Case Studies</a></nav><h1>'+esc(toyotaTitle)+'</h1><p>Collision Experts case study | 2016 Toyota Sequoia Platinum | Progressive | Appraisal Clause</p><section><h2>Valuation results</h2>'+toyotaStats+'</section>'+toyotaSections.map(([h,p])=>'<section><h2>'+esc(h)+'</h2><p>'+esc(p)+'</p></section>').join('')+'<section><h2>Related services</h2><ul><li><a href="/appraisal-clause/">Appraisal Clause</a></li><li><a href="/total-loss/">Total Loss Valuations</a></li><li><a href="/property-damage-claims/">Auto Property Damage Claim Handling</a></li></ul><a class="cta" href="tel:+19169997975">Contact Collision Experts</a></section></main><footer><a href="/case-studies/">All case studies</a></footer>'
+let toyotaHtml=casesHtml.replace(caseBody,()=>toyotaBody).replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(toyotaTitle)+'</title>').replace(/<link rel="canonical"[^>]*>/,()=>'<link rel="canonical" href="'+toyotaUrl+'">')
+for(const [key,value] of [['description',toyotaDescription],['og:title',toyotaTitle],['og:description',toyotaDescription],['og:url',toyotaUrl],['twitter:title',toyotaTitle],['twitter:description',toyotaDescription]])toyotaHtml=toyotaHtml.replace(new RegExp('<meta\\s+(?:name|property)="'+key+'"\\s+content="[^"]*"\\s*/?>'),()=>'<meta '+((key==='description'||key.startsWith('twitter:'))?'name':'property')+'="'+key+'" content="'+esc(value)+'">')
+const toyotaSchema={'@context':'https://schema.org','@graph':[{'@type':'Article','@id':toyotaUrl+'#article',url:toyotaUrl,headline:toyotaTitle,description:toyotaDescription,author:{'@type':'Organization',name:'Collision Experts',url:origin+'/'},publisher:{'@id':origin+'/#business'}},{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name:'Case Studies',item:casesUrl},{'@type':'ListItem',position:3,name:toyotaTitle,item:toyotaUrl}]}]}
+toyotaHtml=toyotaHtml.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(tag,raw)=>JSON.parse(raw)['@graph']?.some(item=>item['@type']==='CollectionPage')?'<script type="application/ld+json">'+json(toyotaSchema)+'</script>':tag)
+await mkdir('dist/'+toyotaPath,{recursive:true})
+await writeFile('dist/'+toyotaPath+'/index.html',toyotaHtml)
+await writeFile('dist/case-studies/index.html',casesHtml.replace(caseCards,()=>'<section><h2><a href="/'+toyotaPath+'/">'+esc(toyotaTitle)+'</a></h2><p>Progressive total loss appraisal for a 2016 Toyota Sequoia Platinum.</p>'+toyotaStats+'<p><a href="/'+toyotaPath+'/">Read the full case study</a></p></section>'+caseCards))
+
+
 
 const articles=JSON.parse(await readFile('src/content/articles.json','utf8'))
 const resourcesUrl=origin+'/resources/'
@@ -189,7 +211,7 @@ for(const l of locales){
  await writeFile(join('dist',l.lang,'index.html'),html)
 }
 
-const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['/', '/privacy/', '/about-us/', '/case-studies/',...locales.map(l=>'/'+l.lang+'/'),...resourcePages.map(p=>'/'+p.path+'/'),...brandPages.map(p=>'/'+p.path+'/'),...cityPages.map(p=>'/'+p.path+'/'),...services.map(s=>'/'+s.slug+'/')].map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>\n'
+const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['/', '/privacy/', '/about-us/', '/case-studies/','/'+toyotaPath+'/',...locales.map(l=>'/'+l.lang+'/'),...resourcePages.map(p=>'/'+p.path+'/'),...brandPages.map(p=>'/'+p.path+'/'),...cityPages.map(p=>'/'+p.path+'/'),...services.map(s=>'/'+s.slug+'/')].map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>\n'
 await writeFile('dist/sitemap.xml',sitemap)
 console.log('Generated '+services.length+' static service pages and sitemap.')
 
@@ -371,7 +393,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  const ruHomeFile='dist/ru/index.html'
  const ruHome=await readFile(ruHomeFile,'utf8')
  await writeFile(ruHomeFile,ruHome.replace(/href="\/resources\/"|href='\/resources\/'/g,'href="/ru/resources/"'))
- const shellPages=[...ruUrls.map(url=>new URL(url).pathname.replace(/^\/|\/$/g,'')),...services.map(s=>s.slug), 'about-us','case-studies',...resourcePages.map(p=>p.path),...brandPages.map(p=>p.path),...cityPages.map(p=>p.path),...localizedUrls.map(url=>new URL(url).pathname.replace(/^\/|\/$/g,''))]
+ const shellPages=[...ruUrls.map(url=>new URL(url).pathname.replace(/^\/|\/$/g,'')),...services.map(s=>s.slug), 'about-us','case-studies',toyotaPath,...resourcePages.map(p=>p.path),...brandPages.map(p=>p.path),...cityPages.map(p=>p.path),...localizedUrls.map(url=>new URL(url).pathname.replace(/^\/|\/$/g,''))]
  for(const path of shellPages){
   const file=join('dist',path,'index.html')
   let page=await readFile(file,'utf8')
@@ -392,7 +414,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
   }
   const languageItems=[['English',''],['Русский','/ru'],['Українська','/uk']].map(([name,p])=>[name,p+'/'+(isService?slug+'/':'')])
   const header='<header class="site-header"><a class="site-brand" aria-label="Collision Experts" href="'+home+'"><img src="/ce-logo.svg" alt="Collision Experts"><span aria-hidden="true">COLLISION<br>EXPERTS</span></a><nav class="site-nav" aria-label="'+tr('Main navigation','Главное меню','Головне меню')+'">'+group(tr('Services','Услуги','Послуги'),serviceItems)+group(tr('Resources','Полезное','Корисне'),resourceItems)+group(tr('About Us','О нас','Про нас'),aboutItems)+group(lang==='uk'?'UA':lang.toUpperCase(),languageItems)+'</nav><a class="site-call" href="tel:+19169997975">'+tr('Call Us','Позвонить','Зателефонувати')+'</a></header>'
-  const editorial=path==='resources'||path.startsWith('resources/')||path==='vehicle-brands'||path.startsWith('vehicle-brands/')||path==='case-studies'||path==='about-us'||path==='ru/resources'
+  const editorial=path==='resources'||path.startsWith('resources/')||path==='vehicle-brands'||path.startsWith('vehicle-brands/')||(path==='case-studies'||path.startsWith('case-studies/'))||path==='about-us'||path==='ru/resources'
   if(editorial){
    const editorialCss='body.editorial-page{background:#fff}body.editorial-page main{width:100%;max-width:900px;box-sizing:border-box;margin:0 auto;padding:48px 24px 64px;color:#171717}body.editorial-page main h1{font-size:clamp(30px,4vw,40px);line-height:1.18;letter-spacing:-.025em;margin:24px 0 12px}body.editorial-page main>p{font-size:18px;color:#555;line-height:1.55;margin:0 0 20px}body.editorial-page main section{background:transparent;border:0;box-shadow:none;padding:0;margin:28px 0;border-radius:0;scroll-margin-top:100px}body.editorial-page main h2{font-size:clamp(23px,3vw,28px);line-height:1.3;margin:0 0 14px}body.editorial-page main h3{font-size:20px;line-height:1.4;margin:20px 0 10px}body.editorial-page main section p,body.editorial-page main li{font-size:17px;line-height:1.75;margin:0 0 12px}body.editorial-page main a{overflow-wrap:anywhere}body.editorial-page main section+section{border-top:1px solid #e1e5eb;padding-top:24px}body.editorial-page main .editorial-meta{font-size:14px;color:#666;margin:16px 0 24px}body.editorial-page main .editorial-summary{border:1px solid #dbe3ef;border-left:4px solid #1554c9;border-radius:10px;padding:18px 22px;background:#f5f8ff;font-size:17px;line-height:1.65;margin:24px 0}body.editorial-page main .editorial-toc{border:1px solid #e1e5eb;border-radius:10px;padding:14px 18px;margin:24px 0}body.editorial-page main .editorial-toc summary{cursor:pointer;font-weight:650}@media(max-width:600px){body.editorial-page main{padding:24px 16px 40px}body.editorial-page main section p,body.editorial-page main li{font-size:16px}}'
    page=page.replace(/<body([^>]*)>/,(tag,attrs)=>/class="/.test(attrs)?tag.replace(/class="/,'class="editorial-page '):'<body'+attrs+' class="editorial-page">').replace('</head>',()=>'<style>'+editorialCss+'</style></head>')
@@ -431,7 +453,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  for(const l of locales)for(const [i,item] of l.services.entries())directoryTitles.set('/'+l.lang+'/'+item.slug+'/',localizedDetails[l.lang][i][0])
  const directoryGroups=new Map()
  for(const p of directoryPaths){
-  const group=p.startsWith('/ru/')?'Русские страницы':p.startsWith('/uk/')?'Українські сторінки':p.startsWith('/resources/')?'Resources & Guides':p.startsWith('/vehicle-brands/')?'Vehicle Brands':p.startsWith('/service-areas/')?'Service Areas':services.some(s=>p==='/'+s.slug+'/')?'Services':p==='/case-studies/'?'Case Studies':'Company & Other Pages'
+  const group=p.startsWith('/ru/')?'Русские страницы':p.startsWith('/uk/')?'Українські сторінки':p.startsWith('/resources/')?'Resources & Guides':p.startsWith('/vehicle-brands/')?'Vehicle Brands':p.startsWith('/service-areas/')?'Service Areas':services.some(s=>p==='/'+s.slug+'/')?'Services':p.startsWith('/case-studies/')?'Case Studies':'Company & Other Pages'
   if(!directoryGroups.has(group))directoryGroups.set(group,[])
   directoryGroups.get(group).push(p)
  }
