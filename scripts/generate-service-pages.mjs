@@ -304,7 +304,28 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  .service-main nav ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
  @media(max-width:640px){.service-overview{grid-template-columns:1fr;gap:12px}.service-overview>div+div{border-left:0;border-top:1px solid #e5e7eb;padding:20px 0 0}.service-hero .cta{display:block;text-align:center;margin-right:0}}
  `
- const shellPages=[...services.map(s=>s.slug), 'about-us','case-studies',...resourcePages.map(p=>p.path),...brandPages.map(p=>p.path),...cityPages.map(p=>p.path),...localizedUrls.map(url=>new URL(url).pathname.replace(/^\/|\/$/g,''))]
+ const ruArticles=JSON.parse(await readFile('src/content/articles.ru.json','utf8'))
+ const ruBase='/ru/resources/'
+ const ruPages=[{slug:'',title:'Статьи о ДТП, оценке и ремонте автомобилей',description:'Практические руководства по ДТП, страховым выплатам, оценке ущерба и кузовному ремонту в Калифорнии.'},...ruArticles]
+ const ruLinks=ruArticles.map(a=>'<li><a href="'+ruBase+a.slug+'/">'+esc(a.title)+'</a><p>'+esc(a.description)+'</p></li>').join('')
+ const ruUrls=[]
+ for(const a of ruPages){
+  const path=ruBase+(a.slug?a.slug+'/':'')
+  const url=origin+path
+  const title=a.title+' | Collision Experts'
+  const schema={'@context':'https://schema.org','@graph':[{'@type':a.slug?'Article':'CollectionPage',name:a.title,headline:a.title,description:a.description,url,inLanguage:'ru',publisher:{'@type':'Organization',name:'Collision Experts LLC',url:origin},...(a.slug?{author:{'@type':'Organization',name:'Collision Experts LLC',url:origin},mainEntityOfPage:url}:{})},{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Главная',item:origin+'/ru/'},{'@type':'ListItem',position:2,name:'Статьи',item:origin+ruBase},...(a.slug?[{'@type':'ListItem',position:3,name:a.title,item:url}]:[])]}]}
+  const content=a.slug?a.sections.map(([heading,body])=>'<section><h2>'+esc(heading)+'</h2><p>'+esc(body)+'</p></section>').join('')+'<section><h2>Официальные источники</h2><ul>'+a.sources.map(([name,href])=>'<li><a href="'+esc(href)+'">'+esc(name)+'</a></li>').join('')+'</ul></section>':''
+  const html='<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(a.description)+'"><link rel="canonical" href="'+url+'"><link rel="icon" href="/ce-logo.svg"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(a.description)+'"><meta property="og:url" content="'+url+'"><script type="application/ld+json">'+json(schema)+'</script><style>'+css+'</style></head><body><header><a href="/ru/">Collision Experts</a></header><main><nav aria-label="Навигация"><a href="/ru/">Главная</a> / <a href="'+ruBase+'">Статьи</a></nav><h1>'+esc(a.title)+'</h1><p>'+esc(a.description)+'</p>'+content+'<section><h2>'+ (a.slug?'Другие статьи':'Все статьи')+'</h2><ul>'+ruLinks+'</ul><a href="/resources/">Articles in English</a></section><section><h2>Помощь после ДТП в Сакраменто</h2><p>Collision Experts LLC. Информация не является юридической консультацией или гарантией страховой выплаты.</p><a class="cta" href="/ru/estimate-review/">Отправить эстимейт</a> <a class="cta" href="tel:+19169997975">916-999-7975</a></section></main><footer>Collision Experts LLC</footer></body></html>'
+  await mkdir(join('dist',path),{recursive:true})
+  await writeFile(join('dist',path,'index.html'),html)
+  ruUrls.push(url)
+ }
+ await writeFile('dist/sitemap.xml',(await readFile('dist/sitemap.xml','utf8')).replace('</urlset>',()=>ruUrls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>'))
+ for(const name of ['llms.txt','llms-full.txt'])await writeFile('dist/'+name,(await readFile('dist/'+name,'utf8'))+'\n## Русские статьи\n'+ruArticles.map(a=>'- '+a.title+': '+origin+ruBase+a.slug+'/').join('\n')+'\n')
+ const ruHomeFile='dist/ru/index.html'
+ const ruHome=await readFile(ruHomeFile,'utf8')
+ await writeFile(ruHomeFile,ruHome.replace(/href="\/resources\/"|href='\/resources\/'/g,'href="/ru/resources/"'))
+ const shellPages=[...ruUrls.map(url=>new URL(url).pathname.replace(/^\/|\/$/g,'')),...services.map(s=>s.slug), 'about-us','case-studies',...resourcePages.map(p=>p.path),...brandPages.map(p=>p.path),...cityPages.map(p=>p.path),...localizedUrls.map(url=>new URL(url).pathname.replace(/^\/|\/$/g,''))]
  for(const path of shellPages){
   const file=join('dist',path,'index.html')
   let page=await readFile(file,'utf8')
@@ -314,7 +335,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
   const home=prefix+'/'
   const group=(title,items)=>'<details><summary>'+esc(title)+'</summary><ul>'+items.map(([name,href])=>'<li><a href="'+esc(href)+'">'+esc(name)+'</a></li>').join('')+'</ul></details>'
   const serviceItems=services.map(s=>[lang==='en'?s.title:localizedDetails[lang][locales.find(l=>l.lang===lang).services.findIndex(item=>item.slug===s.slug)][0],prefix+'/'+s.slug+'/'])
-  const resourceItems=[[tr('Articles & Guides','Статьи','Статті'),'/resources/'],[tr('Case Studies','Наши кейсы','Наші кейси'),'/case-studies/'],[tr('Vehicle Brands','Марки автомобилей','Марки автомобілів'),'/vehicle-brands/'],['FAQ',home+'#faq']]
+  const resourceItems=[[tr('Articles & Guides','Статьи','Статті'),lang==='ru'?'/ru/resources/':'/resources/'],[tr('Case Studies','Наши кейсы','Наші кейси'),'/case-studies/'],[tr('Vehicle Brands','Марки автомобилей','Марки автомобілів'),'/vehicle-brands/'],['FAQ',home+'#faq']]
   const aboutItems=[[tr('About Us','О нас','Про нас'),'/about-us/'],[tr('Customer Reviews','Отзывы','Відгуки'),home+'#feedback'],[tr('Service Areas','Районы обслуживания','Райони обслуговування'),'/service-areas/'],[tr('Contact Us','Связаться с нами','Зв’язатися з нами'),home+'#payment']]
   const slug=path.split('/').pop()
   const isService=services.some(s=>s.slug===slug)
