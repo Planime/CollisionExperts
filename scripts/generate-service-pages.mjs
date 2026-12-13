@@ -386,7 +386,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
   const slug=path.split('/').pop()
   const isService=services.some(s=>s.slug===slug)
   if(isService && primarySlugs.has(slug)){
-   const trust='<aside class="service-trust"><span>California BAR #313071</span><span>'+tr('Independent vehicle assessments','Независимая оценка автомобилей','Незалежна оцінка автомобілів')+'</span><span>English / Русский / Українська</span></aside>'
+   const trust='<aside class="service-trust"><span>California BAR #313071</span><span>'+tr('Independent vehicle assessments','Независимая оценка автомобилей','Незалежна оцінка автомобілів')+'</span></aside>'
    const next='<section class="service-next"><h2>'+tr('Discuss your vehicle damage with us','Обсудите повреждения автомобиля с нами','Обговоріть пошкодження автомобіля з нами')+'</h2><p>'+tr('Send your estimate, vehicle details and photographs so we can discuss the appropriate next step.','Отправьте смету, данные автомобиля и фотографии, чтобы обсудить дальнейшие действия.','Надішліть кошторис, дані автомобіля та фотографії, щоб обговорити подальші дії.')+'</p><a class="cta" href="tel:+19169997975">'+tr('Call Collision Experts','Позвонить','Зателефонувати')+'</a><p><a href="mailto:claims@collisionexperts.us">claims@collisionexperts.us</a> | <a href="/case-studies/">'+tr('Case studies','Наши кейсы','Наші кейси')+'</a> | <a href="'+(lang==='ru'?'/ru/resources/':'/resources/')+'">'+tr('Articles and guides','Статьи и руководства','Статті та посібники')+'</a></p></section>'
    page=page.replace(/(<div class="service-hero">[\s\S]*?<\/div>\s*<h1>[\s\S]*?<\/div>)/,tag=>tag+trust).replace('</main>',()=>next+'</main>')
   }
