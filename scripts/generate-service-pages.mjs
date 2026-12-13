@@ -352,6 +352,22 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
   const isService=services.some(s=>s.slug===slug)
   const languageItems=[['English',''],['Русский','/ru'],['Українська','/uk']].map(([name,p])=>[name,p+'/'+(isService?slug+'/':'')])
   const header='<header class="site-header"><a class="site-brand" aria-label="Collision Experts" href="'+home+'"><img src="/ce-logo.svg" alt="Collision Experts"><span aria-hidden="true">COLLISION<br>EXPERTS</span></a><nav class="site-nav" aria-label="'+tr('Main navigation','Главное меню','Головне меню')+'">'+group(tr('Services','Услуги','Послуги'),serviceItems)+group(tr('Resources','Полезное','Корисне'),resourceItems)+group(tr('About Us','О нас','Про нас'),aboutItems)+group(lang==='uk'?'UA':lang.toUpperCase(),languageItems)+'</nav><a class="site-call" href="tel:+19169997975">'+tr('Call Us','Позвонить','Зателефонувати')+'</a></header>'
+  const editorial=path==='resources'||path.startsWith('resources/')||path==='vehicle-brands'||path.startsWith('vehicle-brands/')||path==='case-studies'||path==='about-us'||path==='ru/resources'
+  if(editorial){
+   const editorialCss='body.editorial-page{background:#fff}body.editorial-page main{width:100%;max-width:900px;box-sizing:border-box;margin:0 auto;padding:48px 24px 64px;color:#171717}body.editorial-page main h1{font-size:clamp(30px,4vw,40px);line-height:1.18;letter-spacing:-.025em;margin:24px 0 12px}body.editorial-page main>p{font-size:18px;color:#555;line-height:1.55;margin:0 0 20px}body.editorial-page main section{background:transparent;border:0;box-shadow:none;padding:0;margin:28px 0;border-radius:0;scroll-margin-top:100px}body.editorial-page main h2{font-size:clamp(23px,3vw,28px);line-height:1.3;margin:0 0 14px}body.editorial-page main h3{font-size:20px;line-height:1.4;margin:20px 0 10px}body.editorial-page main section p,body.editorial-page main li{font-size:17px;line-height:1.75;margin:0 0 12px}body.editorial-page main a{overflow-wrap:anywhere}body.editorial-page main section+section{border-top:1px solid #e1e5eb;padding-top:24px}body.editorial-page main .editorial-meta{font-size:14px;color:#666;margin:16px 0 24px}body.editorial-page main .editorial-summary{border:1px solid #dbe3ef;border-left:4px solid #1554c9;border-radius:10px;padding:18px 22px;background:#f5f8ff;font-size:17px;line-height:1.65;margin:24px 0}body.editorial-page main .editorial-toc{border:1px solid #e1e5eb;border-radius:10px;padding:14px 18px;margin:24px 0}body.editorial-page main .editorial-toc summary{cursor:pointer;font-weight:650}@media(max-width:600px){body.editorial-page main{padding:24px 16px 40px}body.editorial-page main section p,body.editorial-page main li{font-size:16px}}'
+   page=page.replace(/<body([^>]*)>/,(tag,attrs)=>/class="/.test(attrs)?tag.replace(/class="/,'class="editorial-page '):'<body'+attrs+' class="editorial-page">').replace('</head>',()=>'<style>'+editorialCss+'</style></head>')
+   const resource=resourcePages.find(p=>p.path===path&&p.article)
+   if(resource){
+    const headings=[]
+    page=page.replace(/<main>[\s\S]*?<\/main>/,main=>{
+     let n=0
+     main=main.replace(/<section><h2>([\s\S]*?)<\/h2>/g,(tag,heading)=>{const id='guide-section-'+(++n);headings.push([id,heading]);return '<section id="'+id+'"><h2>'+heading+'</h2>'})
+     const minutes=Math.max(1,Math.ceil(resource.body.replace(/<[^>]+>/g,' ').trim().split(/\s+/).length/180))
+     const intro='<div class="editorial-meta">Collision Experts editorial team · '+minutes+' min read</div><aside class="editorial-summary"><strong>In brief:</strong> '+esc(resource.description)+'</aside><details class="editorial-toc"><summary>Contents</summary><ol>'+headings.map(([id,heading])=>'<li><a href="#'+id+'">'+heading+'</a></li>').join('')+'</ol></details>'
+     return main.replace(/<\/h1><p>[\s\S]*?<\/p>/,tag=>tag+intro)
+    })
+   }
+  }
   const footer=sharedFooters[lang]
   page=page.replace(/<header>[\s\S]*?<\/header>/,()=>header).replace(/<footer>[\s\S]*?<\/footer>/,()=>footer).replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'').replace('</head>',()=>'<style>'+shellCss+(isService?serviceCss:'')+'</style></head>')
   if(!page.includes(header)||!page.includes(footer))throw new Error('Missing common navigation: '+path)
