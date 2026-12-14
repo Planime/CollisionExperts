@@ -17,11 +17,13 @@ export default function HeaderMenu() {
   { key: 'services', label: t('Services'), entries: [
    { label: t('Collision Damage Estimates'), href: prefix + '/collision-estimates/' },
    { label: t('Insurance Supplement Estimates'), href: prefix + '/insurance-supplements/' },
-   { label: t('Total Loss Valuations'), href: prefix + '/total-loss/' },
    { label: t('Diminished Value'), href: prefix + '/diminished-value/' },
-   { label: t('Appraisal Clause'), href: prefix + '/appraisal-clause/' },
    { label: t('Collision Repair'), href: prefix + '/collision-repair/' },
    { label: t('Auto Property Damage Claim Handling'), href: prefix + '/property-damage-claims/' },
+  ] },
+  { key: 'valuation', label: label('Total Loss & ACV', 'Total Loss и ACV', 'Total Loss та ACV'), entries: [
+   { label: label('Total Loss & Independent ACV Reports', 'Total Loss и независимая оценка ACV', 'Total Loss та незалежна оцінка ACV'), href: prefix + '/total-loss/' },
+   { label: t('Appraisal Clause'), href: prefix + '/appraisal-clause/' },
   ] },
   { key: 'resources', label: label('Resources', 'Полезное', 'Корисне'), entries: [
    { label: label('Articles & Guides', 'Статьи и руководства', 'Статті та посібники'), href: lang === 'ru' ? '/ru/resources/' : '/resources/' },
