@@ -41,7 +41,7 @@ const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 // 	})
 
 const ContactForm = () => {
- const { t } = useTranslation()
+ const { t, lang } = useTranslation()
 	const recaptchaRef = useRef<ReCAPTCHA>(null)
 	const [recaptchaValue, setRecaptchaValue] = useState<string | null>(null)
 	const { isMobile } = useBreakpoint()
@@ -62,6 +62,7 @@ const ContactForm = () => {
 	// =====================================================
 	const mutation = useMutation({
 		mutationFn: async (data: ContactFormValues) => {
+			if (!data.privacyPolicy) throw new Error('Please acknowledge the Privacy Policy and agree to the Terms & Conditions')
 			if (!recaptchaValue) throw new Error('Please complete the reCAPTCHA')
 			if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) throw new Error('EmailJS configuration missing')
 
@@ -83,7 +84,7 @@ const ContactForm = () => {
 					from_name: data.name,
 					from_email: data.email,
 					phone: data.phone,
-					message: data.message,
+					message: data.message + '\n\nWebsite terms accepted; privacy policy acknowledged. Revision: 2026-12-13. Client timestamp: ' + new Date().toISOString(),
 					'g-recaptcha-response': recaptchaValue
 					// attachments: JSON.stringify(attachments) // <— ENABLE WHEN PAID PLAN
 				},
@@ -215,7 +216,7 @@ const ContactForm = () => {
 									})}
 								/>
 								<label htmlFor="privacyPolicy" className="text-sm">
-									{t('I agree to the')}{' '}
+									{lang === 'ru' ? 'Я ознакомился с' : lang === 'uk' ? 'Я ознайомився з' : 'I acknowledge the'}{' '}
 									<a
 										href="/privacy"
 										className="underline"
@@ -223,7 +224,7 @@ const ContactForm = () => {
 										rel="noopener noreferrer"
 									>
 										{t("Privacy Policy")}
-									</a>
+									</a>{' '}{lang === 'ru' ? 'и принимаю' : lang === 'uk' ? 'і приймаю' : 'and agree to the'}{' '}<a href="/terms/" className="underline" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>
 								</label>
 							</div>
 						</div>
