@@ -124,5 +124,75 @@
     "models": "Mazda3, CX-5, CX-50 and CX-90",
     "inspection": "Inspect lighting, radar mounts, suspension and structural load paths; verify hybrid equipment where applicable.",
     "valuation": "Distinguish turbo, AWD, trim and seating configurations."
+  },
+  {
+    "slug": "acura",
+    "name": "Acura",
+    "models": "Integra, TLX, RDX and MDX",
+    "inspection": "Review lighting, sensor brackets, suspension and structural damage using model-specific repair procedures.",
+    "valuation": "Verify Type S, SH-AWD, technology packages and seating configuration."
+  },
+  {
+    "slug": "infiniti",
+    "name": "Infiniti",
+    "models": "Q50, Q60, QX50 and QX80",
+    "inspection": "Inspect cooling, steering, suspension and driver assistance equipment in affected areas.",
+    "valuation": "Distinguish engine, drivetrain, trim and factory packages."
+  },
+  {
+    "slug": "mitsubishi",
+    "name": "Mitsubishi",
+    "models": "Outlander, Outlander PHEV and Eclipse Cross",
+    "inspection": "Review structural impact paths, bumper supports and hybrid electrical safety where applicable.",
+    "valuation": "Separate plug-in hybrid and conventional models, seating and AWD configurations."
+  },
+  {
+    "slug": "cadillac",
+    "name": "Cadillac",
+    "models": "CT4, CT5, XT5, Escalade and Lyriq",
+    "inspection": "Inspect lighting, suspension, sensor mounting and EV components where applicable.",
+    "valuation": "Distinguish V-Series, Blackwing, luxury packages and drivetrain."
+  },
+  {
+    "slug": "buick",
+    "name": "Buick",
+    "models": "Encore GX, Envista, Envision and Enclave",
+    "inspection": "Check bumper supports, cooling assemblies, lighting and affected sensor mounts.",
+    "valuation": "Verify Avenir packages, seating, engine and AWD."
+  },
+  {
+    "slug": "chrysler",
+    "name": "Chrysler",
+    "models": "Pacifica, Voyager and 300",
+    "inspection": "Review sliding door alignment, floor and suspension damage where applicable; identify hybrid components.",
+    "valuation": "Distinguish Pacifica hybrid, AWD, seating and trim packages."
+  },
+  {
+    "slug": "dodge",
+    "name": "Dodge",
+    "models": "Charger, Challenger, Durango and Hornet",
+    "inspection": "Inspect suspension, cooling, structural impact paths and model-specific powertrain components.",
+    "valuation": "Verify engine, performance variants, drivetrain and factory options."
+  },
+  {
+    "slug": "lincoln",
+    "name": "Lincoln",
+    "models": "Navigator, Aviator, Nautilus and Corsair",
+    "inspection": "Review lighting, suspension, sensor mounting and affected luxury equipment.",
+    "valuation": "Verify Black Label, seating, wheelbase and powertrain configurations."
+  },
+  {
+    "slug": "volkswagen",
+    "name": "Volkswagen",
+    "models": "Jetta, Golf GTI, Tiguan, Atlas and ID.4",
+    "inspection": "Inspect structural load paths, cooling and driver assistance equipment; use appropriate EV safety procedures.",
+    "valuation": "Distinguish GTI and R variants, seating, AWD and battery configurations."
+  },
+  {
+    "slug": "volvo",
+    "name": "Volvo",
+    "models": "XC40, XC60, XC90 and S60",
+    "inspection": "Review sensor mounting, structural damage and hybrid or electric equipment where applicable.",
+    "valuation": "Verify powertrain, equipment level, seating and drivetrain."
   }
 ]
