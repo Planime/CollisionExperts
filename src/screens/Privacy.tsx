@@ -1,101 +1,27 @@
 import usePageMeta from '@hooks/usePageMeta'
-
 const Privacy = () => {
-	usePageMeta({
-		title: 'Privacy Policy | Collision Experts',
-		description:
-			'Learn how Collision Experts collects, uses and protects the information you submit through our website, including contact forms and uploaded files.',
-		path: '/privacy'
-	})
-
-	return (
-		<div className="mx-auto max-w-5xl px-5 pb-16 pt-24 md:px-10 md:pt-32">
-			<nav aria-label="Breadcrumb" className="mb-6 text-sm text-slate-600"><a href="/" className="underline">Home</a> / Privacy Policy</nav>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-blue-700">Collision Experts LLC</p>
-            <h1 className="mb-6 text-4xl font-bold md:text-5xl">Privacy Policy</h1>
-
-			<p className="mb-4">
-				<b>Collision Experts</b> (“we”, “us”, or “our”) is committed to protecting
-				your privacy. This Privacy Policy explains how we collect, use, store, and
-				protect information submitted through our website, including our contact
-				form and any uploaded files.
-			</p>
-            <nav aria-label="Policy contents" className="my-8 rounded-2xl border border-gray-200 bg-gray-50 p-6">
-                <p className="mb-3 font-semibold">On this page</p>
-                <ul className="grid gap-3 text-sm text-blue-700 md:grid-cols-2"><li><a className="underline" href="#information">Information We Collect</a></li><li><a className="underline" href="#use">How We Use Information</a></li><li><a className="underline" href="#sharing">Sharing Information</a></li><li><a className="underline" href="#retention">Data Retention</a></li><li><a className="underline" href="#rights">Your Rights</a></li><li><a className="underline" href="#consent">Consent</a></li></ul>
-            </nav>
-
-			<h2 id="information" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">Information We Collect</h2>
-			<ul className="list-disc pl-6 mb-4">
-				<li>Name</li>
-				<li>Email address</li>
-				<li>Phone number</li>
-				<li>Message contents</li>
-				<li>Uploaded files (photos, documents)</li>
-				<li>
-					Technical data collected by Google reCAPTCHA (IP address, device
-					information)
-				</li>
-			</ul>
-
-			<h2 id="use" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">How We Use Information</h2>
-			<ul className="list-disc pl-6 mb-4">
-				<li>Responding to your inquiry</li>
-				<li>Providing estimates and customer service</li>
-				<li>Reviewing uploaded files</li>
-				<li>Protecting our website from spam and abuse</li>
-			</ul>
-
-			<h2 id="sharing" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">Sharing Information</h2>
-			<p className="mb-4">We only share your data with:</p>
-			<ul className="list-disc pl-6 mb-4">
-				<li>EmailJS (form processing and email delivery)</li>
-				<li>Google reCAPTCHA (spam protection)</li>
-			</ul>
-
-			<h2 id="retention" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">Data Retention</h2>
-			<p className="mb-4">
-				We retain your information only as long as needed to respond to your
-				request or as required by law.
-			</p>
-
-			<h2 id="rights" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">Your Rights</h2>
-			<ul className="list-disc pl-6 mb-4">
-				<li>Request a copy of your data</li>
-				<li>Ask us to delete your data</li>
-			</ul>
-			<p className="mb-4">
-				To exercise these rights contact us at:{' '}
-				<a className="break-all font-semibold text-blue-700 underline" href="mailto:claims@collisionexperts.us">claims@collisionexperts.us</a>
-			</p>
-
-			<h2 id="consent" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">Consent</h2>
-			<p className="mb-4">
-				By submitting your information through our website, you consent to the
-				collection and use of your data as described in this policy.
-			</p>
-
-			<p className="mt-10 text-sm text-gray-500">
-				This site is protected by reCAPTCHA and the Google{' '}
-				<a
-					className="underline"
-					target="_blank" rel="noopener noreferrer"
-					href="https://policies.google.com/privacy"
-				>
-					Privacy Policy
-				</a>{' '}
-				and{' '}
-				<a
-					className="underline"
-					target="_blank" rel="noopener noreferrer"
-					href="https://policies.google.com/terms"
-				>
-					Terms of Service
-				</a>{' '}
-				apply.
-			</p>
-		</div>
-	)
+ usePageMeta({title:'Privacy Policy | Collision Experts',description:'Learn how Collision Experts handles vehicle, insurance and personal information, privacy choices and data requests.',path:'/privacy'})
+ return (
+ <div className="mx-auto max-w-4xl px-5 pb-16 pt-24 md:px-10 md:pt-32"><nav aria-label="Breadcrumb" className="mb-6 text-sm"><a href="/" className="underline">Home</a> / Privacy Policy</nav><p className="mb-3 text-xs font-semibold uppercase tracking-widest text-red-800">Collision Experts LLC</p><h1 className="mb-6 text-4xl font-bold md:text-5xl">Privacy Policy</h1><p className="mb-4">Revision date: December 13, 2026</p><nav aria-label="Contents" className="my-8 rounded-xl border border-gray-200 bg-gray-50 p-6"><p className="mb-3 font-semibold">On this page</p><ol className="grid gap-3 text-sm text-red-800 md:grid-cols-2"><li><a className="underline" href="#section-1">1. Scope and responsible business</a></li><li><a className="underline" href="#section-2">2. Information you provide</a></li><li><a className="underline" href="#section-3">3. Vehicle information</a></li><li><a className="underline" href="#section-4">4. Insurance and claim documents</a></li><li><a className="underline" href="#section-5">5. Uploads and submission authority</a></li><li><a className="underline" href="#section-6">6. Technical information</a></li><li><a className="underline" href="#section-7">7. Purposes of processing</a></li><li><a className="underline" href="#section-8">8. Insurance communications</a></li><li><a className="underline" href="#section-9">9. Service providers</a></li><li><a className="underline" href="#section-10">10. Cookies and analytics</a></li><li><a className="underline" href="#section-11">11. Advertising and privacy choices</a></li><li><a className="underline" href="#section-12">12. Security</a></li><li><a className="underline" href="#section-13">13. Retention</a></li><li><a className="underline" href="#section-14">14. Legal disclosures and business changes</a></li><li><a className="underline" href="#section-15">15. California privacy rights</a></li><li><a className="underline" href="#section-16">16. Other United States privacy rights</a></li><li><a className="underline" href="#section-17">17. Submitting privacy requests</a></li><li><a className="underline" href="#section-18">18. Children and third-party websites</a></li><li><a className="underline" href="#section-19">19. Security incidents and changes</a></li><li><a className="underline" href="#section-20">20. Contact</a></li></ol></nav><h2 id="section-1" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">1. Scope and responsible business</h2><p className="mb-4 leading-relaxed">Collision Experts LLC operates collisionexperts.us and provides vehicle damage assessment, valuation and repair-related services. This policy describes information handled through our website, inquiries and related service communications. Separate signed agreements and legally required notices may govern particular assignments. This policy does not replace those agreements or waive applicable privacy rights.</p>
+<h2 id="section-2" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">2. Information you provide</h2><p className="mb-4 leading-relaxed">We may receive your name, contact details, address, preferred language, inquiry, vehicle ownership or authorization information, and communications with our staff. Information may be provided by you, an authorized representative, a repair facility or another party involved in a claim. Provide only information reasonably necessary for your request.</p>
+<h2 id="section-3" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">3. Vehicle information</h2><p className="mb-4 leading-relaxed">Vehicle records may include VIN, registration details, mileage, equipment, condition, photographs, inspection findings, repair history and market comparables. These records may identify or be linked to an individual. We use them to identify the vehicle, evaluate damage or value, document work and communicate about the assignment.</p>
+<h2 id="section-4" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">4. Insurance and claim documents</h2><p className="mb-4 leading-relaxed">We may receive claim numbers, insurer and adjuster information, estimates, ACV reports, policy excerpts, settlement documents and related correspondence. Such documents may contain information about other individuals. Please redact unrelated personal details, medical records, Social Security numbers and financial account numbers before submitting documents unless specifically required through an appropriate channel.</p>
+<h2 id="section-5" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">5. Uploads and submission authority</h2><p className="mb-4 leading-relaxed">Submit only documents you are authorized to disclose. If a document includes another person's information, ensure you have a lawful basis to provide it. An initial upload is a request for review, not acceptance of an engagement. Do not send passwords, payment card details or original title documents through ordinary inquiry forms. Contact us first if a secure alternative is needed.</p>
+<h2 id="section-6" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">6. Technical information</h2><p className="mb-4 leading-relaxed">Website operation and security may involve IP addresses, browser and device information, referring pages, timestamps and interaction data. Hosting, security and form providers may process these records to deliver services, diagnose errors and prevent abuse. The exact information depends on the technology used and your settings.</p>
+<h2 id="section-7" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">7. Purposes of processing</h2><p className="mb-4 leading-relaxed">We use information as reasonably necessary to respond to inquiries, assess eligibility and scope, prepare estimates or valuation reports, perform authorized services, communicate about claims, maintain business records, prevent fraud, resolve disputes and comply with legal obligations. We may also use aggregated or appropriately de-identified information to improve our services.</p>
+<h2 id="section-8" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">8. Insurance communications</h2><p className="mb-4 leading-relaxed">When authorized or otherwise permitted by law, relevant information may be shared with insurers, adjusters, appraisers, umpires, repair facilities and other participants necessary for the assignment. Submission of an inquiry alone does not grant unlimited authority to act on your behalf, endorse checks or settle a claim. Any required authorization must be obtained separately.</p>
+<h2 id="section-9" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">9. Service providers</h2><p className="mb-4 leading-relaxed">Website and communication functions may involve hosting, email delivery, document handling, security and other service providers. The existing inquiry system uses EmailJS and Google reCAPTCHA. Providers may process information according to their own terms and applicable obligations. We limit disclosures to information reasonably needed for the relevant purpose, subject to legal requirements.</p>
+<h2 id="section-10" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">10. Cookies and analytics</h2><p className="mb-4 leading-relaxed">Cookies and similar technologies may support essential functionality, security, preferences and measurement. Browser settings can restrict cookies, although some features may not work correctly. Where nonessential analytics or advertising technologies are enabled, their use and applicable choices must be disclosed and honored as required by law.</p>
+<h2 id="section-11" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">11. Advertising and privacy choices</h2><p className="mb-4 leading-relaxed">Advertising services such as Google Ads may use identifiers or interaction information when tracking features are enabled. Applicable privacy laws may treat certain advertising disclosures as sale, sharing or targeted advertising even without a monetary payment. Contact us to request applicable opt-outs. We will honor legally required opt-out preference signals where applicable. This policy does not represent that a particular advertising integration is enabled.</p>
+<h2 id="section-12" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">12. Security</h2><p className="mb-4 leading-relaxed">We seek to use reasonable administrative, technical and physical safeguards appropriate to the information and service. No website, email transmission or storage system can be guaranteed completely secure. Please avoid sending unnecessary sensitive information. Notify us promptly if you believe information submitted to us has been compromised.</p>
+<h2 id="section-13" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">13. Retention</h2><p className="mb-4 leading-relaxed">Retention depends on the nature of the record, service agreement, legal recordkeeping obligations, dispute resolution needs and legitimate business purposes. We may retain records needed for accounting, repair documentation, claims, fraud prevention or legal defense even after a deletion request where permitted. We do not promise a universal deletion period.</p>
+<h2 id="section-14" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">14. Legal disclosures and business changes</h2><p className="mb-4 leading-relaxed">Information may be disclosed when required by valid legal process, to comply with regulatory obligations, protect rights or safety, investigate suspected fraud or establish or defend legal claims. Information may also be transferred in connection with a business restructuring or sale, subject to applicable privacy requirements.</p>
+<h2 id="section-15" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">15. California privacy rights</h2><p className="mb-4 leading-relaxed">California residents may have rights under applicable California privacy laws, including access, correction, deletion and choices concerning certain disclosures, subject to statutory applicability and exceptions. Where the CCPA applies, additional rights may include knowing categories and specific pieces of personal information, opting out of sale or sharing, limiting certain sensitive information uses and non-discrimination for exercising rights. We do not claim that all statutory exemptions or thresholds have been established.</p>
+<h2 id="section-16" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">16. Other United States privacy rights</h2><p className="mb-4 leading-relaxed">Depending on your residence and the law applicable to our business and processing, you may have rights to access, correct, delete or obtain a portable copy of personal data, opt out of certain processing or appeal a denied request. We will evaluate requests under applicable law and explain available appeal procedures when required.</p>
+<h2 id="section-17" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">17. Submitting privacy requests</h2><p className="mb-4 leading-relaxed">Email claims@collisionexperts.us or call 916-999-7975. Describe the request and provide enough information to locate relevant records. We may reasonably verify identity or an authorized agent's authority before disclosing or deleting records. Do not send identity documents unless requested through an appropriate method. We will respond within applicable statutory timeframes and explain any lawful limitations.</p>
+<h2 id="section-18" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">18. Children and third-party websites</h2><p className="mb-4 leading-relaxed">Our services are directed to adults and authorized vehicle or claim representatives, not children under 13. If we learn that information from a child was collected contrary to applicable law, we will take appropriate action. External websites, insurers and social platforms have their own privacy practices; links do not imply control over their processing.</p>
+<h2 id="section-19" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">19. Security incidents and changes</h2><p className="mb-4 leading-relaxed">If a security incident affects personal information, we will evaluate it and provide notices as required by applicable law. We may update this policy to reflect changes in services, technology or legal requirements. Material changes will be communicated as required. The published revision date identifies the current version.</p>
+<h2 id="section-20" className="mb-4 mt-10 scroll-mt-28 border-t border-gray-200 pt-6 text-2xl font-semibold">20. Contact</h2><p className="mb-4 leading-relaxed">Collision Experts LLC, 6315 Watt Ave #117, North Highlands, CA 95660. Email: claims@collisionexperts.us. Phone: 916-999-7975. Questions about a particular assignment should identify the relevant claim or service without including unnecessary sensitive information.</p><p className="mt-10"><a className="underline" href="/terms/">Terms &amp; Conditions</a> | <a className="underline" href="mailto:claims@collisionexperts.us">Contact us</a></p><p className="mt-8 text-sm">This site is protected by reCAPTCHA and the Google <a href="https://policies.google.com/privacy" className="underline">Privacy Policy</a> and <a href="https://policies.google.com/terms" className="underline">Terms of Service</a> apply.</p></div>
+ )
 }
-
 export default Privacy
