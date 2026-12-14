@@ -231,7 +231,7 @@ for(const l of locales){
  await writeFile(join('dist',l.lang,'index.html'),html)
 }
 
-const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['/', '/privacy/', '/about-us/', '/case-studies/','/'+toyotaPath+'/','/ru/'+toyotaPath+'/','/uk/'+toyotaPath+'/',...locales.map(l=>'/'+l.lang+'/'),...resourcePages.map(p=>'/'+p.path+'/'),...brandPages.map(p=>'/'+p.path+'/'),...cityPages.map(p=>'/'+p.path+'/'),...services.map(s=>'/'+s.slug+'/')].map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>\n'
+const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['/', '/privacy/', '/terms/', '/about-us/', '/case-studies/','/'+toyotaPath+'/','/ru/'+toyotaPath+'/','/uk/'+toyotaPath+'/',...locales.map(l=>'/'+l.lang+'/'),...resourcePages.map(p=>'/'+p.path+'/'),...brandPages.map(p=>'/'+p.path+'/'),...cityPages.map(p=>'/'+p.path+'/'),...services.map(s=>'/'+s.slug+'/')].map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>\n'
 await writeFile('dist/sitemap.xml',sitemap)
 console.log('Generated '+services.length+' static service pages and sitemap.')
 
@@ -451,7 +451,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
     })
    }
   }
-  const footer=sharedFooters[lang]
+  const footer=sharedFooters[lang].replace('</footer>','<p><a href="/terms/">Terms &amp; Conditions</a></p></footer>')
   page=page.replace(/<header>[\s\S]*?<\/header>/,()=>header).replace(/<footer>[\s\S]*?<\/footer>/,()=>footer).replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'').replace('</head>',()=>'<style>'+shellCss+(isService?serviceCss:'')+'</style></head>')
   if(!page.includes(header)||!page.includes(footer))throw new Error('Missing common navigation: '+path)
   await writeFile(file,page)
@@ -459,7 +459,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  const privacyFile='dist/privacy/index.html'
  const privacyPage=await readFile(privacyFile,'utf8')
  const privacySchema={'@context':'https://schema.org','@type':'WebPage','@id':origin+'/privacy/#page',url:origin+'/privacy/',name:'Privacy Policy',inLanguage:'en',publisher:{'@type':'Organization','@id':origin+'/#business',name:'Collision Experts LLC'}}
- await writeFile(privacyFile,privacyPage.replace('</head>',()=>'<script type="application/ld+json">'+json(privacySchema)+'</script></head>').replace('<div id="root">'+privacyBody+'</div>',()=>'<div id="root">'+privacyHeader+privacyBody+sharedFooters.en+'</div>'))
+ await writeFile(privacyFile,privacyPage.replace('</head>',()=>'<script type="application/ld+json">'+json(privacySchema)+'</script></head>').replace('<div id="root">'+privacyBody+'</div>',()=>'<div id="root">'+privacyHeader+privacyBody+sharedFooters.en.replace('</footer>','<p><a href="/terms/">Terms &amp; Conditions</a></p></footer>')+'</div>'))
 
 
  const reviewUrls=await generateEstimateReview(origin,css)
@@ -470,7 +470,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  // Generate a human-readable directory from the complete XML inventory.
  const sitemapXml=await readFile('dist/sitemap.xml','utf8')
  const directoryPaths=[...new Set([...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname))]
- const directoryTitles=new Map([['/','Home'],['/privacy/','Privacy Policy'],['/about-us/','About Collision Experts'],['/case-studies/','Case Studies'],['/ru/','Главная'],['/uk/','Головна'],...services.map(s=>['/'+s.slug+'/',s.title]),...resourcePages.map(p=>['/'+p.path+'/',p.title]),...brandPages.map(p=>['/'+p.path+'/',p.title]),...cityPages.map(p=>['/'+p.path+'/',p.title]),...ruArticles.map(a=>['/ru/resources/'+a.slug+'/',a.title])])
+ const directoryTitles=new Map([['/','Home'],['/privacy/','Privacy Policy'],['/terms/','Terms & Conditions'],['/about-us/','About Collision Experts'],['/case-studies/','Case Studies'],['/ru/','Главная'],['/uk/','Головна'],...services.map(s=>['/'+s.slug+'/',s.title]),...resourcePages.map(p=>['/'+p.path+'/',p.title]),...brandPages.map(p=>['/'+p.path+'/',p.title]),...cityPages.map(p=>['/'+p.path+'/',p.title]),...ruArticles.map(a=>['/ru/resources/'+a.slug+'/',a.title])])
  for(const l of locales)for(const [i,item] of l.services.entries())directoryTitles.set('/'+l.lang+'/'+item.slug+'/',localizedDetails[l.lang][i][0])
  const directoryGroups=new Map()
  for(const p of directoryPaths){
