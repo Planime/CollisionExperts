@@ -182,21 +182,305 @@
     "name": "Mercedes-Benz",
     "models": "C-Class, E-Class, GLC and GLE",
     "inspection": "Review affected lighting, radar equipment, suspension and model-specific structural repair requirements.",
-    "valuation": "Distinguish AMG variants, equipment packages and drivetrain when reviewing comparable vehicles."
+    "valuation": "Distinguish AMG variants, equipment packages and drivetrain when reviewing comparable vehicles.",
+    "sections": [
+      [
+        "Identifying the vehicle before estimating repairs",
+        "A Mercedes-Benz collision assessment starts with the VIN, production configuration and equipment rather than the badge on the trunk. C-Class and E-Class sedans, GLC and GLE SUVs and AMG variants may use different parts even when the visible damage looks similar. Obtain the original insurer estimate and identify which components have been inspected and which remain concealed. A written assessment should distinguish confirmed damage from diagnostic work that still requires authorization. In North Highlands, Collision Experts can discuss an independent inspection and estimate before the owner commits to a repair plan."
+      ],
+      [
+        "Front bumper, grille and cooling damage",
+        "A front impact can affect air guides, cooling assemblies, reinforcement, mounting brackets and electrical connections behind the visible bumper. A broken grille does not establish that every adjacent component needs replacement, nor does an intact exterior establish that concealed components are undamaged. Photograph the damage, identify the affected assemblies and support additional operations with inspection findings. Where disassembly is appropriate, obtain authorization first and preserve the evidence for the insurer. A supplement should explain the relationship between the collision and the additional work."
+      ],
+      [
+        "Lighting and driver assistance equipment",
+        "Mercedes-Benz headlamp and driver assistance configurations differ across model years and equipment packages. Verify the actual part and affected systems before comparing estimates. Diagnostic checks, aiming, programming and calibration are distinct operations that may be necessary depending on the repair and applicable procedures. A warning-free dashboard alone is not proof that every affected system is functioning correctly. Equally, advanced equipment does not justify every possible calibration. Request documentation of the applicable requirements and completed work."
+      ],
+      [
+        "Suspension and structural assessment",
+        "An impact near a wheel may affect steering, suspension or mounting locations. Air suspension equipment, where fitted, introduces additional components that may need evaluation. Alignment results can help identify a concern but do not independently identify the damaged part. Record measurements and compare them with applicable specifications. Structural repair decisions should be supported by the material, damage location and vehicle-specific repair information. Confirm the qualifications and equipment needed for the work before authorization."
+      ],
+      [
+        "AMG and luxury equipment in ACV reports",
+        "An AMG styling package is not necessarily equivalent to a dedicated AMG performance model. Verify the actual powertrain, model designation and factory equipment before selecting comparable vehicles. Original option prices are not automatically their current market contribution. Purchase documents and configuration records can help establish equipment, while dated market evidence supports any valuation adjustment. Review the insurer report for omitted equipment, incorrect mileage and unsupported condition deductions. An independent ACV opinion should explain the evidence rather than promise a particular settlement."
+      ],
+      [
+        "Electric and hybrid models",
+        "For EQ models and plug-in hybrids, the location of electrical equipment and the nature of impact can affect inspection requirements. Underbody damage or signs of electrical hazards require appropriate qualified evaluation. Do not handle damaged high-voltage components yourself. Battery replacement is not an automatic consequence of a collision. Confirm towing and storage requirements for the vehicle condition and distinguish confirmed damage from further diagnostic work in the estimate."
+      ],
+      [
+        "Nationwide appraisal clause review",
+        "If a covered total loss valuation is disputed, obtain the complete insurer report and review the applicable policy. Formal appraisal may be available under the policy and applicable law, but eligibility, notice, independence and cost requirements vary. An independent ACV review can help determine whether there is an evidence-supported disagreement before formal appraisal is considered. Collision Experts can discuss eligible remote assignments across the United States. No increase is guaranteed and the value may remain unchanged or decrease."
+      ],
+      [
+        "Diminished value and records",
+        "A repaired luxury vehicle may have a different market value from a comparable vehicle without accident history. The difference should be supported by market evidence, not a universal percentage. Preserve pre-loss photographs, final invoices and repair documentation. Distinguish unresolved damage from a market discount attributable to accident history. Claim eligibility and payment depend on the circumstances and applicable law."
+      ],
+      [
+        "Comparing repair estimates line by line",
+        "When two estimates differ, start by matching the operations rather than comparing the totals. One estimate may include removal and installation of a grille while another assumes that the grille is included with a replacement assembly. A headlamp may be listed without its associated control equipment, or a proposed repair may omit access operations needed to inspect adjacent components. Ask which items are included in the estimating system and which require separate documentation. The goal is not to add every conceivable charge but to establish a complete and supportable scope. Keep the original estimate and subsequent revisions so the reason for each change remains clear. For a Mercedes-Benz with complex exterior equipment, this comparison can be particularly useful when the first estimate was prepared from photographs alone."
+      ],
+      [
+        "Understanding parts choices and repair restrictions",
+        "A replacement part should be evaluated for compatibility, condition and suitability for the proposed repair. Mercedes-Benz models may have different exterior assemblies depending on production date and equipment. A part advertised for the same model family is not necessarily correct for the actual VIN. Ask whether the proposed part includes required attachments and whether its use is consistent with applicable repair information. Insurance coverage for a particular parts choice is a separate issue from technical suitability. If you disagree with a proposed alternative, identify the specific concern and provide supporting documentation. Avoid assuming that a higher price alone proves superior suitability. A clear estimate explains the part choice and any necessary associated operations, including preparation, fitting and verification where applicable."
+      ],
+      [
+        "Convertible roof and water intrusion concerns",
+        "On a Mercedes-Benz convertible, collision damage near the rear body, windshield frame or roof storage area may warrant evaluation of roof alignment and related equipment. A roof that moves does not necessarily establish that its seals, mounting locations or drainage paths are unaffected. Conversely, a roof fault may predate the collision and should not automatically be attributed to the impact. Document the reported symptoms, visible damage and relevant diagnostic findings. If operation could worsen the damage, avoid cycling the roof until a qualified assessment establishes the appropriate next step. The estimate should distinguish inspection from confirmed repairs and identify any specialized work that must be arranged separately. Preserve evidence of water intrusion and prior condition when relevant to the claim."
+      ],
+      [
+        "Evaluating a luxury vehicle condition deduction",
+        "A condition adjustment in a valuation report should be understandable and supported by evidence. For a Mercedes-Benz, photographs of upholstery, wheels, exterior panels and interior equipment before the loss may help establish the actual condition. Service records may document maintenance, but their cost is not automatically added to the vehicle value. Ask the insurer to identify the basis for a disputed deduction and whether the comparable vehicles were evaluated using a consistent method. Separate ordinary age-related wear from damage that occurred during the insured event. A valuation review should explain whether the evidence supports a different condition assessment rather than merely asserting that the vehicle was exceptionally clean. Keep dated records and written responses together so an independent appraiser can evaluate the disagreement."
+      ],
+      [
+        "From valuation disagreement to a documented request",
+        "Prepare a concise written request identifying the claim, vehicle and specific disputed findings. For example, if the report describes a different drivetrain or omits a documented equipment package, identify the relevant page and attach supporting records. If a comparable vehicle is materially different, explain the difference and provide relevant market evidence rather than simply rejecting it. Ask for a revised report or written explanation. Keep the valuation amount separate from the net settlement after applicable deductions. If the disagreement remains unresolved, discuss the cost and scope of an independent review before deciding whether formal appraisal is appropriate. Collision Experts can evaluate eligible assignments without promising a particular outcome. Do not assume that requesting a review automatically extends a policy or legal deadline."
+      ],
+      [
+        "Preparing for a Mercedes-Benz assessment",
+        "Send the VIN, mileage, insurer estimate or valuation report, photographs and relevant equipment records. Explain whether the vehicle is drivable, where it is located and whether repairs have already been authorized. For a local inspection, confirm access and any towing arrangements before moving the vehicle. For remote valuation work, identify the vehicle location at the time of loss and relevant deadlines. Disclose prior damage and modifications so the assessment can distinguish them from the current claim. Redact unrelated sensitive information. Ask about scope, fees and expected deliverables before accepting an assignment. An inquiry does not authorize repairs or establish a formal appraisal engagement. A clear initial description helps determine whether a document review, physical inspection or specialized evaluation is appropriate."
+      ]
+    ],
+    "faq": [
+      [
+        "Can you review my insurer estimate?",
+        "Yes, subject to available evidence and assignment scope. Concealed damage may require physical inspection."
+      ],
+      [
+        "Can you review a total loss report remotely?",
+        "Eligible assignments may be available nationwide, subject to applicable requirements."
+      ],
+      [
+        "Does appraisal guarantee an increase?",
+        "No. The valuation may increase, decrease or remain unchanged."
+      ],
+      [
+        "What documents should I provide?",
+        "The complete insurer report, VIN, mileage, photographs and relevant equipment records."
+      ],
+      [
+        "Can I dispute missing equipment?",
+        "Yes. Document the actual configuration and support its market contribution with evidence."
+      ],
+      [
+        "Are all calibrations required after a collision?",
+        "No. Requirements depend on the affected equipment and applicable repair procedures."
+      ],
+      [
+        "Do you claim manufacturer certification?",
+        "No manufacturer certification is claimed on this page. Confirm the qualifications required for the work."
+      ],
+      [
+        "Can you review diminished value?",
+        "Contact us to discuss eligibility, repair documentation and available market evidence."
+      ]
+    ]
   },
   {
     "slug": "lexus",
     "name": "Lexus",
     "models": "RX, NX, ES and LX",
     "inspection": "Consider hybrid-system proximity, bumper-mounted sensors and structural or suspension damage as applicable.",
-    "valuation": "Verify hybrid versus conventional powertrain, luxury packages and trim in valuation reports."
+    "valuation": "Verify hybrid versus conventional powertrain, luxury packages and trim in valuation reports.",
+    "sections": [
+      [
+        "Lexus independent collision assessment",
+        "A Lexus estimate should reflect the exact vehicle configuration, not simply the visible exterior damage. RX, NX, ES and LX models differ in construction, equipment and powertrain options. Obtain the VIN and available factory equipment records before identifying replacement parts. Collision Experts in North Highlands can discuss an independent damage assessment and whether further inspection is appropriate. Separate confirmed damage from work that requires additional diagnosis or authorization."
+      ],
+      [
+        "Luxury exterior equipment and lighting",
+        "A damaged bumper or headlight may involve brackets, wiring, trim and adjacent assemblies that are not obvious in photographs. Verify the lighting configuration and actual part requirements before comparing insurer and repair estimates. A higher-priced assembly is not automatically justified merely because the vehicle is a luxury model. Document the affected component, damage and applicable procedure. Where authorized, disassembly may reveal additional damage that supports an insurance supplement."
+      ],
+      [
+        "Driver assistance and parking systems",
+        "Lexus driver assistance and parking equipment varies across model years and packages. Collision damage or repair operations may affect sensor mounting geometry or require diagnostic checks and calibration. Identify the actual systems and applicable repair requirements rather than assuming every vehicle needs identical operations. A warning-free instrument panel is not conclusive evidence that affected equipment functions correctly. Keep records of completed checks and unresolved faults."
+      ],
+      [
+        "Hybrid and plug-in hybrid inspection",
+        "Lexus hybrid and plug-in hybrid configurations require attention to the location and condition of electrical equipment when relevant to the impact. Underbody damage or damage near high-voltage components may require qualified assessment. Do not attempt to open or handle damaged high-voltage equipment. Battery replacement is not automatically required after a collision. Confirm appropriate towing and storage arrangements and distinguish inspection needs from confirmed replacement operations."
+      ],
+      [
+        "Lexus ACV and equipment packages",
+        "A total loss valuation should identify the correct model, trim, drivetrain, mileage and relevant equipment. F Sport equipment, luxury packages, upgraded audio and other options may affect comparability, but original option prices do not necessarily represent current market value. Verify configuration using available records and support adjustments with market evidence. Review condition deductions and comparable vehicle selection in the insurer report. An independent ACV opinion should explain the basis of its conclusion."
+      ],
+      [
+        "Comparing Lexus vehicles after a total loss",
+        "Collect dated listings that identify configuration, mileage, location and asking price. A hybrid and a conventional powertrain variant may not be directly comparable without explanation. Rare configurations may require a broader search area, with geographic differences addressed. Avoid selecting only the highest-priced vehicles. Asking prices are not necessarily completed transaction prices. A defensible report explains why the evidence is representative and how differences were handled."
+      ],
+      [
+        "Nationwide Lexus appraisal clause assignments",
+        "If the dispute concerns the amount of a covered loss, review the policy for an applicable appraisal provision. Formal appraisal has requirements that depend on policy language and applicable law. An independent ACV review can help identify whether a material disagreement exists before formal appraisal is considered. Collision Experts can discuss eligible remote assignments across the United States. No increase is guaranteed and fees may affect the net result."
+      ],
+      [
+        "Diminished value after Lexus repairs",
+        "Accident history may affect the market value of a repaired Lexus, but the amount cannot be established by a fixed percentage. Consider pre-loss condition, mileage, damage severity, repair documentation and relevant market evidence. Preserve invoices and photographs and distinguish remaining physical damage from a market discount associated with accident history. Claim eligibility and payment depend on the circumstances and applicable law."
+      ],
+      [
+        "Repair planning for luxury interior and exterior equipment",
+        "A Lexus collision estimate may require attention to equipment that is not obvious from the exterior. Depending on the model and impact, damaged trim, seat-related equipment, wiring or mounting points may need evaluation. The presence of luxury features does not automatically establish that they were damaged. Document the actual findings and identify the applicable repair information before requesting replacement or specialized work. If interior disassembly is necessary, obtain authorization and preserve photographs of the condition before work begins. Compare the insurer estimate with the proposed repair plan by operation rather than total price alone. A complete estimate should explain necessary access, preparation and verification work while distinguishing confirmed damage from further diagnostic needs."
+      ],
+      [
+        "Lexus SUV suspension and structural inspection",
+        "An impact involving an RX, NX or LX may affect components beyond the visible body panels. A wheel impact may warrant inspection of steering, suspension and mounting locations, while damage near structural attachments may require appropriate measurements. The actual construction and equipment vary by model and production year. An alignment measurement is useful evidence but does not independently identify the damaged component. Record findings and compare them with applicable specifications. Do not attribute unrelated wear or previous damage to the current collision without evidence. If specialized equipment or qualifications are needed, confirm the scope before authorizing work. Avoid driving a vehicle with suspected steering or suspension damage until appropriately assessed."
+      ],
+      [
+        "Choosing parts for a Lexus repair",
+        "Verify the exact part configuration before comparing replacement prices. A headlamp or bumper assembly may differ depending on production date, lighting equipment or sensor provisions. A part that looks similar may not be suitable for the actual vehicle. Ask whether required attachments are included and whether the proposed repair method is supported by applicable procedures. Insurance coverage for a parts choice is separate from technical suitability. If you dispute an alternative part, document the specific compatibility or condition concern rather than relying solely on its price or origin. The estimate should identify associated operations when justified and avoid charging for work that is already included elsewhere. Preserve the reasoning behind changes to the repair plan."
+      ],
+      [
+        "Insurance supplements and evidence of hidden damage",
+        "When a Lexus is inspected initially from photographs, the estimate may not capture damage behind exterior panels. Authorized disassembly can reveal affected mounting brackets, reinforcement or electrical connections. Document newly discovered damage before components are discarded and explain its relationship to the collision. A supplement should identify the original estimate item, the new finding and the proposed operation. The insurer may request additional documentation or inspection before deciding whether to pay. Keep unrelated maintenance and prior damage separate. A higher repair total is not the objective by itself; the objective is an evidence-supported repair scope. This approach helps customers understand why the estimate changed and which items remain subject to further evaluation."
+      ],
+      [
+        "Lexus condition deductions and ownership records",
+        "A luxury vehicle valuation may include adjustments for interior wear, exterior condition or other characteristics. Ask the insurer to explain any disputed deduction and the evidence used to establish it. Dated photographs, service records and inspection reports can help document pre-loss condition. Routine maintenance expenses do not automatically increase market value by the same amount. Distinguish ordinary wear from damage caused by the current collision. Review whether the comparable vehicles were assessed using a consistent condition methodology. An independent ACV report should explain why the available evidence supports a particular conclusion, including limitations where records are incomplete. Avoid claiming exceptional condition without documentation simply because the vehicle was well maintained."
+      ],
+      [
+        "Documenting a Lexus valuation disagreement",
+        "Start with the complete insurer valuation report and identify specific disputed findings. For example, a report may describe the wrong powertrain or omit documented equipment. Provide supporting configuration records and explain how the error affects comparability. If a comparable listing is materially different, identify the relevant differences and provide representative market evidence. Ask for a written response or revised report. Keep the assessed vehicle value separate from the net payment after applicable deductions. If a material disagreement remains, discuss the scope and cost of independent review before pursuing formal appraisal. Policy requirements and deadlines vary, and a review request does not necessarily extend them. An evidence-based request is more useful than a demand for an unsupported target amount."
+      ],
+      [
+        "Preparing documents for local and remote assessment",
+        "Provide the VIN, mileage, complete insurer estimate or valuation report, photographs and available factory equipment records. Explain whether the concern is repair scope, a total loss valuation or diminished value after repair. For local collision assessment, confirm vehicle access and towing arrangements before moving the car. For remote ACV work, identify the vehicle location at the time of loss and disclose relevant deadlines or signed settlement documents. Include prior damage and modifications when relevant. Redact unrelated sensitive information. Collision Experts will discuss available scope and fees before accepting an assignment. A website inquiry does not authorize repairs or establish an appraisal engagement. Clear documentation helps determine whether the next step is a records review, physical inspection or specialized assessment."
+      ]
+    ],
+    "faq": [
+      [
+        "Can you review my insurer estimate?",
+        "Yes, subject to available evidence and assignment scope. Concealed damage may require physical inspection."
+      ],
+      [
+        "Can you review a total loss report remotely?",
+        "Eligible assignments may be available nationwide, subject to applicable requirements."
+      ],
+      [
+        "Does appraisal guarantee an increase?",
+        "No. The valuation may increase, decrease or remain unchanged."
+      ],
+      [
+        "What documents should I provide?",
+        "The complete insurer report, VIN, mileage, photographs and relevant equipment records."
+      ],
+      [
+        "Can I dispute missing equipment?",
+        "Yes. Document the actual configuration and support its market contribution with evidence."
+      ],
+      [
+        "Are all calibrations required after a collision?",
+        "No. Requirements depend on the affected equipment and applicable repair procedures."
+      ],
+      [
+        "Do you claim manufacturer certification?",
+        "No manufacturer certification is claimed on this page. Confirm the qualifications required for the work."
+      ],
+      [
+        "Can you review diminished value?",
+        "Contact us to discuss eligibility, repair documentation and available market evidence."
+      ]
+    ]
   },
   {
     "slug": "toyota",
     "name": "Toyota",
     "models": "Camry, Corolla, RAV4 and Tacoma",
     "inspection": "Review bumper reinforcements, safety sensors, hybrid components and frame or unibody damage depending on model.",
-    "valuation": "Check drivetrain, hybrid configuration, cab and bed dimensions where applicable."
+    "valuation": "Check drivetrain, hybrid configuration, cab and bed dimensions where applicable.",
+    "sections": [
+      [
+        "Toyota collision estimates in Sacramento",
+        "Toyota vehicles span commuter sedans, family SUVs, pickups and hybrids. An estimate for a Corolla should not be treated as interchangeable with an estimate for a Tacoma or Sequoia. Identify the VIN, production configuration and affected equipment before selecting parts or operations. Collision Experts in North Highlands can discuss an independent assessment of visible damage and the need for further inspection. A preliminary estimate is not a final repair authorization or a guarantee of the completed repair cost."
+      ],
+      [
+        "Pickup and SUV collision damage",
+        "For a Tacoma, Tundra or Sequoia, the impact location may warrant inspection of frame or structural mounting locations, suspension and towing equipment. A damaged exterior bumper does not by itself establish the condition of the underlying structure. Where appropriate, document measurements and compare them with vehicle-specific specifications. Distinguish damage caused by the collision from prior wear or unrelated modifications. Obtain authorization for disassembly and preserve photographs to support any insurance supplement."
+      ],
+      [
+        "Hybrid systems and concealed damage",
+        "Camry, RAV4, Prius and other Toyota configurations may include hybrid equipment. The exact location of electrical components and the impact severity determine what requires qualified evaluation. Do not attempt to handle damaged high-voltage components. A collision does not automatically justify battery replacement. Inspection should establish the actual condition and applicable procedures. Confirm safe towing arrangements if the vehicle condition is uncertain."
+      ],
+      [
+        "Toyota Safety Sense and repair operations",
+        "Driver assistance equipment varies by model and production year. Inspect affected sensors, cameras, mounting locations and wiring where appropriate. Replacement or movement of components may require diagnostic checks or calibration under applicable procedures. The estimate should distinguish these operations and explain why they apply to the actual vehicle. A warning-free dashboard is not sufficient evidence that every affected system is correctly positioned. Preserve documentation of completed checks."
+      ],
+      [
+        "Toyota total loss valuation and trim levels",
+        "Review the full insurer valuation report for the correct model, trim, drivetrain, mileage and equipment. A base RAV4 and a hybrid or higher equipment variant may require different market comparisons. For pickups, cab configuration, bed length, drivetrain and equipment can be material. Save dated comparable listings and explain relevant differences. Asking prices are not necessarily completed sale prices. An independent ACV report should support its conclusion with representative evidence and defensible adjustments."
+      ],
+      [
+        "Reviewing Toyota condition adjustments",
+        "Review any condition deduction against the vehicle's documented condition immediately before the loss. Maintenance records, dated photographs and recent inspection records can help establish relevant facts. Routine maintenance does not necessarily increase market value dollar for dollar, but evidence may help challenge an unsupported deduction. Ask the insurer to explain the basis for each disputed adjustment and retain its written response."
+      ],
+      [
+        "Appraisal Clause for Toyota owners across the USA",
+        "An independent valuation review and formal appraisal are different services. Start by identifying the disputed amount and the evidence supporting your disagreement. If the policy includes an applicable appraisal provision, review the notice, selection and cost requirements before invoking it. Collision Experts can discuss eligible nationwide remote assignments subject to applicable requirements. An appraisal outcome can increase, decrease or leave the valuation unchanged. Coverage disputes may require separate legal advice."
+      ],
+      [
+        "Preparing your Toyota claim documents",
+        "Collect the insurer estimate or valuation report, VIN, mileage, photographs, equipment records and relevant repair invoices. Identify any claim deadlines and disclose whether a settlement has already been signed. For local collision inspection, confirm vehicle access and towing arrangements. For remote ACV review, identify the location of the vehicle at the time of loss. Scope and fees should be agreed before an assignment begins."
+      ],
+      [
+        "Comparing Toyota repair estimates and supplements",
+        "A preliminary estimate may list a bumper cover, paint and a few visible attachments without addressing the components behind the exterior. Compare each proposed operation against the actual damage rather than assuming that the larger estimate is correct. For a Toyota with rear damage, inspection may need to consider the reinforcement, mounting points, adjacent panels and equipment fitted to the vehicle. If additional damage is discovered during authorized disassembly, document it before requesting a supplement. Include photographs and an explanation of why the work is related to the collision. Separate unrelated maintenance and prior damage from the current repair scope. A well-supported supplement helps the insurer understand what changed between the initial inspection and the revised estimate."
+      ],
+      [
+        "Toyota parts selection and production differences",
+        "Toyota model names can remain the same across several production generations, while parts and equipment change. Verify the VIN and production configuration before ordering a replacement assembly. A bumper, grille or lamp that appears similar in a photograph may have different mounting or equipment provisions. Ask whether a proposed alternative part is compatible with the actual vehicle and appropriate for the repair method. The insurer's payment decision and the technical suitability of a part are distinct questions. If an alternative is unsuitable, document the specific reason instead of relying on a general preference. Include necessary associated operations in the estimate and distinguish confirmed requirements from work that still needs inspection."
+      ],
+      [
+        "Wheel impacts and alignment evidence",
+        "A Toyota that strikes a curb or receives a side impact may have damage to a wheel, steering component, suspension assembly or mounting location. A visible wheel scrape alone does not establish the full extent of damage. An alignment report can help identify an abnormal measurement, but further inspection may be needed to determine the cause. Record the actual findings and compare them with applicable vehicle specifications. For pickups and SUVs, also consider the effect of documented modifications on the inspection and distinguish prior conditions from collision damage. Avoid driving a vehicle with suspected steering or suspension damage until it has been appropriately evaluated. An estimate should explain the evidence supporting each proposed repair."
+      ],
+      [
+        "Toyota pickup equipment and market comparability",
+        "A Tacoma or Tundra valuation may depend on cab configuration, bed length, drivetrain, trim and documented equipment. A listing for a different configuration may still provide useful evidence if the differences are addressed, but it should not be treated as identical without explanation. Aftermarket equipment requires particular care because installation cost is not necessarily its contribution to resale value. Save purchase records and photographs where available and identify which equipment was present at the time of loss. Review comparable listings for mileage, condition, location and date. An independent valuation should explain why the selected vehicles are representative and how differences were handled. Avoid selecting only listings that support a desired higher number."
+      ],
+      [
+        "Understanding hybrid resale evidence",
+        "A Toyota hybrid should be identified by its actual powertrain and equipment before comparing market prices. A conventional gasoline model may not be a suitable direct comparison without a supported adjustment. The market contribution of a hybrid configuration can vary with model, age, mileage and local demand. Do not assume a fixed premium based on the original purchase price. If the insurer report contains an incorrect powertrain description, provide documentation and request correction. Battery condition should not be inferred solely from mileage or a generic assumption about vehicle age. Where relevant, available inspection or service records can help establish facts. A credible ACV report distinguishes verified vehicle characteristics from assumptions and explains the evidence supporting its opinion."
+      ],
+      [
+        "Diminished value after Toyota collision repairs",
+        "A repaired Toyota may have a different market value from a comparable vehicle without accident history. The amount depends on the specific vehicle, damage, repair documentation and market evidence rather than a fixed percentage of the repair bill. A minor cosmetic repair and a documented structural repair may be viewed differently by buyers, but the actual market effect must be supported. Preserve the final repair invoice, photographs and relevant inspection records. Distinguish unresolved physical damage from a market discount associated with accident history. Claim eligibility depends on the circumstances and applicable law, including whether the claim is made under the owner's policy or against another party. An independent opinion does not guarantee payment."
+      ],
+      [
+        "Submitting a Toyota valuation dispute",
+        "Identify the specific report findings you disagree with and organize supporting documents before contacting the insurer. A useful request may identify an incorrect trim, omitted drivetrain or unsupported condition deduction and explain why it matters. Attach relevant configuration records and dated comparable listings rather than sending a list of unrelated vehicles. Request a written explanation or revised valuation and preserve the response. Compare the assessed vehicle value separately from the final payment after applicable deductions. If the dispute remains material, discuss independent review and applicable appraisal options before committing to fees. The available procedure depends on the policy and applicable law. Do not assume that a request for reconsideration suspends any deadline."
+      ]
+    ],
+    "faq": [
+      [
+        "Can you review my insurer estimate?",
+        "Yes, subject to available evidence and assignment scope. Concealed damage may require physical inspection."
+      ],
+      [
+        "Can you review a total loss report remotely?",
+        "Eligible assignments may be available nationwide, subject to applicable requirements."
+      ],
+      [
+        "Does appraisal guarantee an increase?",
+        "No. The valuation may increase, decrease or remain unchanged."
+      ],
+      [
+        "What documents should I provide?",
+        "The complete insurer report, VIN, mileage, photographs and relevant equipment records."
+      ],
+      [
+        "Can I dispute missing equipment?",
+        "Yes. Document the actual configuration and support its market contribution with evidence."
+      ],
+      [
+        "Are all calibrations required after a collision?",
+        "No. Requirements depend on the affected equipment and applicable repair procedures."
+      ],
+      [
+        "Do you claim manufacturer certification?",
+        "No manufacturer certification is claimed on this page. Confirm the qualifications required for the work."
+      ],
+      [
+        "Can you review diminished value?",
+        "Contact us to discuss eligibility, repair documentation and available market evidence."
+      ]
+    ]
   },
   {
     "slug": "porsche",
