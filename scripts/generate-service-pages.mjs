@@ -418,7 +418,56 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  const ruHomeFile='dist/ru/index.html'
  const ruHome=await readFile(ruHomeFile,'utf8')
  await writeFile(ruHomeFile,ruHome.replace(/href="\/resources\/"|href='\/resources\/'/g,'href="/ru/resources/"'))
- const shellPages=[...ruUrls.map(url=>new URL(url).pathname.replace(/^\/|\/$/g,'')),...services.map(s=>s.slug), 'about-us','case-studies',...extraCasePages.map(item=>item.path),toyotaPath,'ru/'+toyotaPath,'uk/'+toyotaPath,...resourcePages.map(p=>p.path),...brandPages.map(p=>p.path),...cityPages.map(p=>p.path),...localizedUrls.map(url=>new URL(url).pathname.replace(/^\/|\/$/g,''))]
+ const ukArticles=JSON.parse(await readFile('src/content/articles.uk.json','utf8'))
+ const ukBase='/uk/resources/'
+ const ukPages=[{slug:'',title:'Статті про ДТП, оцінку та ремонт автомобілів',description:'Практичні посібники зі страхових виплат, оцінки пошкоджень і ремонту автомобілів.'},...ukArticles]
+ const ukUrls=[]
+ for(const a of ukPages){
+  const path=ukBase+(a.slug?a.slug+'/':'')
+  const url=origin+path
+  const source=a.slug?articles.find(item=>item.slug===a.slug):null
+  if(a.slug&&!source)throw new Error('Missing English source: '+a.slug)
+  const content=a.slug?a.sections.map(([heading,body])=>'<section><h2>'+esc(heading)+'</h2><p>'+esc(body)+'</p></section>').join('')+(source.source?'<section><h2>Офіційне джерело</h2><p><a href="'+esc(source.source)+'">California Department of Insurance</a></p></section>':''):'<ul>'+ukArticles.map(item=>'<li><a href="'+ukBase+item.slug+'/">'+esc(item.title)+'</a><p>'+esc(item.description)+'</p></li>').join('')+'</ul>'
+  const schema={'@context':'https://schema.org','@type':a.slug?'Article':'CollectionPage',name:a.title,description:a.description,url,inLanguage:'uk',publisher:{'@id':origin+'/#business'},...(a.slug?{headline:a.title,author:{'@id':origin+'/#business'},mainEntityOfPage:url}:{})}
+  const html='<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(a.title)+' | Collision Experts</title><meta name="description" content="'+esc(a.description)+'"><link rel="canonical" href="'+url+'"><link rel="icon" href="/ce-logo.svg"><script type="application/ld+json">'+json(schema)+'</script><style>'+css+'</style></head><body><header></header><main><nav aria-label="Навігація"><a href="/uk/">Головна</a> / <a href="'+ukBase+'">Статті</a></nav><h1>'+esc(a.title)+'</h1><p>'+esc(a.description)+'</p>'+content+'<p><a href="tel:+19169997975">Зателефонувати Collision Experts</a></p></main><footer></footer></body></html>'
+  await mkdir(join('dist',path),{recursive:true})
+  await writeFile(join('dist',path,'index.html'),html)
+  ukUrls.push(url)
+ }
+ await writeFile('dist/sitemap.xml',(await readFile('dist/sitemap.xml','utf8')).replace('</urlset>',()=>ukUrls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>'))
+ const ukHomeFile='dist/uk/index.html'
+ await writeFile(ukHomeFile,(await readFile(ukHomeFile,'utf8')).replace(/href="\/resources\/"|href='\/resources\/'/g,'href="/uk/resources/"'))
+ // Only advertise translations that actually exist; preserve established URLs.
+ const resourcePairs=[['resources','ru/resources'],...Object.entries({
+  'insurance-underestimates-car-damage':'insurance-underpayment-california',
+  'dispute-total-loss-california':'total-loss-valuation-dispute-california',
+  'diminished-value-california':'diminished-value-california',
+  'auto-insurance-appraisal-clause':'appraisal-clause-usa',
+  'photo-estimates-hidden-damage':'hidden-collision-damage-california'
+ }).map(([en,ru])=>['resources/'+en,'ru/resources/'+ru])]
+ const resourceVariants=new Map()
+ for(const [en,ru] of resourcePairs){
+  if(!resourcePages.some(p=>p.path===en)||!ruUrls.includes(origin+'/'+ru+'/'))throw new Error('Missing resource translation: '+en+' / '+ru)
+  const variants=[['en','/'+en+'/'],['ru','/'+ru+'/'],...(ukUrls.includes(origin+'/uk/'+en+'/')?[['uk','/uk/'+en+'/']]:[])]
+  resourceVariants.set(en,variants)
+  resourceVariants.set(ru,variants)
+  if(variants.some(([lang])=>lang==='uk'))resourceVariants.set('uk/'+en,variants)
+ }
+ for(const a of ukArticles){
+  const en='resources/'+a.slug, uk='uk/'+en
+  if(!resourceVariants.has(en)){
+   const variants=[['en','/'+en+'/'],['uk','/'+uk+'/']]
+   resourceVariants.set(en,variants)
+   resourceVariants.set(uk,variants)
+  }
+ }
+ for(const [path,variants] of resourceVariants){
+  const file=join('dist',path,'index.html')
+  const html=await readFile(file,'utf8')
+  const tags=[...variants,['x-default',variants[0][1]]].map(([lang,url])=>'<link rel="alternate" hreflang="'+lang+'" href="'+origin+url+'">').join('')
+  await writeFile(file,html.replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>/g,'').replace('</head>',()=>tags+'</head>'))
+ }
+ const shellPages=[...ukUrls.map(url=>new URL(url).pathname.replace(/^\/|\/$/g,'')),...ruUrls.map(url=>new URL(url).pathname.replace(/^\/|\/$/g,'')),...services.map(s=>s.slug), 'about-us','case-studies',...extraCasePages.map(item=>item.path),toyotaPath,'ru/'+toyotaPath,'uk/'+toyotaPath,...resourcePages.map(p=>p.path),...brandPages.map(p=>p.path),...cityPages.map(p=>p.path),...localizedUrls.map(url=>new URL(url).pathname.replace(/^\/|\/$/g,''))]
  for(const path of shellPages){
   const file=join('dist',path,'index.html')
   let page=await readFile(file,'utf8')
@@ -429,18 +478,22 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
   const group=(title,items)=>'<details><summary>'+esc(title)+'</summary><ul>'+items.map(([name,href])=>'<li><a href="'+esc(href)+'">'+esc(name)+'</a></li>').join('')+'</ul></details>'
   const serviceItems=services.filter(s=>primarySlugs.has(s.slug)&&!['total-loss','appraisal-clause'].includes(s.slug)).map(s=>[lang==='en'?s.title:localizedDetails[lang][locales.find(l=>l.lang===lang).services.findIndex(item=>item.slug===s.slug)][0],prefix+'/'+s.slug+'/'])
   const valuationItems=[[tr('Total Loss & Independent ACV Reports','Total Loss и независимая оценка ACV','Total Loss та незалежна оцінка ACV'),prefix+'/total-loss/'],[tr('Appraisal Clause','Appraisal Clause','Appraisal Clause'),prefix+'/appraisal-clause/']]
-  const resourceItems=[[tr('Articles & Guides','Статьи','Статті'),lang==='ru'?'/ru/resources/':'/resources/'],[tr('Case Studies','Наши кейсы','Наші кейси'),'/case-studies/'],[tr('Vehicle Brands','Марки автомобилей','Марки автомобілів'),'/vehicle-brands/'],['FAQ',home+'#faq']]
+  const resourceItems=[[tr('Articles & Guides','Статьи','Статті'),lang==='ru'?'/ru/resources/':lang==='uk'?'/uk/resources/':'/resources/'],[tr('Case Studies','Наши кейсы','Наші кейси'),'/case-studies/'],[tr('Vehicle Brands','Марки автомобилей','Марки автомобілів'),'/vehicle-brands/'],['FAQ',home+'#faq']]
   const aboutItems=[[tr('About Us','О нас','Про нас'),'/about-us/'],[tr('Customer Reviews','Отзывы','Відгуки'),home+'#feedback'],[tr('Service Areas','Районы обслуживания','Райони обслуговування'),'/service-areas/'],[tr('Contact Us','Связаться с нами','Зв’язатися з нами'),home+'#payment']]
   const slug=path.split('/').pop()
   const isService=services.some(s=>s.slug===slug)
   if(isService && primarySlugs.has(slug)){
    const trust='<aside class="service-trust"><span>California BAR #313071</span><span>'+tr('Independent vehicle assessments','Независимая оценка автомобилей','Незалежна оцінка автомобілів')+'</span></aside>'
-   const next='<section class="service-next"><h2>'+tr('Discuss your vehicle damage with us','Обсудите повреждения автомобиля с нами','Обговоріть пошкодження автомобіля з нами')+'</h2><p>'+tr('Send your estimate, vehicle details and photographs so we can discuss the appropriate next step.','Отправьте смету, данные автомобиля и фотографии, чтобы обсудить дальнейшие действия.','Надішліть кошторис, дані автомобіля та фотографії, щоб обговорити подальші дії.')+'</p><a class="cta" href="tel:+19169997975">'+tr('Call Collision Experts','Позвонить','Зателефонувати')+'</a><p><a href="mailto:claims@collisionexperts.us">claims@collisionexperts.us</a> | <a href="/case-studies/">'+tr('Case studies','Наши кейсы','Наші кейси')+'</a> | <a href="'+(lang==='ru'?'/ru/resources/':'/resources/')+'">'+tr('Articles and guides','Статьи и руководства','Статті та посібники')+'</a></p></section>'
+   const next='<section class="service-next"><h2>'+tr('Discuss your vehicle damage with us','Обсудите повреждения автомобиля с нами','Обговоріть пошкодження автомобіля з нами')+'</h2><p>'+tr('Send your estimate, vehicle details and photographs so we can discuss the appropriate next step.','Отправьте смету, данные автомобиля и фотографии, чтобы обсудить дальнейшие действия.','Надішліть кошторис, дані автомобіля та фотографії, щоб обговорити подальші дії.')+'</p><a class="cta" href="tel:+19169997975">'+tr('Call Collision Experts','Позвонить','Зателефонувати')+'</a><p><a href="mailto:claims@collisionexperts.us">claims@collisionexperts.us</a> | <a href="/case-studies/">'+tr('Case studies','Наши кейсы','Наші кейси')+'</a> | <a href="'+(lang==='ru'?'/ru/resources/':lang==='uk'?'/uk/resources/':'/resources/')+'">'+tr('Articles and guides','Статьи и руководства','Статті та посібники')+'</a></p></section>'
    page=page.replace(/(<div class="service-hero">[\s\S]*?<\/div>\s*<h1>[\s\S]*?<\/div>)/,tag=>tag+trust).replace('</main>',()=>next+'</main>')
   }
-  const languageItems=[['English',''],['Русский','/ru'],['Українська','/uk']].map(([name,p])=>[name,p+'/'+(path===toyotaPath||path==='ru/'+toyotaPath||path==='uk/'+toyotaPath?toyotaPath+'/':isService?slug+'/':'')])
+   const isResource=/^(?:(?:ru|uk)\/)?resources(?:\/|$)/.test(path)
+   const languageLabels={en:'English',ru:'Русский',uk:'Українська'}
+   const languageItems=isResource
+    ? (resourceVariants.get(path)||[[lang,'/'+path+'/']]).map(([code,url])=>[languageLabels[code],url])
+    : [['English',''],['Русский','/ru'],['Українська','/uk']].map(([name,p])=>[name,p+'/'+(path===toyotaPath||path==='ru/'+toyotaPath||path==='uk/'+toyotaPath?toyotaPath+'/':isService?slug+'/':'')])
   const header='<header class="site-header"><a class="site-brand" aria-label="Collision Experts" href="'+home+'"><img src="/ce-logo.svg" alt="Collision Experts"><span aria-hidden="true">COLLISION<br>EXPERTS</span></a><nav class="site-nav" aria-label="'+tr('Main navigation','Главное меню','Головне меню')+'">'+group(tr('Services','Услуги','Послуги'),serviceItems)+group(tr('Total Loss & ACV','Total Loss и ACV','Total Loss та ACV'),valuationItems)+group(tr('Resources','Полезное','Корисне'),resourceItems)+group(tr('About Us','О нас','Про нас'),aboutItems)+group(lang==='uk'?'UA':lang.toUpperCase(),languageItems)+'</nav><a class="site-call" href="tel:+19169997975">'+tr('Call Us','Позвонить','Зателефонувати')+'</a></header>'
-  const editorial=path==='resources'||path.startsWith('resources/')||path==='vehicle-brands'||path.startsWith('vehicle-brands/')||(path==='case-studies'||path.startsWith('case-studies/')||path==='ru/'+toyotaPath||path==='uk/'+toyotaPath)||path==='about-us'||path==='ru/resources'
+  const editorial=path==='resources'||path.startsWith('resources/')||path==='vehicle-brands'||path.startsWith('vehicle-brands/')||(path==='case-studies'||path.startsWith('case-studies/')||path==='ru/'+toyotaPath||path==='uk/'+toyotaPath)||path==='about-us'||path==='ru/resources'||path==='uk/resources'||path.startsWith('uk/resources/')
   if(editorial){
    const editorialCss='body.editorial-page{background:#fff}body.editorial-page main{width:100%;max-width:900px;box-sizing:border-box;margin:0 auto;padding:48px 24px 64px;color:#171717}body.editorial-page main h1{font-size:clamp(30px,4vw,40px);line-height:1.18;letter-spacing:-.025em;margin:24px 0 12px}body.editorial-page main>p{font-size:18px;color:#555;line-height:1.55;margin:0 0 20px}body.editorial-page main section{background:transparent;border:0;box-shadow:none;padding:0;margin:28px 0;border-radius:0;scroll-margin-top:100px}body.editorial-page main h2{font-size:clamp(23px,3vw,28px);line-height:1.3;margin:0 0 14px}body.editorial-page main h3{font-size:20px;line-height:1.4;margin:20px 0 10px}body.editorial-page main section p,body.editorial-page main li{font-size:17px;line-height:1.75;margin:0 0 12px}body.editorial-page main a{overflow-wrap:anywhere}body.editorial-page main section+section{border-top:1px solid #e1e5eb;padding-top:24px}body.editorial-page main .editorial-meta{font-size:14px;color:#666;margin:16px 0 24px}body.editorial-page main .editorial-summary{border:1px solid #dbe3ef;border-left:4px solid #1554c9;border-radius:10px;padding:18px 22px;background:#f5f8ff;font-size:17px;line-height:1.65;margin:24px 0}body.editorial-page main .editorial-toc{border:1px solid #e1e5eb;border-radius:10px;padding:14px 18px;margin:24px 0}body.editorial-page main .editorial-toc summary{cursor:pointer;font-weight:650}@media(max-width:600px){body.editorial-page main{padding:24px 16px 40px}body.editorial-page main section p,body.editorial-page main li{font-size:16px}}'
    page=page.replace(/<body([^>]*)>/,(tag,attrs)=>/class="/.test(attrs)?tag.replace(/class="/,'class="editorial-page '):'<body'+attrs+' class="editorial-page">').replace('</head>',()=>'<style>'+editorialCss+'</style></head>')
