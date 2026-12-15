@@ -418,6 +418,27 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  const ruHomeFile='dist/ru/index.html'
  const ruHome=await readFile(ruHomeFile,'utf8')
  await writeFile(ruHomeFile,ruHome.replace(/href="\/resources\/"|href='\/resources\/'/g,'href="/ru/resources/"'))
+ // Only advertise translations that actually exist; preserve established URLs.
+ const resourcePairs=[['resources','ru/resources'],...Object.entries({
+  'insurance-underestimates-car-damage':'insurance-underpayment-california',
+  'dispute-total-loss-california':'total-loss-valuation-dispute-california',
+  'diminished-value-california':'diminished-value-california',
+  'auto-insurance-appraisal-clause':'appraisal-clause-usa',
+  'photo-estimates-hidden-damage':'hidden-collision-damage-california'
+ }).map(([en,ru])=>['resources/'+en,'ru/resources/'+ru])]
+ const resourceVariants=new Map()
+ for(const [en,ru] of resourcePairs){
+  if(!resourcePages.some(p=>p.path===en)||!ruUrls.includes(origin+'/'+ru+'/'))throw new Error('Missing resource translation: '+en+' / '+ru)
+  const variants=[['en','/'+en+'/'],['ru','/'+ru+'/']]
+  resourceVariants.set(en,variants)
+  resourceVariants.set(ru,variants)
+ }
+ for(const [path,variants] of resourceVariants){
+  const file=join('dist',path,'index.html')
+  const html=await readFile(file,'utf8')
+  const tags=[...variants,['x-default',variants[0][1]]].map(([lang,url])=>'<link rel="alternate" hreflang="'+lang+'" href="'+origin+url+'">').join('')
+  await writeFile(file,html.replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>/g,'').replace('</head>',()=>tags+'</head>'))
+ }
  const shellPages=[...ruUrls.map(url=>new URL(url).pathname.replace(/^\/|\/$/g,'')),...services.map(s=>s.slug), 'about-us','case-studies',...extraCasePages.map(item=>item.path),toyotaPath,'ru/'+toyotaPath,'uk/'+toyotaPath,...resourcePages.map(p=>p.path),...brandPages.map(p=>p.path),...cityPages.map(p=>p.path),...localizedUrls.map(url=>new URL(url).pathname.replace(/^\/|\/$/g,''))]
  for(const path of shellPages){
   const file=join('dist',path,'index.html')
@@ -438,7 +459,11 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
    const next='<section class="service-next"><h2>'+tr('Discuss your vehicle damage with us','Обсудите повреждения автомобиля с нами','Обговоріть пошкодження автомобіля з нами')+'</h2><p>'+tr('Send your estimate, vehicle details and photographs so we can discuss the appropriate next step.','Отправьте смету, данные автомобиля и фотографии, чтобы обсудить дальнейшие действия.','Надішліть кошторис, дані автомобіля та фотографії, щоб обговорити подальші дії.')+'</p><a class="cta" href="tel:+19169997975">'+tr('Call Collision Experts','Позвонить','Зателефонувати')+'</a><p><a href="mailto:claims@collisionexperts.us">claims@collisionexperts.us</a> | <a href="/case-studies/">'+tr('Case studies','Наши кейсы','Наші кейси')+'</a> | <a href="'+(lang==='ru'?'/ru/resources/':'/resources/')+'">'+tr('Articles and guides','Статьи и руководства','Статті та посібники')+'</a></p></section>'
    page=page.replace(/(<div class="service-hero">[\s\S]*?<\/div>\s*<h1>[\s\S]*?<\/div>)/,tag=>tag+trust).replace('</main>',()=>next+'</main>')
   }
-  const languageItems=[['English',''],['Русский','/ru'],['Українська','/uk']].map(([name,p])=>[name,p+'/'+(path===toyotaPath||path==='ru/'+toyotaPath||path==='uk/'+toyotaPath?toyotaPath+'/':isService?slug+'/':'')])
+   const isResource=/^(?:(?:ru|uk)\/)?resources(?:\/|$)/.test(path)
+   const languageLabels={en:'English',ru:'Русский',uk:'Українська'}
+   const languageItems=isResource
+    ? (resourceVariants.get(path)||[[lang,'/'+path+'/']]).map(([code,url])=>[languageLabels[code],url])
+    : [['English',''],['Русский','/ru'],['Українська','/uk']].map(([name,p])=>[name,p+'/'+(path===toyotaPath||path==='ru/'+toyotaPath||path==='uk/'+toyotaPath?toyotaPath+'/':isService?slug+'/':'')])
   const header='<header class="site-header"><a class="site-brand" aria-label="Collision Experts" href="'+home+'"><img src="/ce-logo.svg" alt="Collision Experts"><span aria-hidden="true">COLLISION<br>EXPERTS</span></a><nav class="site-nav" aria-label="'+tr('Main navigation','Главное меню','Головне меню')+'">'+group(tr('Services','Услуги','Послуги'),serviceItems)+group(tr('Total Loss & ACV','Total Loss и ACV','Total Loss та ACV'),valuationItems)+group(tr('Resources','Полезное','Корисне'),resourceItems)+group(tr('About Us','О нас','Про нас'),aboutItems)+group(lang==='uk'?'UA':lang.toUpperCase(),languageItems)+'</nav><a class="site-call" href="tel:+19169997975">'+tr('Call Us','Позвонить','Зателефонувати')+'</a></header>'
   const editorial=path==='resources'||path.startsWith('resources/')||path==='vehicle-brands'||path.startsWith('vehicle-brands/')||(path==='case-studies'||path.startsWith('case-studies/')||path==='ru/'+toyotaPath||path==='uk/'+toyotaPath)||path==='about-us'||path==='ru/resources'
   if(editorial){
