@@ -90,6 +90,17 @@ assert(!spanishHomepage.includes('class="es-hero"'),'Spanish homepage still uses
 assert(!spanishHomepage.includes('href="/es/resources/"'),'Spanish home links to untranslated resource route')
 console.log('Spanish home uses the shared React homepage, translated content, and service links.')
 
+// US Spanish contact and footer social links must match the English profiles.
+const englishHomepage=await readFile('dist/index.html','utf8')
+for(const url of ['https://www.instagram.com/collisionexperts.claims/','https://www.facebook.com/profile.php?id=61577860139495']){
+ const count=(html)=>html.split('href="'+url+'"').length-1
+ assert(count(englishHomepage)>=2,'English homepage missing social profile '+url)
+ assert.equal(count(spanishHomepage),count(englishHomepage),'Spanish homepage social links differ from English: '+url)
+}
+assert(!spanishHomepage.includes('href="https://www.instagram.com/collision_experts_/"'),'Spanish homepage still links to the other Instagram profile')
+assert(!spanishHomepage.includes('href="https://www.facebook.com/people/Collision-Experts/61577860139495/"'),'Spanish homepage still uses the other Facebook URL')
+
+
 /* The large shared homepage towing section replaces the rental block in all locales. */
 for(const [prefix,title,call,details] of [
  ['', 'Emergency Towing 24/7', 'Call for emergency towing', 'View towing details'],
