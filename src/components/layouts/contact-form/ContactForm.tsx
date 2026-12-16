@@ -218,13 +218,13 @@ const ContactForm = () => {
 								<label htmlFor="privacyPolicy" className="text-sm">
 									{lang === 'ru' ? 'Я ознакомился с' : lang === 'uk' ? 'Я ознайомився з' : t('I acknowledge the')}{' '}
 									<a
-										href="/privacy"
+										href={lang === 'ru' ? '/ru/privacy/' : '/privacy/'}
 										className="underline"
 										target="_blank"
 										rel="noopener noreferrer"
 									>
 										{t(lang==='es'?'Privacy Policy (English)':'Privacy Policy')}
-									</a>{' '}{lang === 'ru' ? 'и принимаю' : lang === 'uk' ? 'і приймаю' : t('and agree to the')}{' '}<a href="/terms/" className="underline" target="_blank" rel="noopener noreferrer">{t('Terms & Conditions')}</a>
+									</a>{' '}{lang === 'ru' ? 'и принимаю' : lang === 'uk' ? 'і приймаю' : t('and agree to the')}{' '}<a href={lang === 'ru' ? '/ru/terms/' : '/terms/'} className="underline" target="_blank" rel="noopener noreferrer">{t('Terms & Conditions')}</a>
 								</label>
 							</div>
 						</div>
@@ -256,4 +256,5 @@ const ContactForm = () => {
 }
 
 export default ContactForm
+
 

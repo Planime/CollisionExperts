@@ -28,14 +28,14 @@ export default function HeaderMenu() {
   ] },
   { key: 'resources', label: label('Resources', 'Полезное', 'Корисне'), entries: [
    { label: label('Articles & Guides', 'Статьи и руководства', 'Статті та посібники'), href: (lang === 'es' ? '' : prefix) + '/resources/' },
-   { label: label('Case Studies', 'Наши кейсы', 'Наші кейси'), href: '/case-studies/' },
-   { label: label('Vehicle Brands', 'Марки автомобилей', 'Марки автомобілів'), href: '/vehicle-brands/' },
+   { label: label('Case Studies', 'Наши кейсы', 'Наші кейси'), href: (lang === 'ru' ? '/ru' : '') + '/case-studies/' },
+   { label: label('Vehicle Brands', 'Марки автомобилей', 'Марки автомобілів'), href: (lang === 'ru' ? '/ru' : '') + '/vehicle-brands/' },
    { label: t('FAQ'), id: 'faq' }
   ] },
   { key: 'about', label: label('About Us', 'О нас', 'Про нас'), entries: [
-   { label: label('About Collision Experts', 'О компании', 'Про компанію'), href: '/about-us/' },
+   { label: label('About Collision Experts', 'О компании', 'Про компанію'), href: (lang === 'ru' ? '/ru' : '') + '/about-us/' },
    { label: label('Customer Reviews', 'Отзывы клиентов', 'Відгуки клієнтів'), id: 'feedback' },
-   { label: t('Service areas'), href: '/service-areas/' },
+   { label: t('Service areas'), href: (lang === 'ru' ? '/ru' : '') + '/service-areas/' },
    { label: t('Contacts'), id: 'contact' },
    { label: t('Contact Us'), id: 'payment' }
   ] }
