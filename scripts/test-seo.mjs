@@ -107,3 +107,17 @@ for(const [prefix,title,call,details] of [
 }
 assert((await readFile('dist/emergency-towing.webp')).length>0,'Emergency towing image missing')
 console.log('Validated emergency towing service block, localized CTAs and image in all four homepages.')
+
+/* The desktop checklist is compact and completely hidden below the md breakpoint.
+   The four-step process and interactive comparison remain available on mobile. */
+for(const prefix of ['','/ru','/uk','/es']){
+ const home=await readFile('dist'+prefix+'/index.html','utf8')
+ const block=home.match(/<section[^>]*id="hidden-damage-checklist"[^>]*>[\s\S]*?<\/section>/)?.[0]
+ assert(block,prefix+' missing hidden damage checklist')
+ const classes=block.match(/^<section[^>]*class="([^"]+)"/)?.[1]?.split(/\s+/)||[]
+ assert(classes.includes('hidden')&&classes.includes('md:block'),prefix+' checklist must be hidden on mobile')
+ assert.equal((block.match(/<li[\s>]/g)||[]).length,9,prefix+' checklist missing items')
+ assert(block.includes('href="#payment"'),prefix+' checklist missing desktop CTA')
+ assert(home.includes('inspection-before.webp')&&home.includes('inspection-after.webp'),prefix+' missing comparison images')
+}
+console.log('Validated compact desktop-only hidden damage checklist and retained comparison in all 4 languages.')
