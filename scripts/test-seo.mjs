@@ -136,3 +136,42 @@ for(const prefix of ['','/ru','/uk','/es']){
  assert(home.includes('inspection-before.webp')&&home.includes('inspection-after.webp'),prefix+' missing comparison images')
 }
 console.log('Validated compact desktop-only hidden damage checklist and retained comparison in all 4 languages.')
+
+// All previously English-only editorial, legal and directory pages now have Russian equivalents.
+const brandRegistry=JSON.parse(await readFile('src/content/brands.json','utf8'))
+const cityRegistry=JSON.parse(await readFile('src/content/cities.json','utf8'))
+const translatedEditorial=['/vehicle-brands/',...brandRegistry.map(b=>'/vehicle-brands/'+b.slug+'/'),'/service-areas/',...cityRegistry.map(c=>'/service-areas/'+c.slug+'/'),'/about-us/','/case-studies/','/case-studies/total-loss-valuation-review/','/case-studies/hidden-damage-total-loss/','/privacy/','/terms/','/sitemap/']
+for(const path of translatedEditorial){
+ const target='/ru'+path
+ assert(urls.includes(origin+target),target+' missing from XML sitemap')
+ const english=await readFile('dist'+path+'index.html','utf8')
+ const russian=await readFile('dist'+target+'index.html','utf8')
+ assert(russian.includes('<html lang="ru">'),target+' language mismatch')
+ assert(russian.includes('<link rel="canonical" href="'+origin+target+'">'),target+' canonical mismatch')
+ assert.equal((russian.match(/<h1[\s>]/g)||[]).length,1,target+' duplicate or missing H1')
+ for(const html of [english,russian])for(const [lang,href] of [['en',path],['ru',target],['x-default',path]])assert(html.includes('<link rel="alternate" hreflang="'+lang+'" href="'+origin+href+'">'),target+' missing hreflang '+lang)
+ assert(english.includes('href="'+target+'"'),path+' has no Russian language link')
+ assert(russian.includes('href="'+path+'"'),target+' has no English language link')
+ for(const [,href] of russian.matchAll(/href="(\/ru\/[^"#?]*\/)(?:[?#][^"]*)?"/g))assert(urls.includes(origin+href),target+' broken Russian link '+href)
+}
+for(const b of brandRegistry.filter(b=>b.sections)){
+ const html=await readFile('dist/ru/vehicle-brands/'+b.slug+'/index.html','utf8')
+ assert.equal((html.match(/<section id="brand-topic-/g)||[]).length,b.sections.length,b.slug+' incomplete section translation')
+ const main=html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0]||''
+ assert.equal((main.match(/<details>/g)||[]).length,b.faq.length,b.slug+' incomplete FAQ translation')
+}
+for(const [path,count] of [['privacy',20],['terms',21]]){
+ const html=await readFile('dist/ru/'+path+'/index.html','utf8')
+ assert.equal((html.match(/<section id="section-/g)||[]).length,count,path+' incomplete legal translation')
+}
+const ruDirectory=await readFile('dist/ru/sitemap/index.html','utf8')
+const ruPaths=urls.map(u=>new URL(u).pathname).filter(p=>p.startsWith('/ru/'))
+for(const path of ruPaths)assert(ruDirectory.includes('href="'+path+'"'),path+' missing from Russian sitemap directory')
+assert.equal(ruPaths.length,urls.filter(u=>!/^\/(ru|uk|es)\//.test(new URL(u).pathname)).length,'Russian page count differs from English inventory')
+const ruHome=await readFile('dist/ru/index.html','utf8')
+for(const path of ['/ru/vehicle-brands/','/ru/service-areas/','/ru/case-studies/','/ru/about-us/','/ru/sitemap/','/ru/privacy/','/ru/terms/'])assert(ruHome.includes('href="'+path+'"'),'Russian homepage footer missing '+path)
+const ruReview=await readFile('dist/ru/estimate-review/index.html','utf8')
+for(const path of ['/ru/privacy/','/ru/terms/'])assert(ruReview.includes('href="'+path+'"'),'Russian form missing '+path)
+const ruEstimate=await readFile('dist/ru/collision-estimates/index.html','utf8')
+assert.equal((ruEstimate.match(/id="estimate-topic-/g)||[]).length,11,'Russian collision estimate editorial incomplete')
+console.log('Validated '+translatedEditorial.length+' new Russian equivalents, '+ruPaths.length+' Russian sitemap URLs, complete guides and localized navigation.')
