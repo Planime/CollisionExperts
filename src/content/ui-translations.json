@@ -510,5 +510,33 @@
   "All service areas": {
     "ru": "Все города обслуживания",
     "uk": "Усі міста обслуговування"
+  },
+  "Emergency Towing 24/7": {
+    "ru": "Экстренная эвакуация 24/7",
+    "uk": "Екстрена евакуація 24/7"
+  },
+  "Had an accident? Get help arranging a tow in Greater Sacramento, day or night.": {
+    "ru": "Попали в ДТП? Поможем организовать эвакуатор в Сакраменто и окрестностях круглосуточно.",
+    "uk": "Потрапили в ДТП? Допоможемо організувати евакуатор у Сакраменто та околицях цілодобово."
+  },
+  "We help arrange transportation to Collision Experts in North Highlands for an inspection, estimate or collision repair. Free towing to our facility may be available for eligible not-at-fault drivers. We confirm eligibility, availability and any charges before dispatch.": {
+    "ru": "Поможем организовать доставку автомобиля в Collision Experts в North Highlands для осмотра, оценки или ремонта после ДТП. Для водителей, не виновных в аварии, при соблюдении условий возможна бесплатная эвакуация к нам. Условия, наличие эвакуатора и возможные расходы уточняем до выезда.",
+    "uk": "Допоможемо організувати доставку автомобіля до Collision Experts у North Highlands для огляду, оцінки або ремонту після ДТП. Для водіїв, які не винні в аварії, за відповідних умов можлива безкоштовна евакуація до нас. Умови, наявність евакуатора та можливі витрати підтверджуємо до виїзду."
+  },
+  "Call for emergency towing": {
+    "ru": "Вызвать эвакуатор",
+    "uk": "Викликати евакуатор"
+  },
+  "View towing details": {
+    "ru": "Подробнее об эвакуации",
+    "uk": "Докладніше про евакуацію"
+  },
+  "Damaged car secured on a flatbed tow truck": {
+    "ru": "Поврежденный автомобиль на эвакуаторе",
+    "uk": "Пошкоджений автомобіль на евакуаторі"
+  },
+  "Illustrative image": {
+    "ru": "Иллюстративное фото",
+    "uk": "Ілюстративне фото"
   }
 }
