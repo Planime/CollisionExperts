@@ -1,0 +1,91 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {ukBrandDetails,ukBrandGuides} from './ukrainian-brand-content.mjs';
+import {aboutSections,cityDetails,privacySections,termsSections} from './ukrainian-page-content.mjs';
+const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const file=path=>'dist/'+path.replace(/^\/|\/$/g,'')+'/index.html';
+const links=(items)=>'<ul>'+items.map(([href,title,body])=>'<li><a href="'+esc(href)+'">'+esc(title)+'</a>'+(body?': '+esc(body):'')+'</li>').join('')+'</ul>';
+const sections=(rows,prefix='topic-',number=false)=>rows.map(([title,body],i)=>'<section id="'+prefix+(i+1)+'"><h2>'+(number?(i+1)+'. ':'')+esc(title)+'</h2><p>'+esc(body)+'</p></section>').join('');
+const toc=(rows,prefix='topic-',number=false)=>'<nav class="editorial-toc" aria-label="Зміст"><h2>Зміст</h2><ol>'+rows.map(([title],i)=>'<li><a href="#'+prefix+(i+1)+'">'+(number?(i+1)+'. ':'')+esc(title)+'</a></li>').join('')+'</ol></nav>';
+const alt=(origin,path)=>[['en',path],['ru','/ru'+path],['uk','/uk'+path],['x-default',path]].map(([lang,p])=>'<link rel="alternate" hreflang="'+lang+'" href="'+origin+p+'">').join('');
+const langMenu=(path,lang)=>'<details><summary>'+(lang==='uk'?'UA':lang.toUpperCase())+'</summary><ul><li><a href="'+path+'" hreflang="en" lang="en">English</a></li><li><a href="/ru'+path+'" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk'+path+'" hreflang="uk" lang="uk">Українська</a></li><li><a href="/es/" lang="es">Español (inicio)</a></li></ul></details>';
+const switchMenu=(header,path,lang)=>header.replace(new RegExp('<details><summary>'+(lang==='uk'?'UA':lang.toUpperCase())+'</summary><ul>[\\s\\S]*?<\\/ul><\\/details>'),()=>langMenu(path,lang));
+export async function linkUkrainianAlternates(origin,path){
+ for(const [lang,p] of [['en',path],['ru','/ru'+path]]){
+  let html=await readFile(file(p),'utf8');
+  html=html.replace(/<link\s+[^>]*rel="alternate"[^>]*hreflang="(?:en|ru|uk|x-default)"[^>]*>/g,'');
+  html=html.replace('</head>',()=>alt(origin,path)+'</head>');
+  if(html.includes('<details><summary>'+lang.toUpperCase()+'</summary>'))html=switchMenu(html,path,lang);
+  else {
+   const nav='<nav aria-label="Languages"><a href="'+path+'" lang="en" hreflang="en">English</a> | <a href="/ru'+path+'" lang="ru" hreflang="ru">Русский</a> | <a href="/uk'+path+'" lang="uk" hreflang="uk">Українська</a></nav>';
+   if(html.includes('<nav aria-label="Languages">'))html=html.replace(/<nav aria-label="Languages">[\s\S]*?<\/nav>/,()=>nav);
+   else html=html.replace(/<main(?:\s[^>]*)?>|<h1\b[^>]*>/,m=>m.startsWith('<main')?m+nav:nav+m);
+  }
+  await writeFile(file(p),html);
+ }
+}
+export async function generateUkrainianPages(origin,{brands,cities,services,serviceTitles,articleTitles,toyotaPath}){
+ const sample=await readFile(file('/uk/collision-estimates/'),'utf8');
+ const editorial=await readFile(file('/vehicle-brands/tesla/'),'utf8');
+ const header=sample.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0];
+ const footer=sample.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0];
+ if(!header||!footer)throw Error('Missing Ukrainian shared navigation');
+ const inheritedStyles=[...editorial.matchAll(/<style\b[^>]*>[\s\S]*?<\/style>/g)].map(x=>x[0]).join('');
+ const cssLinks=[...editorial.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>/g)].map(x=>x[0]).join('');
+ const extraCss='<style>body.editorial-page main .local-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}body.editorial-page main .local-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;padding:20px;border:1px solid #ddd;border-radius:12px;background:#fff;color:#171717}body.editorial-page main .local-card:hover{border-color:#a51d25}.local-card strong{font-size:20px}.local-card small{color:#a51d25}.local-card img{max-width:100%;height:auto;border-radius:8px}.local-controls{display:grid;gap:8px;margin-bottom:20px}.local-controls[hidden],.local-card[hidden]{display:none!important}.local-controls input,.local-controls select{font:inherit;padding:12px;border:1px solid #aaa;border-radius:8px}.editorial-page main details:not(.editorial-toc){margin:12px 0;border-bottom:1px solid #ddd;padding-bottom:12px}.editorial-page main details summary{cursor:pointer;font-weight:600}.editorial-page main nav{margin-bottom:18px}.editorial-page main .legal-note{font-size:14px;color:#555}</style>';
+ const titles=new Map();
+ const ukService=(slug)=>{const pair=serviceTitles.get(slug);if(!pair)throw Error('Missing Ukrainian service '+slug);return ['/uk/'+slug+'/',pair[0],pair[1]]};
+ const serviceLinks=(slugs,descriptions=false)=>links(slugs.map(s=>descriptions?ukService(s):ukService(s).slice(0,2)));
+ const cta='<section><h2>Обговоріть ваш страховий випадок</h2><p>Надішліть документи та фотографії, щоб узгодити потрібний обсяг оцінки.</p><a class="cta" href="/uk/estimate-review/">Запросити незалежну оцінку</a> <a class="cta" href="tel:+19169997975">916-999-7975</a></section>';
+ const page=async(path,title,description,body,{parent,type='WebPage',faq,contact=true,wide=false}={})=>{
+  const ukPath='/uk'+path,url=origin+ukPath;
+  const crumb=[['/uk/','Головна'],...(parent?[parent]:[])];
+  const breadcrumb='<nav aria-label="Навігаційний шлях">'+crumb.map(([href,name])=>'<a href="'+esc(href)+'">'+esc(name)+'</a>').join(' / ')+' / '+esc(title)+'</nav>';
+  const graph=[{'@type':type,'@id':url+'#page',url,name:title,description,inLanguage:'uk',publisher:{'@id':origin+'/#business'}},{'@type':'BreadcrumbList',itemListElement:[...crumb,[ukPath,title]].map(([p,name],i)=>({'@type':'ListItem',position:i+1,name,item:origin+p}))}];
+  if(faq) graph.push({'@type':'FAQPage',inLanguage:'uk',mainEntity:faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});
+  const titleTag=title+' | Collision Experts';
+  const html='<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(titleTag)+'</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+url+'">'+alt(origin,path)+'<link rel="icon" href="/ce-logo.svg"><meta property="og:title" content="'+esc(titleTag)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+url+'"><meta property="og:locale" content="uk_UA"><meta property="og:type" content="website">'+cssLinks+inheritedStyles+extraCss+'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')+'</script></head><body class="editorial-page">'+switchMenu(header,path,'uk')+'<main'+(wide?' style="max-width:1180px"':'')+'>'+breadcrumb+'<h1>'+esc(title)+'</h1><p>'+esc(description)+'</p>'+body+(contact?cta:'')+'</main>'+footer+'</body></html>';
+  await mkdir('dist'+ukPath,{recursive:true}); await writeFile(file(ukPath),html);
+  titles.set(ukPath,title);
+  if(path!='/sitemap/')await linkUkrainianAlternates(origin,path);
+ };
+ const brandParent=['/uk/vehicle-brands/','Марки автомобілів'];
+ const brandTitle=b=>'Оцінка пошкоджень і вартості '+b.name+' після ДТП у Сакраменто';
+ const brandCategory=b=>b.slug==='tesla'?'Електромобілі':['ford','chevrolet','gmc','ram','jeep','cadillac','buick','chrysler','dodge','lincoln'].includes(b.slug)?'Американські':['hyundai','kia'].includes(b.slug)?'Корейські':['bmw','mercedes-benz','porsche','audi','volkswagen','volvo'].includes(b.slug)?'Європейські':'Японські';
+ const brandCards=[...brands].sort((a,b)=>a.name.localeCompare(b.name)).map(b=>'<a class="local-card" data-category="'+brandCategory(b)+'" href="/uk/vehicle-brands/'+esc(b.slug)+'/"><strong>'+esc(b.name)+'</strong><span>'+esc(ukBrandDetails[b.slug][0])+'</span><small>Докладніше про оцінку</small></a>').join('');
+ await page('/vehicle-brands/','Марки автомобілів','Оцінка пошкоджень і ринкової вартості автомобілів різних марок у Сакраменто.', '<section><h2>Виберіть марку автомобіля</h2><div id="brand-controls" class="local-controls" hidden><label for="brand-search">Пошук марки чи моделі</label><input id="brand-search" type="search" placeholder="Наприклад, Toyota"><label for="brand-category">Категорія</label><select id="brand-category"><option value="">Усі марки</option>'+['Американські','Японські','Європейські','Корейські','Електромобілі'].map(c=>'<option>'+c+'</option>').join('')+'</select><p id="brand-count" role="status"></p></div><div class="local-grid">'+brandCards+'</div></section><script>(function(){const q=document.getElementById("brand-search"),c=document.getElementById("brand-category"),cards=Array.from(document.querySelectorAll(".local-card"));function filter(){let n=0;for(const a of cards){const show=(!c.value||a.dataset.category===c.value)&&a.textContent.toLowerCase().includes(q.value.trim().toLowerCase());a.hidden=!show;if(show)n++}document.getElementById("brand-count").textContent="Знайдено: "+n}document.getElementById("brand-controls").hidden=false;q.addEventListener("input",filter);c.addEventListener("change",filter);filter()})()</script>',{type:'CollectionPage',wide:true});
+ for(const b of brands){
+  const [models,inspection,valuation]=ukBrandDetails[b.slug],guide=ukBrandGuides[b.slug];
+  if(b.sections && (!guide||guide.sections.length!==b.sections.length||guide.faq.length!==b.faq.length))throw Error('Incomplete brand guide '+b.slug);
+  const details=guide?toc(guide.sections,'brand-topic-')+sections(guide.sections,'brand-topic-')+'<section><h2>Поширені запитання</h2>'+guide.faq.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join('')+'</section>':'';
+  await page('/vehicle-brands/'+b.slug+'/',brandTitle(b),'Незалежна оцінка пошкоджень '+b.name+' після ДТП та перевірка ринкової вартості автомобіля у районі Сакраменто.',details+'<section><h2>Особливості огляду автомобіля</h2><p>'+esc(inspection)+'</p><h2>Приклади моделей</h2><p>'+esc(models)+'. Надайте VIN та опис пошкоджень, щоб узгодити доступні послуги.</p></section><section><h2>Особливості Total Loss і втрати вартості</h2><p>'+esc(valuation)+'</p><p>Ринкові дані та історію ДТП оцінюємо індивідуально. Застосовність вимог і результати залежать від обставин.</p></section><section><h2>Пов’язані послуги</h2>'+serviceLinks(['collision-estimates','vehicle-inspections','total-loss','diminished-value','appraisal-clause'])+'</section>',{parent:brandParent,faq:guide?.faq});
+ }
+ const cityParent=['/uk/service-areas/','Зони обслуговування'];
+ const cityTitle=c=>'Оцінка авто після ДТП для клієнтів із '+c.name;
+ await page('/service-areas/','Зони обслуговування у районі Сакраменто','Незалежна оцінка пошкоджень і кузовний ремонт для клієнтів Greater Sacramento у нашій майстерні North Highlands.','<section><h2>Міста, які ми обслуговуємо</h2>'+links(cities.map(c=>['/uk/service-areas/'+c.slug+'/',cityDetails[c.slug][0]+' ('+c.name+')']))+'<p>Адреса майстерні: 6315 Watt Ave #117, North Highlands, CA 95660.</p></section>',{type:'CollectionPage'});
+ for(const c of cities){
+  const [name,intro,prepare]=cityDetails[c.slug];
+  await page('/service-areas/'+c.slug+'/',cityTitle(c),'Незалежна оцінка пошкоджень, додаткові кошториси та перевірка вартості для клієнтів із '+name+' у нашій майстерні North Highlands.',sections([['Допомога після ДТП: '+name,intro],['Що підготувати',prepare]])+'<section><h2>Відповідні послуги</h2>'+serviceLinks(c.related,true)+'<p>Страхове покриття, застосовність і результат залежать від обставин.</p></section><p>Адреса майстерні: 6315 Watt Ave #117, North Highlands, CA 95660.</p>',{parent:cityParent});
+ }
+ await page('/about-us/','Про компанію Collision Experts','Незалежна оцінка пошкоджень, перевірка вартості й кузовний ремонт у North Highlands. Компанія Collision Experts LLC зареєстрована в California BAR.',sections(aboutSections)+'<p><a href="https://search.dca.ca.gov/">Перевірити реєстрацію California BAR</a></p><p><a href="/uk/service-areas/">Зони обслуговування</a> | <a href="/uk/case-studies/">Наші кейси</a></p>',{type:'AboutPage'});
+ const caseParent=['/uk/case-studies/','Наші кейси'];
+ const caseA='/case-studies/total-loss-valuation-review/',caseB='/case-studies/hidden-damage-total-loss/',caseToyota='/'+toyotaPath+'/';
+ const cases=[['/uk'+caseToyota,'Toyota Sequoia 2016: переоцінка на $5,201.02','Вартість зросла з $25,798.98 до $31,000 через Appraisal Clause.','/Toyota%20Sequoia%20Appraisal%20Success%20Story-2.png'],['/uk'+caseA,'Переоцінка Total Loss: +$2,740','Початкова оцінка $9,047, остаточна погоджена вартість $11,787.'],['/uk'+caseB,'Приховані пошкодження: від невеликого кошторису до Total Loss','Після початкової оцінки трохи понад $1,000 розбирання виявило серйозні приховані пошкодження.']];
+ await page('/case-studies/','Кейси: оцінка автомобіля після ДТП','Приклади роботи Collision Experts зі страховими оцінками та спорами щодо вартості. Кожен випадок індивідуальний; результати не гарантують майбутніх виплат.','<section><h2>Реальні випадки</h2><div class="local-grid">'+cases.map(([p,t,d,img])=>'<a class="local-card" href="'+p+'">'+(img?'<img src="'+img+'" alt="Ілюстрація автомобіля Toyota Sequoia" loading="lazy" width="1248" height="1248">':'')+'<strong>'+esc(t)+'</strong><span>'+esc(d)+'</span><small>Читати кейс</small></a>').join('')+'</div></section>',{type:'CollectionPage',wide:true});
+ const note='<p>Результати конкретного випадку не гарантують результату в майбутньому.</p><section><h2>Пов’язані послуги</h2>'+serviceLinks(['total-loss','collision-estimates','appraisal-clause'])+'</section><p><a href="/uk/case-studies/">Усі кейси</a></p>';
+ await page(caseA,'Переоцінка Total Loss: збільшення на $2,740','Через Appraisal Clause погоджена вартість автомобіля зросла з $9,047 до $11,787.','<p>Collision Experts допомогли клієнту оскаржити початкову страхову оцінку $9,047 через Appraisal Clause. Після аналізу ринку та порівнюваних автомобілів погоджена вартість становила $11,787, на $2,740 більше.</p><section><h2>Оцінка й результат</h2><ol><li>Перевірили початкову оцінку страховика: $9,047.</li><li>Проаналізували ринкові дані та порівнювані автомобілі в межах Appraisal Clause.</li><li>Досягли погодженої оцінки $11,787.</li></ol></section>'+note,{parent:caseParent,type:'Article'});
+ await page(caseB,'Приховані пошкодження: від невеликого кошторису до Total Loss','Після початкового кошторису трохи понад $1,000 детальне розбирання виявило серйозні приховані пошкодження. Страхова визнала автомобіль Total Loss.',sections([['Початкова оцінка','Початковий страховий кошторис становив трохи понад $1,000. Кілька майстерень відмовилися прийняти авто. На прохання клієнта Collision Experts організували доставку евакуатором без оплати з боку клієнта.'],['Детальний огляд','Розбирання виявило пошкодження двигуна, трансмісії, підрамника, опори радіатора та інших прихованих зон. Ми задокументували результати фотографіями, вимірюваннями й кошторисом.'],['Результат','Страхова переглянула оцінку та визнала автомобіль повною втратою. Collision Experts організували видачу автомобіля. Остаточна сума страхового врегулювання та модель авто не розкриваються.']])+note,{parent:caseParent,type:'Article'});
+ const legal=(rows)=>'<p>Дата редакції: 13 грудня 2026 р.</p><p class="legal-note">Переклад англомовної версії для зручності читання. <a href="'+(rows===privacySections?'/privacy/':'/terms/')+'" lang="en">Оригінал англійською мовою</a>.</p>'+toc(rows,'section-',true)+sections(rows,'section-',true);
+ await page('/privacy/','Політика конфіденційності','Як Collision Experts обробляє особисті дані, відомості про автомобіль, страхові документи та запити щодо конфіденційності.',legal(privacySections)+'<p><a href="/uk/terms/">Умови використання</a> | <a href="mailto:claims@collisionexperts.us">Зв’язатися з нами</a></p><p>Сайт захищено reCAPTCHA; застосовуються <a href="https://policies.google.com/privacy">політика конфіденційності</a> та <a href="https://policies.google.com/terms">умови використання Google</a>.</p>',{contact:false});
+ await page('/terms/','Умови використання','Умови сайту Collision Experts, обмеження послуг, незалежна оцінка вартості та обов’язки клієнтів.',legal(termsSections)+'<p><a href="/uk/privacy/">Політика конфіденційності</a> | <a href="mailto:claims@collisionexperts.us">Зв’язатися з нами</a></p>',{contact:false});
+ const sitemap=await readFile('dist/sitemap.xml','utf8');
+ const existing=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname).filter(p=>p.startsWith('/uk/'));
+ const all=[...new Set([...existing,...titles.keys(),'/uk/sitemap/'])];
+ const existingTitle=new Map([['/uk/','Головна'],['/uk/resources/','Статті та посібники'],['/uk/estimate-review/','Запросити незалежну оцінку'],['/uk'+caseToyota,cases[0][1]],['/uk/sitemap/','Карта сайту'],...Array.from(serviceTitles,([slug,[t]])=>['/uk/'+slug+'/',t]),...articleTitles,...titles]);
+ const groups=new Map();
+ for(const p of all){const name=p.startsWith('/uk/vehicle-brands/')?'Марки автомобілів':p.startsWith('/uk/service-areas/')?'Зони обслуговування':p.startsWith('/uk/resources/')?'Статті та посібники':p.startsWith('/uk/case-studies/')?'Кейси':serviceTitles.has(p.split('/')[2])?'Послуги':'Про компанію та інші сторінки';if(!existingTitle.has(p))throw Error('Untranslated sitemap label '+p);if(!groups.has(name))groups.set(name,[]);groups.get(name).push([p,existingTitle.get(p)]);}
+ await page('/sitemap/','Карта сайту','Усі україномовні сторінки Collision Experts: послуги, статті, марки автомобілів, регіони обслуговування та кейси.','<div class="local-grid">'+Array.from(groups,([name,items])=>'<section><h2>'+name+'</h2>'+links(items)+'</section>').join('')+'</div><p><a href="/sitemap/">Повна карта сайту (усі мови)</a> | <a href="/sitemap.xml">XML sitemap</a></p>',{type:'CollectionPage',contact:false,wide:true});
+ const urls=[...titles.keys()].map(p=>origin+p);
+ await writeFile('dist/sitemap.xml',sitemap.replace('</urlset>',()=>urls.map(u=>'  <url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>'));
+ for(const name of ['llms.txt','llms-full.txt'])await writeFile('dist/'+name,(await readFile('dist/'+name,'utf8'))+'\n## Україномовні сторінки\n'+Array.from(titles,([p,t])=>'- ['+t+']('+origin+p+')').join('\n')+'\n');
+ return titles;
+}

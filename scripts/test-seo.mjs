@@ -175,3 +175,40 @@ for(const path of ['/ru/privacy/','/ru/terms/'])assert(ruReview.includes('href="
 const ruEstimate=await readFile('dist/ru/collision-estimates/index.html','utf8')
 assert.equal((ruEstimate.match(/id="estimate-topic-/g)||[]).length,11,'Russian collision estimate editorial incomplete')
 console.log('Validated '+translatedEditorial.length+' new Russian equivalents, '+ruPaths.length+' Russian sitemap URLs, complete guides and localized navigation.')
+
+// Ukrainian equivalents, including reciprocal English and Russian language navigation.
+for(const path of translatedEditorial){
+ const target='/uk'+path
+ assert(urls.includes(origin+target),target+' missing from XML sitemap')
+ const english=await readFile('dist'+path+'index.html','utf8')
+ const russian=await readFile('dist/ru'+path+'index.html','utf8')
+ const ukrainian=await readFile('dist'+target+'index.html','utf8')
+ assert(ukrainian.includes('<html lang="uk">'),target+' language mismatch')
+ assert(ukrainian.includes('<link rel="canonical" href="'+origin+target+'">'),target+' canonical mismatch')
+ assert.equal((ukrainian.match(/<h1[\s>]/g)||[]).length,1,target+' duplicate or missing H1')
+ for(const html of [english,russian,ukrainian])for(const [lang,href] of [['en',path],['ru','/ru'+path],['uk',target],['x-default',path]])assert(html.includes('<link rel="alternate" hreflang="'+lang+'" href="'+origin+href+'">'),target+' missing hreflang '+lang)
+ assert(english.includes('href="'+target+'"')&&russian.includes('href="'+target+'"'),path+' has no Ukrainian language link')
+ assert(ukrainian.includes('href="'+path+'"'),target+' has no English language link')
+ for(const [,href] of ukrainian.matchAll(/href="(\/uk\/[^"#?]*\/)(?:[?#][^"]*)?"/g))assert(urls.includes(origin+href),target+' broken Ukrainian link '+href)
+}
+for(const b of brandRegistry.filter(b=>b.sections)){
+ const html=await readFile('dist/uk/vehicle-brands/'+b.slug+'/index.html','utf8')
+ assert.equal((html.match(/<section id="brand-topic-/g)||[]).length,b.sections.length,b.slug+' incomplete section translation')
+ const main=html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0]||''
+ assert.equal((main.match(/<details>/g)||[]).length,b.faq.length,b.slug+' incomplete FAQ translation')
+}
+for(const [path,count] of [['privacy',20],['terms',21]]){
+ const html=await readFile('dist/uk/'+path+'/index.html','utf8')
+ assert.equal((html.match(/<section id="section-/g)||[]).length,count,path+' incomplete legal translation')
+}
+const ukDirectory=await readFile('dist/uk/sitemap/index.html','utf8')
+const ukPaths=urls.map(u=>new URL(u).pathname).filter(p=>p.startsWith('/uk/'))
+for(const path of ukPaths)assert(ukDirectory.includes('href="'+path+'"'),path+' missing from Ukrainian sitemap directory')
+assert.equal(ukPaths.length,urls.filter(u=>!/^\/(ru|uk|es)\//.test(new URL(u).pathname)).length,'Ukrainian page count differs from English inventory')
+const ukHome=await readFile('dist/uk/index.html','utf8')
+for(const path of ['/uk/vehicle-brands/','/uk/service-areas/','/uk/case-studies/','/uk/about-us/','/uk/sitemap/','/uk/privacy/','/uk/terms/'])assert(ukHome.includes('href="'+path+'"'),'Ukrainian homepage footer missing '+path)
+const ukReview=await readFile('dist/uk/estimate-review/index.html','utf8')
+for(const path of ['/uk/privacy/','/uk/terms/'])assert(ukReview.includes('href="'+path+'"'),'Ukrainian form missing '+path)
+const ukEstimate=await readFile('dist/uk/collision-estimates/index.html','utf8')
+assert.equal((ukEstimate.match(/id="estimate-topic-/g)||[]).length,11,'Ukrainian collision estimate editorial incomplete')
+console.log('Validated '+translatedEditorial.length+' new Ukrainian equivalents, '+ukPaths.length+' Ukrainian sitemap URLs, complete guides and localized navigation.')
