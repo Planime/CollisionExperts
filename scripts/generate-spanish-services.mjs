@@ -19,7 +19,7 @@ const css = `
 `
 const provider = origin => ({'@type':'Organization','@id':origin+'/#business',name:'Collision Experts LLC',url:origin+'/',telephone:'+19169997975',address:{'@type':'PostalAddress',streetAddress:'6315 Watt Ave #117',addressLocality:'North Highlands',addressRegion:'CA',postalCode:'95660',addressCountry:'US'}})
 const area = ['Sacramento','North Highlands','Citrus Heights','Antelope','Roseville','Rancho Cordova','Folsom','Rocklin','Elk Grove'].map(name=>({'@type':'Place',name:name+', CA'}))
-const homeCopy = {title:'Estimados y reparación de autos después de accidentes en Sacramento',desc:'Información en español sobre estimados independientes de daños, reparación de carrocería, pérdida total, valor del vehículo y grúa después de un choque en Sacramento.'}
+const homeCopy = {title:'Estimados y reparación de autos después de accidentes en Sacramento',desc:'Estimados de daños, reparación de carrocería, pérdida total, tasación y grúa después de un choque en Sacramento. Información en español.'}
 const faq = rows => '<section><h2>Preguntas frecuentes</h2>'+rows.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join('')+'</section>'
 const info = '<section><h2>Visítenos en North Highlands</h2><p>Atendemos solicitudes del área de Sacramento, Citrus Heights, Antelope, Roseville, Rancho Cordova y las comunidades cercanas. Confirme el alcance y la disponibilidad antes de venir.</p><p>'+address+'</p><a href="https://www.google.com/maps/search/?api=1&amp;query=6315+Watt+Ave+%23117+North+Highlands+CA+95660">Cómo llegar</a></section>'
 const card = slug => {const s=spanishServices[slug];return '<article class="es-item"><h3><a href="'+localized(slug)+'">'+esc(s.name)+'</a></h3><p>'+esc(s.desc)+'</p><a href="'+localized(slug)+'">Ver servicio</a></article>'}
@@ -37,7 +37,8 @@ export async function generateSpanishServices(origin,template) {
    continue
   }
   const s=slug?spanishServices[slug]:homeCopy
-  const title=s.title+' | Collision Experts'
+  const seoTitles={'':'Servicios de colisión en Sacramento | Collision Experts','collision-estimates':'Estimado de daños en Sacramento | Collision Experts','insurance-supplements':'Suplemento de seguro en Sacramento | Collision Experts','total-loss':'Tasación de pérdida total y ACV | Collision Experts','diminished-value':'Pérdida de valor del auto en Sacramento | Collision Experts','appraisal-clause':'Appraisal Clause en Sacramento | Collision Experts','vehicle-inspections':'Inspección de daños de auto en Sacramento | Collision Experts','collision-repair':'Reparación de carrocería en Sacramento | Collision Experts','property-damage-claims':'Daños del auto y reclamos en Sacramento | Collision Experts','truck-estimates':'Estimado de daños de camiones | Collision Experts','classic-car-appraisals':'Tasación de autos clásicos en Sacramento | Collision Experts','exotic-car-appraisals':'Tasación de autos de lujo en Sacramento | Collision Experts'}
+  const title=seoTitles[slug]
   const crumb=slug?'<nav aria-label="Ruta de navegación" class="es-crumb"><a href="/es/">Inicio</a> / '+esc(s.name)+'</nav>':''
   const hero='<div class="es-hero"><div><h1>'+esc(s.title)+'</h1><p>'+esc(s.desc)+'</p>'+cta(slug)+'</div><img src="/damage.webp" width="667" height="505" alt="Vehículo con daños de colisión" fetchpriority="high"></div><div class="es-trust"><span>Área de Sacramento</span><span>California BAR #313071</span><span>Información en español</span></div>'
   let body,schema

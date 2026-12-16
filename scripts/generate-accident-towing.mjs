@@ -11,7 +11,7 @@ const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<'
 const copy = {
  es: {
   home:'Inicio', nav:'Grúa después de un accidente', title:'Grúa después de un accidente 24/7 en Sacramento',
-  metaTitle:'Grúa por accidente 24/7 en Sacramento | Casos elegibles sin costo',
+  metaTitle:'Grúa por accidente 24/7 en Sacramento',
   description:'Asistencia de grúa 24/7 en Sacramento. Traslado sin costo a Collision Experts para casos elegibles en los que usted no tuvo la culpa. Llame al 916-999-7975.',
   offer:'Traslado sin costo para conductores elegibles que no tuvieron la culpa',
   intro:'¿Tuvo un accidente de auto? Llame a Collision Experts antes de contratar una grúa. Podemos ayudarle a coordinar el traslado a nuestras instalaciones en North Highlands para una inspección de daños, un estimado independiente o una reparación.',
