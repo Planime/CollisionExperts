@@ -69,6 +69,9 @@ const Hero = () => {
 						<Button onClick={() => handleScrollToBlock('payment')}>
 							{t("Contact us")}
 						</Button>
+                        <a className='mt-3 block w-fit font-semibold text-[#1554D1] underline' href={(lang === 'en' ? '' : '/'+lang)+'/accident-towing/'}>
+                            {lang === 'ru' ? 'Нужен эвакуатор после ДТП? 24/7' : lang === 'uk' ? 'Потрібен евакуатор після ДТП? 24/7' : 'Need accident towing? 24/7'}
+                        </a>
 						<div className='mt-3'><p className='text-sm leading-normal'>{t("We speak English, Russian and Ukrainian.")}<br /><span lang='ru'>Говорим по-русски</span> · <span lang='uk'>Розмовляємо українською</span></p></div>
 					</div>
 				</div>

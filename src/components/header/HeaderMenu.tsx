@@ -19,6 +19,7 @@ export default function HeaderMenu() {
    { label: t('Insurance Supplement Estimates'), href: prefix + '/insurance-supplements/' },
    { label: t('Diminished Value'), href: prefix + '/diminished-value/' },
    { label: t('Collision Repair'), href: prefix + '/collision-repair/' },
+   { label: label('Accident Towing', 'Эвакуатор после ДТП', 'Евакуатор після ДТП'), href: prefix + '/accident-towing/' },
    { label: t('Auto Property Damage Claim Handling'), href: prefix + '/property-damage-claims/' },
   ] },
   { key: 'valuation', label: label('Total Loss & ACV', 'Total Loss и ACV', 'Total Loss та ACV'), entries: [
