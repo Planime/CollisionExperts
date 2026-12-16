@@ -9,8 +9,8 @@ export default function FeedbackCard({ review }: FeedbackCardProps) {
  const { lang } = useTranslation()
  const [expanded, setExpanded] = useState(false)
  const long = review.description.length > 180
- const readMore = lang === 'ru' ? 'Читать далее' : lang === 'uk' ? 'Читати далі' : 'Read more'
- const readLess = lang === 'ru' ? 'Свернуть' : lang === 'uk' ? 'Згорнути' : 'Read less'
+ const readMore = lang === 'ru' ? 'Читать далее' : lang === 'uk' ? 'Читати далі' : lang === 'es' ? 'Leer más' : 'Read more'
+ const readLess = lang === 'ru' ? 'Свернуть' : lang === 'uk' ? 'Згорнути' : lang === 'es' ? 'Leer menos' : 'Read less'
  return (
   <article className='flex h-full flex-col gap-3 rounded-2xl border border-gray-100 bg-[#FAFAFA] p-5 shadow-sm'>
    <div className='flex items-center gap-3'>
@@ -28,3 +28,4 @@ export default function FeedbackCard({ review }: FeedbackCardProps) {
   </article>
  )
 }
+

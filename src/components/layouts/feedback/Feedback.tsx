@@ -89,7 +89,7 @@ const Feedback = () => {
 		<section className='bg-white py-12 md:py-16'>
 			<Container>
 				<div className='mb-6 items-center justify-between gap-4 md:mb-8 md:flex lg:mb-10'>
-					<Heading className='max-md:text-center'>{lang === "ru" ? "Отзывы клиентов" : lang === "uk" ? "Відгуки клієнтів" : "Customer Reviews"}</Heading>
+					<Heading className='max-md:text-center'>{lang === "ru" ? "Отзывы клиентов" : lang === "uk" ? "Відгуки клієнтів" : t("Customer Reviews")}</Heading>
 
 					 <a
                              href="https://maps.app.goo.gl/RAbmyLP1sFEEfxdMA"
@@ -103,7 +103,7 @@ const Feedback = () => {
                          </a>
 				</div>
 
-				{summary && <div className='mb-5 flex flex-wrap items-center justify-center gap-3 text-sm md:justify-start'><span className='font-semibold'>Google</span><strong>{summary.rating.toFixed(1)} / 5</strong><span className='text-amber-500' aria-hidden='true'>★</span><span>{summary.count} {lang === 'ru' ? 'отзывов' : lang === 'uk' ? 'відгуків' : 'reviews'}</span></div>}
+				{summary && <div className='mb-5 flex flex-wrap items-center justify-center gap-3 text-sm md:justify-start'><span className='font-semibold'>Google</span><strong>{summary.rating.toFixed(1)} / 5</strong><span className='text-amber-500' aria-hidden='true'>★</span><span>{summary.count} {lang === 'ru' ? 'отзывов' : lang === 'uk' ? 'відгуків' : t('reviews')}</span></div>}
 				<Swiper
 					modules={[Pagination]}
 					spaceBetween={16}
@@ -135,3 +135,4 @@ const Feedback = () => {
 }
 
 export default Feedback
+

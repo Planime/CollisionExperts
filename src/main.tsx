@@ -29,9 +29,10 @@ const app = (
 	</StrictMode>
 )
 
-const isHome = /^\/(?:ru\/?|uk\/?)?$/.test(window.location.pathname)
+const isHome = /^\/(?:ru\/?|uk\/?|es\/?)?$/.test(window.location.pathname)
 if (isHome && root.hasChildNodes()) {
  hydrateRoot(root, app)
 } else {
  createRoot(root).render(app)
 }
+

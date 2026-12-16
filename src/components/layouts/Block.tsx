@@ -1,4 +1,5 @@
 // Improved Block.tsx with smoother opacity/scale easing
+import { useTranslation } from '@hooks/useTranslation'
 import Container from '@components/container/Container'
 import { type FC, useEffect, useRef } from 'react'
 
@@ -20,6 +21,7 @@ const Block: FC<BlockProps> = ({
 	subtitle,
 	id
 }) => {
+	const {t}=useTranslation()
 	const sectionRef = useRef<HTMLDivElement | null>(null)
 	const containerRef = useRef<HTMLDivElement | null>(null)
 
@@ -124,7 +126,7 @@ const Block: FC<BlockProps> = ({
 									ref={serviceTextRef}
 									className='text-sm leading-normal text-gray-600 uppercase md:text-base'
 								>
-									our service
+									{t("our service")}
 								</div>
 								<h2
 									ref={titleRef}
@@ -178,3 +180,4 @@ const Block: FC<BlockProps> = ({
 }
 
 export default Block
+

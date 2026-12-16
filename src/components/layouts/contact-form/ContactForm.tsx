@@ -84,7 +84,7 @@ const ContactForm = () => {
 					from_name: data.name,
 					from_email: data.email,
 					phone: data.phone,
-					message: data.message + '\n\nWebsite terms accepted; privacy policy acknowledged. Revision: 2026-12-13. Client timestamp: ' + new Date().toISOString(),
+					message: (lang==='es'?'Website language: es-US\n':'') + data.message + '\n\nWebsite terms accepted; privacy policy acknowledged. Revision: 2026-12-13. Client timestamp: ' + new Date().toISOString(),
 					'g-recaptcha-response': recaptchaValue
 					// attachments: JSON.stringify(attachments) // <— ENABLE WHEN PAID PLAN
 				},
@@ -96,7 +96,7 @@ const ContactForm = () => {
 
 		onSuccess: () => {
  const analytics = window as Window & { dataLayer?: Record<string, unknown>[] }
- ;(analytics.dataLayer ??= []).push({ event: 'generate_lead', lead_method: 'contact_form' })
+ ;(analytics.dataLayer ??= []).push({ event: 'generate_lead', lead_method: 'contact_form', language:lang==='es'?'es-US':lang })
 			toast.success(t('Message sent successfully!'))
 
 			reset(
@@ -216,15 +216,15 @@ const ContactForm = () => {
 									})}
 								/>
 								<label htmlFor="privacyPolicy" className="text-sm">
-									{lang === 'ru' ? 'Я ознакомился с' : lang === 'uk' ? 'Я ознайомився з' : 'I acknowledge the'}{' '}
+									{lang === 'ru' ? 'Я ознакомился с' : lang === 'uk' ? 'Я ознайомився з' : t('I acknowledge the')}{' '}
 									<a
 										href="/privacy"
 										className="underline"
 										target="_blank"
 										rel="noopener noreferrer"
 									>
-										{t("Privacy Policy")}
-									</a>{' '}{lang === 'ru' ? 'и принимаю' : lang === 'uk' ? 'і приймаю' : 'and agree to the'}{' '}<a href="/terms/" className="underline" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>
+										{t(lang==='es'?'Privacy Policy (English)':'Privacy Policy')}
+									</a>{' '}{lang === 'ru' ? 'и принимаю' : lang === 'uk' ? 'і приймаю' : t('and agree to the')}{' '}<a href="/terms/" className="underline" target="_blank" rel="noopener noreferrer">{t('Terms & Conditions')}</a>
 								</label>
 							</div>
 						</div>
@@ -234,6 +234,7 @@ const ContactForm = () => {
 								ref={recaptchaRef}
 								size={isMobile ? 'compact' : 'normal'}
 								sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
+                                hl={lang==='es'?'es':lang}
 								onChange={value => setRecaptchaValue(value)}
 								onExpired={() => setRecaptchaValue(null)}
 								onErrored={() => setRecaptchaValue(null)}
@@ -255,3 +256,4 @@ const ContactForm = () => {
 }
 
 export default ContactForm
+

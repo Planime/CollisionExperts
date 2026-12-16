@@ -8,7 +8,7 @@ const Contacts = () => {
 		<section>
 			<Container>
 				<Heading>{t("Contacts")}</Heading>
-				<div className='mt-4'><p className='text-sm leading-normal'>{t("We speak English, Russian and Ukrainian.")}<br /><span lang='ru'>Говорим по-русски</span> · <span lang='uk'>Розмовляємо українською</span></p></div>
+				<div className='mt-4'><p className='text-sm leading-normal'>{t("We speak English, Russian and Ukrainian.")}{lang!=='es'&&<><br /><span lang='ru'>Говорим по-русски</span> · <span lang='uk'>Розмовляємо українською</span></>}</p></div>
 
 				<div className='mt-6 mb-8 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-8 md:mb-11 md:gap-y-10 lg:mt-10 lg:mb-14 lg:grid-cols-3 lg:gap-y-12'>
 
@@ -78,7 +78,7 @@ const Contacts = () => {
 						<div className='flex items-center gap-3'>
 							<a
 								href={lang === 'en' ? 'https://www.instagram.com/collisionexperts.claims/' : 'https://www.instagram.com/collision_experts_/'}
-								aria-label='Collision Experts on Instagram'
+								aria-label={t('Collision Experts on Instagram')}
 								target='_blank'
 								rel='noopener noreferrer'
 								className='hover:text-accent hover:border-accent flex aspect-square w-11 shrink-0 items-center justify-center rounded-full border border-[#EAEAEA] transition duration-200'
@@ -99,7 +99,7 @@ const Contacts = () => {
 
 							<a
 								href={lang === 'en' ? 'https://www.facebook.com/profile.php?id=61577860139495' : 'https://www.facebook.com/people/Collision-Experts/61577860139495/'}
-								aria-label='Collision Experts on Facebook'
+								aria-label={t('Collision Experts on Facebook')}
 								target='_blank'
 								rel='noopener noreferrer'
 								className='hover:text-accent hover:border-accent flex aspect-square w-11 shrink-0 items-center justify-center rounded-full border border-[#EAEAEA] transition duration-200'
@@ -142,7 +142,7 @@ const Contacts = () => {
 				{/* MAP */}
 				<div className='h-[358px] w-full overflow-hidden rounded-3xl md:h-[428px] md:rounded-[36px]'>
 					<iframe
-						title={lang === "ru" ? "Карта расположения Collision Experts" : lang === "uk" ? "Карта розташування Collision Experts" : "Map of Collision Experts location"}
+						title={lang === "ru" ? "Карта расположения Collision Experts" : lang === "uk" ? "Карта розташування Collision Experts" : t("Map of Collision Experts location")}
 						className='h-full w-full rounded-xl'
 						src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3114.5824184315484!2d-121.3841336!3d38.6814639!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x809ad9634cb06aff%3A0xdd2466a2ab8b21bd!2sCollision%20Experts!5e0!3m2!1sen!2sus&hl=en'
 						allowFullScreen
@@ -156,3 +156,4 @@ const Contacts = () => {
 }
 
 export default Contacts
+

@@ -11,6 +11,7 @@ export function AppRoutes() {
 				<Route path="/" element={<Home />} />
 <Route path="/ru/" element={<Home />} />
 <Route path="/uk/" element={<Home />} />
+<Route path="/es/" element={<Home />} />
 				<Route path="/privacy" element={<Suspense fallback={<p role="status">Loading privacy policy...</p>}><Header /><Privacy /><Footer /></Suspense>} />
 			</Routes>
 	)

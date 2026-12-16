@@ -19,7 +19,6 @@ const css = `
 `
 const provider = origin => ({'@type':'Organization','@id':origin+'/#business',name:'Collision Experts LLC',url:origin+'/',telephone:'+19169997975',address:{'@type':'PostalAddress',streetAddress:'6315 Watt Ave #117',addressLocality:'North Highlands',addressRegion:'CA',postalCode:'95660',addressCountry:'US'}})
 const area = ['Sacramento','North Highlands','Citrus Heights','Antelope','Roseville','Rancho Cordova','Folsom','Rocklin','Elk Grove'].map(name=>({'@type':'Place',name:name+', CA'}))
-const homeCopy = {title:'Estimados y reparación de autos después de accidentes en Sacramento',desc:'Estimados de daños, reparación de carrocería, pérdida total, tasación y grúa después de un choque en Sacramento. Información en español.'}
 const faq = rows => '<section><h2>Preguntas frecuentes</h2>'+rows.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join('')+'</section>'
 const info = '<section><h2>Visítenos en North Highlands</h2><p>Atendemos solicitudes del área de Sacramento, Citrus Heights, Antelope, Roseville, Rancho Cordova y las comunidades cercanas. Confirme el alcance y la disponibilidad antes de venir.</p><p>'+address+'</p><a href="https://www.google.com/maps/search/?api=1&amp;query=6315+Watt+Ave+%23117+North+Highlands+CA+95660">Cómo llegar</a></section>'
 const card = slug => {const s=spanishServices[slug];return '<article class="es-item"><h3><a href="'+localized(slug)+'">'+esc(s.name)+'</a></h3><p>'+esc(s.desc)+'</p><a href="'+localized(slug)+'">Ver servicio</a></article>'}
@@ -27,7 +26,7 @@ const card = slug => {const s=spanishServices[slug];return '<article class="es-i
 export async function generateSpanishServices(origin,template) {
  const gtm=Array.from(template.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g),m=>m[0]).find(tag=>tag.includes('googletagmanager.com/gtm.js'))||''
  const paths=['',...Object.keys(spanishServices)]
- for(const slug of paths){
+ for(const slug of paths.filter(Boolean)){
   const path=localized(slug),url=origin+path
   if(slug==='accident-towing'){
    const file='dist'+path+'index.html'
@@ -36,20 +35,14 @@ export async function generateSpanishServices(origin,template) {
    await writeFile(file,html.replace(/<header>[\s\S]*?<\/header>/,()=>header(slug)).replace(/<footer>[\s\S]*?<\/footer>/,()=>footer(slug)).replace('</head>',()=>'<meta property="og:locale" content="es_US"><style>'+css+'</style></head>'))
    continue
   }
-  const s=slug?spanishServices[slug]:homeCopy
+  const s=spanishServices[slug]
   const seoTitles={'':'Servicios de colisión en Sacramento | Collision Experts','collision-estimates':'Estimado de daños en Sacramento | Collision Experts','insurance-supplements':'Suplemento de seguro en Sacramento | Collision Experts','total-loss':'Tasación de pérdida total y ACV | Collision Experts','diminished-value':'Pérdida de valor del auto en Sacramento | Collision Experts','appraisal-clause':'Appraisal Clause en Sacramento | Collision Experts','vehicle-inspections':'Inspección de daños de auto en Sacramento | Collision Experts','collision-repair':'Reparación de carrocería en Sacramento | Collision Experts','property-damage-claims':'Daños del auto y reclamos en Sacramento | Collision Experts','truck-estimates':'Estimado de daños de camiones | Collision Experts','classic-car-appraisals':'Tasación de autos clásicos en Sacramento | Collision Experts','exotic-car-appraisals':'Tasación de autos de lujo en Sacramento | Collision Experts'}
   const title=seoTitles[slug]
   const crumb=slug?'<nav aria-label="Ruta de navegación" class="es-crumb"><a href="/es/">Inicio</a> / '+esc(s.name)+'</nav>':''
   const hero='<div class="es-hero"><div><h1>'+esc(s.title)+'</h1><p>'+esc(s.desc)+'</p>'+cta(slug)+'</div><img src="/damage.webp" width="667" height="505" alt="Vehículo con daños de colisión" fetchpriority="high"></div><div class="es-trust"><span>Área de Sacramento</span><span>California BAR #313071</span><span>Información en español</span></div>'
-  let body,schema
-  if(!slug){
-   body='<section class="es-tow" id="accident-towing-heading"><h2>¿Necesita una grúa después de un accidente?</h2><p>'+esc(spanishServices['accident-towing'].desc)+'</p><a class="es-button es-primary" href="/es/accident-towing/">Ver asistencia de grúa 24/7</a></section><section><h2>Nuestros servicios</h2><div class="es-grid">'+Object.keys(spanishServices).map(card).join('')+'</div></section>'+faq([['¿Puedo solicitar una evaluación sin reparar el vehículo?','Sí. La evaluación y la autorización del trabajo son servicios separados.'],['¿Qué documentos necesito?','El VIN, fotos, número de reclamo y los estimados o informes existentes ayudan con la revisión.'],['¿Garantizan que el seguro pague más?','No. Documentamos la evidencia técnica; los resultados dependen de las circunstancias del reclamo.']])
-   schema={'@type':'WebPage','@id':url+'#page',name:s.title,description:s.desc,url,inLanguage:'es-US',publisher:provider(origin),mainEntity:{'@type':'ItemList',itemListElement:Object.keys(spanishServices).map((key,i)=>({'@type':'ListItem',position:i+1,url:origin+localized(key),name:spanishServices[key].name}))}}
-  }else{
-   const related=['collision-estimates','insurance-supplements','total-loss','vehicle-inspections','collision-repair','accident-towing'].filter(key=>key!==slug).slice(0,4)
-   body=s.sections.map(([heading,paragraph])=>'<section><h2>'+esc(heading)+'</h2><p>'+esc(paragraph)+'</p></section>').join('')+faq(s.faq)+'<section><h2>Otros servicios</h2><div class="es-grid">'+related.map(card).join('')+'</div></section>'
-   schema={'@type':'Service','@id':url+'#service',name:s.title,description:s.desc,url,inLanguage:'es-US',provider:provider(origin),areaServed:area}
-  }
+  const related=['collision-estimates','insurance-supplements','total-loss','vehicle-inspections','collision-repair','accident-towing'].filter(key=>key!==slug).slice(0,4)
+  const body=s.sections.map(([heading,paragraph])=>'<section><h2>'+esc(heading)+'</h2><p>'+esc(paragraph)+'</p></section>').join('')+faq(s.faq)+'<section><h2>Otros servicios</h2><div class="es-grid">'+related.map(card).join('')+'</div></section>'
+  const schema={'@type':'Service','@id':url+'#service',name:s.title,description:s.desc,url,inLanguage:'es-US',provider:provider(origin),areaServed:area}
   const graph={'@context':'https://schema.org','@graph':[schema,...(slug?[{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Inicio',item:origin+'/es/'},{'@type':'ListItem',position:2,name:s.name,item:url}]}]:[])]}
   const html='<!doctype html><html lang="es-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(s.desc)+'"><link rel="canonical" href="'+url+'">'+alternateTags(origin,slug)+'<meta property="og:locale" content="es_US"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(s.desc)+'"><meta property="og:url" content="'+url+'"><meta property="og:image" content="'+origin+'/damage.webp"><link rel="icon" href="/ce-logo.svg"><script type="application/ld+json">'+JSON.stringify(graph).replace(/</g,'\\u003c')+'</script><style>body{margin:0;background:#f5f7fa;font-family:system-ui,sans-serif}'+css+'</style>'+gtm+'</head><body>'+header(slug)+'<main class="es-main">'+crumb+hero+body+info+'<section><h2>Solicite una revisión de su vehículo</h2><p>Cuéntenos qué ocurrió y comparta los documentos disponibles. Confirmaremos el alcance y los honorarios antes de autorizar el servicio.</p>'+cta(slug)+'</section></main>'+footer(slug)+'</body></html>'
   await mkdir('dist'+path,{recursive:true});await writeFile('dist'+path+'index.html',html)

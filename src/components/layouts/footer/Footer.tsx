@@ -9,8 +9,8 @@ const Footer = () => {
  const prefix = lang === 'en' ? '' : '/' + lang
  const groups = [
  {title: t('Services'), links: [['Collision Damage Estimates','collision-estimates'],['Insurance Supplement Estimates','insurance-supplements'],['Total Loss Valuations','total-loss'],['Diminished Value','diminished-value'],['Appraisal Clause','appraisal-clause'],['Post-Accident Inspections','vehicle-inspections'],['Collision Repair','collision-repair'],['Commercial Truck Estimates','truck-estimates']].map(([name,slug])=>({name:t(name),href:prefix+'/'+slug+'/'}))},
- {title: lang === 'ru' ? 'Полезное' : lang === 'uk' ? 'Корисне' : 'Resources', links: [{name:t('Vehicle insurance claim guides'),href:'/resources/'},{name:t('View our case studies'),href:'/case-studies/'},{name:t('Explore vehicle brands'),href:'/vehicle-brands/'},{name:t('Service areas'),href:'/service-areas/'},{name:t('FAQ'),href:prefix+'/#faq'},{name:lang==='ru'?'Карта сайта':lang==='uk'?'Карта сайту':'Sitemap',href:'/sitemap/'}]},
- {title: lang === 'ru' ? 'Компания' : lang === 'uk' ? 'Компанія' : 'Company', links: [{name:t('About Collision Experts'),href:'/about-us/'},{name:t('Customer reviews'),href:prefix+'/#feedback'},{name:t('Contact Us'),href:prefix+'/#payment'},{name:t('Privacy Policy'),href:'/privacy'},{name:'Terms & Conditions',href:'/terms/'},{name:'Google Maps',href:'https://www.google.com/maps/search/?api=1&query=6315+Watt+Ave+%23117+North+Highlands+CA+95660'}]}
+ {title: lang === 'ru' ? 'Полезное' : lang === 'uk' ? 'Корисне' : t('Resources'), links: [{name:t('Vehicle insurance claim guides'),href:'/resources/'},{name:t('View our case studies'),href:'/case-studies/'},{name:t('Explore vehicle brands'),href:'/vehicle-brands/'},{name:t('Service areas'),href:'/service-areas/'},{name:t('FAQ'),href:prefix+'/#faq'},{name:lang==='ru'?'Карта сайта':lang==='uk'?'Карта сайту':'Sitemap',href:'/sitemap/'}]},
+ {title: lang === 'ru' ? 'Компания' : lang === 'uk' ? 'Компанія' : t('Company'), links: [{name:t('About Collision Experts'),href:'/about-us/'},{name:t('Customer reviews'),href:prefix+'/#feedback'},{name:t('Contact Us'),href:prefix+'/#payment'},{name:t(lang==='es'?'Privacy Policy (English)':'Privacy Policy'),href:'/privacy'},{name:t('Terms & Conditions'),href:'/terms/'},{name:'Google Maps',href:'https://www.google.com/maps/search/?api=1&query=6315+Watt+Ave+%23117+North+Highlands+CA+95660'}]}
  ]
  return (
 		<footer className='bg-[#0D1113]'>
@@ -19,7 +19,7 @@ const Footer = () => {
 					<div className='flex flex-col gap-8 border-b border-white/5 pb-8 md:gap-11 md:border-none md:pb-0 lg:gap-14'>
 						<div className='text-center md:text-start'>
 							<Logo />
-							<div className='mt-4 text-white/80'><p className='text-sm leading-normal'>{t("We speak English, Russian and Ukrainian.")}<br /><span lang='ru'>Говорим по-русски</span> · <span lang='uk'>Розмовляємо українською</span></p></div>
+							<div className='mt-4 text-white/80'><p className='text-sm leading-normal'>{t("We speak English, Russian and Ukrainian.")}{lang!=='es'&&<><br /><span lang='ru'>Говорим по-русски</span> · <span lang='uk'>Розмовляємо українською</span></>}</p></div>
 						</div>
 
 						<div className='flex gap-8 md:flex-col'>
@@ -30,7 +30,7 @@ const Footer = () => {
 							<div className='ml-auto flex items-center gap-3 md:ml-0'>
 								<a
 									href={lang === 'en' ? 'https://www.instagram.com/collisionexperts.claims/' : 'https://www.instagram.com/collision_experts_/'}
-								aria-label='Collision Experts on Instagram'
+								aria-label={t('Collision Experts on Instagram')}
 									target='_blank'
 									rel='noopener noreferrer'
 								>
@@ -39,7 +39,7 @@ const Footer = () => {
 
 								<a
 									href={lang === 'en' ? 'https://www.facebook.com/profile.php?id=61577860139495' : 'https://www.facebook.com/people/Collision-Experts/61577860139495/'}
-								aria-label='Collision Experts on Facebook'
+								aria-label={t('Collision Experts on Facebook')}
 									target='_blank'
 									rel='noopener noreferrer'
 								>
@@ -55,8 +55,8 @@ const Footer = () => {
 
 			<Container><div className='border-t border-white/10 py-4 text-sm text-white/80'><p className='mb-2 font-semibold'>{t('Service areas')}</p><div className='flex flex-wrap gap-x-4 gap-y-2'>{cities.map(city=><a key={city.slug} href={'/service-areas/'+city.slug+'/'} className='hover:underline'>{city.name}</a>)}</div><p className='mt-3'>6315 Watt Ave #117, North Highlands, CA 95660</p></div></Container>
 <Container><div className='border-t border-white/10 py-4 text-sm leading-normal text-white/80'>
-  <p>Collision Experts LLC | {lang === 'ru' ? 'Регистрация BAR (Automotive Repair Dealer)' : lang === 'uk' ? 'Реєстрація BAR (Automotive Repair Dealer)' : 'California BAR Automotive Repair Dealer registration'} #313071</p>
-  <p><a href='tel:+19169997975'>916-999-7975</a> | <a className='underline' href='https://search.dca.ca.gov/' target='_blank' rel='noopener noreferrer'>{lang === 'ru' ? 'Проверить регистрацию в реестре DCA' : lang === 'uk' ? 'Перевірити реєстрацію в реєстрі DCA' : 'Verify registration in the California DCA registry'}</a></p>
+  <p>Collision Experts LLC | {lang === 'ru' ? 'Регистрация BAR (Automotive Repair Dealer)' : lang === 'uk' ? 'Реєстрація BAR (Automotive Repair Dealer)' : t('California BAR Automotive Repair Dealer registration')} #313071</p>
+  <p><a href='tel:+19169997975'>916-999-7975</a> | <a className='underline' href='https://search.dca.ca.gov/' target='_blank' rel='noopener noreferrer'>{lang === 'ru' ? 'Проверить регистрацию в реестре DCA' : lang === 'uk' ? 'Перевірити реєстрацію в реєстрі DCA' : t('Verify registration in the California DCA registry')}</a></p>
 </div></Container>
 <div className='bg-[#222223]'>
 				<Container>
@@ -75,3 +75,4 @@ const Footer = () => {
 }
 
 export default Footer
+
