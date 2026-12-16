@@ -33,10 +33,11 @@ const Header = () => {
 							</svg>
 							<span aria-hidden="true" className="mx-1 text-xs font-semibold">{lang === 'uk' ? 'UA' : lang.toUpperCase()}</span>
 							<FiChevronDown aria-hidden="true" className="h-3 w-3" />
-							<select aria-label={lang === 'ru' ? 'Язык' : lang === 'uk' ? 'Мова' : 'Language'} value={lang} onChange={event => navigate(event.target.value === 'en' ? '/' : '/' + event.target.value + '/')} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">
+							<select aria-label={lang === 'ru' ? 'Язык' : lang === 'uk' ? 'Мова' : 'Language'} value={lang} onChange={event => { if (event.target.value === 'es') window.location.assign('/es/'); else navigate(event.target.value === 'en' ? '/' : '/' + event.target.value + '/') }} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">
 								<option value="en">🇺🇸 English</option>
 								<option value="ru">🇷🇺 Русский</option>
 								<option value="uk">🇺🇦 Українська</option>
+								<option value="es">🇺🇸 Español (US)</option>
 							</select>
 						</div>
 						
