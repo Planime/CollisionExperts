@@ -1,3 +1,4 @@
+import { useTranslation } from '@hooks/useTranslation'
 import React, { useEffect, useRef, useState } from 'react'
 
 import type { BeforeAfterSliderProps } from './before-after-slider.types'
@@ -6,6 +7,7 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 	before,
 	after
 }) => {
+	const {t}=useTranslation()
 	const containerRef = useRef<HTMLDivElement>(null)
 	const [position, setPosition] = useState(50)
 	const isDragging = useRef(false)
@@ -57,7 +59,7 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 			ref={containerRef}
 			role='slider'
 			tabIndex={0}
-			aria-label='Compare vehicle before and after disassembly'
+			aria-label={t('Compare vehicle before and after disassembly')}
 			aria-valuemin={0}
 			aria-valuemax={100}
 			aria-valuenow={Math.round(position)}
@@ -75,7 +77,7 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 				src={after}
 				loading='lazy'
 				decoding='async'
-				alt='Illustrative vehicle after disassembly'
+				alt={t('Illustrative vehicle after disassembly')}
 				className='absolute inset-0 h-full w-full object-cover'
 				draggable={false}
 			/>
@@ -91,7 +93,7 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 					src={before}
 				loading='lazy'
 				decoding='async'
-					alt='Illustrative vehicle before disassembly'
+					alt={t('Illustrative vehicle before disassembly')}
 					className='absolute inset-0 h-full w-full object-cover'
 					draggable={false}
 				/>
@@ -139,3 +141,4 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 }
 
 export default BeforeAfterSlider
+

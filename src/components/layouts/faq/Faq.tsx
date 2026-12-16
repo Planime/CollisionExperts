@@ -4,10 +4,11 @@ import Container from '@components/container/Container'
 import Heading from '@components/heading/Heading'
 import guidance from '../../../content/claim-guidance.json'
 import locales from '../../../content/locales.json'
+import spanishHome from '../../../content/spanish-home.json'
 
 const Faq = () => {
  const { t, lang } = useTranslation()
- const locale = locales.find(item => item.lang === lang)
+ const locale = lang === 'es' ? spanishHome : locales.find(item => item.lang === lang)
  const items = [
   ...faq.map(item => ({q:t(item.title), a:t(item.description)})),
   ...guidance.faq.filter((_,i)=>!locale || [3,4].includes(i)).map(item=>({q:t(item.q),a:t(item.a)})),
@@ -26,3 +27,4 @@ const Faq = () => {
  )
 }
 export default Faq
+

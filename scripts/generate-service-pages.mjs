@@ -223,7 +223,7 @@ for(const page of cityPages){
 
 const locales=JSON.parse(await readFile('src/content/locales.json','utf8'))
 for(const l of locales) l.services.push({slug:'property-damage-claims',body:l.lang==='ru'?'Помогаем документировать повреждения автомобиля, проверять сметы и собирать материалы для страховой после ДТП.':'Допомагаємо документувати пошкодження автомобіля, перевіряти кошториси та збирати матеріали для страхової після ДТП.'})
-const alternates=[['en','/'],['ru','/ru/'],['uk','/uk/'],['x-default','/']].map(([lang,path])=>'<link rel="alternate" hreflang="'+lang+'" href="'+origin+path+'">').join('')
+const alternates=[['en','/'],['ru','/ru/'],['uk','/uk/'],['es-US','/es/'],['x-default','/']].map(([lang,path])=>'<link rel="alternate" hreflang="'+lang+'" href="'+origin+path+'">').join('')
 const languageNav='<nav aria-label="Languages"><a href="/" lang="en" hreflang="en">English</a> | <a href="/ru/" lang="ru" hreflang="ru">Русский</a> | <a href="/uk/" lang="uk" hreflang="uk">Українська</a></nav>'
 for(const l of locales){
  const url=origin+'/'+l.lang+'/'
@@ -233,7 +233,7 @@ for(const l of locales){
   html=html.replace(new RegExp('<meta\\s+(?:name|property)="'+key+'"\\s+content="[^"]*"\\s*/?>'),()=>'<meta '+((key==='description'||key.startsWith('twitter:'))?'name':'property')+'="'+key+'" content="'+esc(value)+'">')
  }
  const schema={'@context':'https://schema.org','@type':'WebPage','@id':url+'#page',url,name:l.title,description:l.description,inLanguage:l.lang,publisher:{'@id':origin+'/#business'}}
- html=html.replace(/<link rel="canonical"[^>]*>/,()=>'<link rel="canonical" href="'+url+'">'+alternates).replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(tag,raw)=>JSON.parse(raw)['@graph']?.some(item=>item['@type']==='AboutPage')?'<script type="application/ld+json">'+json(schema)+'</script>':tag).replace(/<meta\s+property="og:locale"[^>]*>/g,'').replace('</head>',()=>'<meta property="og:locale" content="'+(l.lang==='ru'?'ru_RU':'uk_UA')+'"></head>')
+ html=html.replace(/<link rel="canonical"[^>]*>/,()=>'<link rel="canonical" href="'+url+'">'+alternates).replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(tag,raw)=>JSON.parse(raw)['@graph']?.some(item=>item['@type']==='AboutPage')?'<script type="application/ld+json">'+json(schema)+'</script>':tag).replace(/<meta\s+property="og:locale"[^>]*>/g,'').replace('</head>',()=>'<meta property="og:locale" content="'+(l.lang==='ru'?'ru_RU':l.lang==='es'?'es_US':'uk_UA')+'"></head>')
  const body='<header><a href="/"><img src="/ce-logo.svg" alt="Collision Experts"></a>'+languageNav+'<a href="tel:+19169997975">916-999-7975</a></header><main><h1>'+esc(l.title)+'</h1><p>'+esc(l.description)+'</p><a class="cta" href="tel:+19169997975">'+esc(l.call)+'</a><a class="cta" href="mailto:claims@collisionexperts.us">'+esc(l.email)+'</a><section><h2>'+esc(l.servicesHeading)+'</h2><ul>'+l.services.map(s=>'<li>'+esc(s.body)+' <a lang="en" hreflang="en" href="/'+s.slug+'/">EN</a></li>').join('')+'</ul></section><section><h2>'+esc(l.faqHeading)+'</h2>'+l.faq.map(([q,a])=>'<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>').join('')+'</section><section><h2>'+esc(l.contact)+'</h2><p>'+esc(l.note)+'</p><address>6315 Watt Ave #117, North Highlands, CA 95660</address><p><a href="tel:+19169997975">916-999-7975</a> | <a href="mailto:claims@collisionexperts.us">claims@collisionexperts.us</a></p></section></main><footer>'+languageNav+' | <a href="/privacy/" hreflang="en">'+esc(l.privacy)+'</a><p>Collision Experts LLC | California BAR Automotive Repair Dealer registration #313071 | <a href="tel:+19169997975">916-999-7975</a> | <a href="https://search.dca.ca.gov/">Verify registration in the California DCA registry</a></p></footer>'
  html=html.replace(aboutBody,()=>body)
  if(!html.includes(body)||!html.includes('href="'+url+'"')||!html.includes('<html lang="'+l.lang+'">')||!html.includes(alternates))throw new Error('Incomplete locale: '+l.lang)
@@ -254,23 +254,27 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  if (!template.includes(root)) throw new Error('Missing React root in built HTML')
  const homepage = template.replace(root,()=>'<div id="root">'+home+'</div>').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'')
  await writeFile('dist/index.html',homepage.replace('</head>',()=>alternates+'</head>'))
- for (const l of locales) {
+ const spanishHome=JSON.parse(await readFile('src/content/spanish-home.json','utf8'))
+ const spanishDictionary=JSON.parse(await readFile('src/content/ui-translations.es.json','utf8'))
+ await mkdir('dist/es',{recursive:true})
+ for (const l of [...locales,spanishHome]) {
   const path = '/'+l.lang+'/'
+  const localeCode=l.lang==='es'?'es-US':l.lang
   const localized = renderHome(path)
-  let page = template.replace(root,()=>'<div id="root">'+localized+'</div>').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'').replace('<html lang="en">','<html lang="'+l.lang+'">').replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(l.title)+' | Collision Experts</title>').replace(/<link rel="canonical"[^>]*>/,()=>'<link rel="canonical" href="'+origin+path+'">'+alternates)
+  let page = template.replace(root,()=>'<div id="root">'+localized+'</div>').replace(/<noscript>\s*<h1>[\s\S]*?<\/noscript>/g,'').replace('<html lang="en">','<html lang="'+localeCode+'">').replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(l.title)+' | Collision Experts</title>').replace(/<link rel="canonical"[^>]*>/,()=>'<link rel="canonical" href="'+origin+path+'">'+alternates)
   page = page.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,()=>'<meta name="description" content="'+esc(l.description)+'">')
   for (const [key,value] of [['og:title',l.title+' | Collision Experts'],['og:description',l.description],['og:url',origin+path],['og:locale',l.lang==='ru'?'ru_RU':'uk_UA'],['twitter:title',l.title+' | Collision Experts'],['twitter:description',l.description]]) {
    page=page.replace(new RegExp('<meta\\s+(?:name|property)="'+key+'"\\s+content="[^"]*"\\s*/?>'),()=>'<meta '+(key.startsWith('twitter:')?'name':'property')+'="'+key+'" content="'+esc(value)+'">')
   }
   const dictionary=JSON.parse(await readFile('src/content/ui-translations.json','utf8'))
-  const translate=value=>dictionary[value.replace(/\s+/g,' ').trim()]?.[l.lang]
+  const translate=value=>l.lang==='es'?spanishDictionary[value.replace(/\s+/g,' ').trim()]:dictionary[value.replace(/\s+/g,' ').trim()]?.[l.lang]
   page=page.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(tag,raw)=>{
    const data=JSON.parse(raw)
    if(!data['@graph'])return tag
    data['@graph']=data['@graph'].filter(item=>item['@type']!=='FAQPage')
-   data['@graph'].push({'@type':'WebPage','@id':origin+path+'#page',url:origin+path,name:l.title,description:l.description,inLanguage:l.lang,isPartOf:{'@id':origin+'/#website'},publisher:{'@id':origin+'/#business'}})
+   data['@graph'].push({'@type':'WebPage','@id':origin+path+'#page',url:origin+path,name:l.title,description:l.description,inLanguage:localeCode,isPartOf:{'@id':origin+'/#website'},publisher:{'@id':origin+'/#business'}})
    const questions=[...guidance.faq.filter((_,i)=>[3,4].includes(i)).map(item=>({q:translate(item.q),a:translate(item.a)})).filter(item=>item.q&&item.a),...l.faq.filter((_,i)=>![7,8,11].includes(i)).map(([q,a])=>({q,a}))]
-   if(questions.length)data['@graph'].push({'@type':'FAQPage','@id':origin+path+'#faq',inLanguage:l.lang,mainEntity:questions.map(item=>({'@type':'Question',name:item.q,acceptedAnswer:{'@type':'Answer',text:item.a}}))})
+   if(questions.length)data['@graph'].push({'@type':'FAQPage','@id':origin+path+'#faq',inLanguage:localeCode,mainEntity:questions.map(item=>({'@type':'Question',name:item.q,acceptedAnswer:{'@type':'Answer',text:item.a}}))})
    return '<script type="application/ld+json">'+json(data)+'</script>'
   })
   if (!localized.includes(l.heroHeading) || !l.faq.filter((_,i)=>![7,8,11].includes(i)).every(([q])=>localized.includes(esc(q)) || localized.includes(q))) throw new Error('Missing localized SEO content: '+l.lang)

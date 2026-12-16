@@ -79,3 +79,13 @@ for(const slug of spanishSlugs.filter(s=>s&&s!=='estimate-review'))assert(spanis
 assert(spanishForm.includes('Enviar solicitud')&&spanishForm.includes('Términos y condiciones (en inglés)'))
 assert(!urls.some(url=>url.startsWith(origin+'/es/resources/')))
 console.log('Validated '+spanishSlugs.length+' US Spanish pages, reciprocal language links and localized form.')
+
+// Spanish home must be the same hydrated React home as other locales,
+// not the standalone detail-page design.
+const spanishHomepage=await readFile('dist/es/index.html','utf8')
+for(const marker of ['id="root"','id="hero"','/hero-bg.webp','id="service"','id="feedback"','id="payment"','id="faq"','id="contact"','id="spanish-services-heading"','id="accident-towing-heading"','value="es" selected=""','Estimados independientes de daños de auto en Sacramento','Cómo funciona','Preguntas frecuentes','Grúa por accidente 24/7 en Sacramento']){
+ assert(spanishHomepage.includes(marker),'Spanish homepage missing shared layout or content: '+marker)
+}
+assert(!spanishHomepage.includes('class="es-hero"'),'Spanish homepage still uses old standalone layout')
+assert(!spanishHomepage.includes('href="/es/resources/"'),'Spanish home links to untranslated resource route')
+console.log('Spanish home uses the shared React homepage, translated content, and service links.')

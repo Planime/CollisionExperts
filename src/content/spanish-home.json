@@ -1,0 +1,31 @@
+{
+  "lang": "es",
+  "title": "Estimados de daños de auto en Sacramento",
+  "description": "Estimados de daños, reparación de carrocería, pérdida total, tasación y grúa después de un choque en Sacramento. Información en español.",
+  "heroHeading": "Estimados independientes de daños de auto en Sacramento",
+  "heroBody": "¿Tuvo un accidente? Evaluamos daños, preparamos estimados detallados y documentamos los costos de reparación para su aseguradora. También ofrecemos valoraciones de pérdida total y reparación de carrocería.",
+  "note": "Collision Experts LLC cuenta con registro BAR en California. Consulte disponibilidad, alcance y honorarios antes de autorizar servicios. El resultado y el importe del pago dependen del reclamo y la cobertura.",
+  "faq": [
+    ["¿Necesito reparar el auto con Collision Experts?", "No. La evaluación independiente y la autorización de reparación son servicios separados."],
+    ["¿Dónde puedo solicitar una evaluación en Sacramento?", "Visite nuestras instalaciones en 6315 Watt Ave #117, North Highlands, CA 95660. Llame al 916-999-7975 para confirmar una cita."],
+    ["¿Qué documentos necesito para un estimado?", "Prepare el VIN, fotos, número de reclamo y el estimado de la aseguradora, si lo tiene."],
+    ["¿Qué hago si el estimado solo se basa en fotos?", "Una inspección autorizada puede revelar daños ocultos. Acordamos el alcance antes de desmontar, medir o diagnosticar."],
+    ["¿Cuándo puedo pedir un suplemento?", "Cuando los daños confirmados u operaciones necesarias no están en el estimado, podemos documentar las diferencias para revisión del seguro."],
+    ["¿Cómo evalúan la pérdida de valor?", "Se analiza el efecto del historial del accidente en el mercado del vehículo, considerando edad, condición, millaje y comparables."],
+    ["¿Puedo pedir ayuda con una grúa después de un choque?", "Sí. Llame para confirmar disponibilidad y condiciones. El traslado sin costo a nuestras instalaciones se limita a casos elegibles en los que usted no tuvo la culpa."]
+  ],
+  "services": [
+    ["collision-estimates", "Estimados independientes de daños", "Estimados detallados con piezas, mano de obra y procedimientos de reparación."],
+    ["insurance-supplements", "Estimados suplementarios", "Documentación de daños y operaciones omitidas del estimado inicial."],
+    ["total-loss", "Pérdida total y valor ACV", "Revisión de comparables, millaje, versión y ajustes de condición."],
+    ["diminished-value", "Pérdida de valor", "Evaluación del posible impacto del accidente en el valor de mercado."],
+    ["appraisal-clause", "Cláusula de tasación", "Revisión independiente de disputas de valor cuando la póliza lo permite."],
+    ["vehicle-inspections", "Inspección después del accidente", "Evaluación de daños visibles y necesidad de diagnóstico adicional."],
+    ["collision-repair", "Reparación de carrocería", "Planificación de reparaciones y procedimientos aplicables del fabricante."],
+    ["property-damage-claims", "Documentación para el seguro", "Organización de evidencia técnica de los daños del vehículo."],
+    ["truck-estimates", "Estimados de camiones comerciales", "Evaluación de daños de vehículos comerciales, chasis y equipo."],
+    ["classic-car-appraisals", "Tasación de autos clásicos", "Evaluación de daños, condición, restauración y comparables."],
+    ["exotic-car-appraisals", "Tasación de autos de lujo y exóticos", "Evaluación de daños de vehículos de alto rendimiento y equipamiento especial."],
+    ["accident-towing", "Grúa por accidente 24/7", "Asistencia de traslado a nuestras instalaciones. Confirme elegibilidad y condiciones."]
+  ]
+}

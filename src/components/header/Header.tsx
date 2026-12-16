@@ -1,5 +1,4 @@
 import { useTranslation } from '@hooks/useTranslation'
-import { useNavigate } from 'react-router-dom'
 import { FiChevronDown } from 'react-icons/fi'
 import Container from '@components/container/Container'
 import Logo from '@components/logo/Logo'
@@ -7,7 +6,6 @@ import HeaderMenu from './HeaderMenu'
 
 const Header = () => {
  const { t, lang } = useTranslation()
- const navigate = useNavigate()
 	return (
 		<header className="fixed top-0 left-0 z-50 isolate w-full px-2 md:px-[52px] bg-white opacity-100">
 			<Container>
@@ -33,7 +31,7 @@ const Header = () => {
 							</svg>
 							<span aria-hidden="true" className="mx-1 text-xs font-semibold">{lang === 'uk' ? 'UA' : lang.toUpperCase()}</span>
 							<FiChevronDown aria-hidden="true" className="h-3 w-3" />
-							<select aria-label={lang === 'ru' ? 'Язык' : lang === 'uk' ? 'Мова' : 'Language'} value={lang} onChange={event => { if (event.target.value === 'es') window.location.assign('/es/'); else navigate(event.target.value === 'en' ? '/' : '/' + event.target.value + '/') }} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">
+							<select aria-label={lang === 'ru' ? 'Язык' : lang === 'uk' ? 'Мова' : lang === 'es' ? 'Idioma' : 'Language'} value={lang} onChange={event => { window.location.assign(event.target.value === 'en' ? '/' : '/' + event.target.value + '/') }} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">
 								<option value="en">🇺🇸 English</option>
 								<option value="ru">🇷🇺 Русский</option>
 								<option value="uk">🇺🇦 Українська</option>

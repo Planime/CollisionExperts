@@ -11,7 +11,7 @@ export default function HeaderMenu() {
  const [open, setOpen] = useState(false)
  const [active, setActive] = useState<string | null>(null)
  const root = useRef<HTMLElement>(null)
- const label = (en: string, ru: string, uk: string) => lang === 'ru' ? ru : lang === 'uk' ? uk : en
+ const label = (en: string, ru: string, uk: string) => lang === 'ru' ? ru : lang === 'uk' ? uk : lang === 'es' ? t(en) : en
  const prefix = lang === 'en' ? '' : '/' + lang
  const groups: { key: string; label: string; entries: Entry[] }[] = [
   { key: 'services', label: t('Services'), entries: [
@@ -27,7 +27,7 @@ export default function HeaderMenu() {
    { label: t('Appraisal Clause'), href: prefix + '/appraisal-clause/' },
   ] },
   { key: 'resources', label: label('Resources', 'Полезное', 'Корисне'), entries: [
-   { label: label('Articles & Guides', 'Статьи и руководства', 'Статті та посібники'), href: prefix + '/resources/' },
+   { label: label('Articles & Guides', 'Статьи и руководства', 'Статті та посібники'), href: (lang === 'es' ? '' : prefix) + '/resources/' },
    { label: label('Case Studies', 'Наши кейсы', 'Наші кейси'), href: '/case-studies/' },
    { label: label('Vehicle Brands', 'Марки автомобилей', 'Марки автомобілів'), href: '/vehicle-brands/' },
    { label: t('FAQ'), id: 'faq' }

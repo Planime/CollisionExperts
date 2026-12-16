@@ -1,12 +1,13 @@
 import { useTranslation } from '@hooks/useTranslation'
 import locales from '../../content/locales.json'
+import spanishHome from '../../content/spanish-home.json'
 import Container from '@components/container/Container'
 import { Button } from '@components/ui/button/Button'
 import { useScrollStore } from '@store/scroll.store'
 
 const Hero = () => {
  const { t, lang } = useTranslation()
- const locale = locales.find(item => item.lang === lang)
+ const locale = lang === 'es' ? spanishHome : locales.find(item => item.lang === lang)
 	const { scrollToSection } = useScrollStore()
 
 	const handleScrollToBlock = (id: string) => {
@@ -70,9 +71,9 @@ const Hero = () => {
 							{t("Contact us")}
 						</Button>
                         <a className='mt-3 block w-fit font-semibold text-[#1554D1] underline' href={(lang === 'en' ? '' : '/'+lang)+'/accident-towing/'}>
-                            {lang === 'ru' ? 'Нужен эвакуатор после ДТП? 24/7' : lang === 'uk' ? 'Потрібен евакуатор після ДТП? 24/7' : 'Need accident towing? 24/7'}
+                            {lang === 'ru' ? 'Нужен эвакуатор после ДТП? 24/7' : lang === 'uk' ? 'Потрібен евакуатор після ДТП? 24/7' : t('Need accident towing? 24/7')}
                         </a>
-						<div className='mt-3'><p className='text-sm leading-normal'>{t("We speak English, Russian and Ukrainian.")}<br /><span lang='ru'>Говорим по-русски</span> · <span lang='uk'>Розмовляємо українською</span></p></div>
+						<div className='mt-3'><p className='text-sm leading-normal'>{t("We speak English, Russian and Ukrainian.")}{lang!=='es'&&<><br /><span lang='ru'>Говорим по-русски</span> · <span lang='uk'>Розмовляємо українською</span></>}</p></div>
 					</div>
 				</div>
 
@@ -83,7 +84,7 @@ const Hero = () => {
 						src='/hero-bg.webp'
 						srcSet='/hero-bg.webp 1206w, /hero-bg@2x.webp 2412w'
 						sizes='(max-width: 767px) 623px, (max-width: 1279px) 100vw, 1206px'
-						alt='Damaged car being inspected for a collision estimate'
+						alt={t('Damaged car being inspected for a collision estimate')}
 						fetchPriority='high'
 						width={1206}
 						height={897}
