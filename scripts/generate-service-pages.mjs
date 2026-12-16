@@ -1,3 +1,4 @@
+import { generateSpanishServices, spanishTitles } from './generate-spanish-services.mjs'
 import { generateAccidentTowing } from './generate-accident-towing.mjs'
 import { generateEstimateReview } from './generate-estimate-review.mjs'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
@@ -495,6 +496,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
    const languageItems=isResource
     ? resourceVariants.get(path).map(([code,url])=>[languageLabels[code],url])
     : [['English',''],['Русский','/ru'],['Українська','/uk']].map(([name,p])=>[name,p+'/'+(path===toyotaPath||path==='ru/'+toyotaPath||path==='uk/'+toyotaPath?toyotaPath+'/':isService?slug+'/':'')])
+  languageItems.push([isService?'Español (US)':'Español (servicios)',isService?'/es/'+slug+'/':'/es/'])
   const header='<header class="site-header"><a class="site-brand" aria-label="Collision Experts" href="'+home+'"><img src="/ce-logo.svg" alt="Collision Experts"><span aria-hidden="true">COLLISION<br>EXPERTS</span></a><nav class="site-nav" aria-label="'+tr('Main navigation','Главное меню','Головне меню')+'">'+group(tr('Services','Услуги','Послуги'),serviceItems)+group(tr('Total Loss & ACV','Total Loss и ACV','Total Loss та ACV'),valuationItems)+group(tr('Resources','Полезное','Корисне'),resourceItems)+group(tr('About Us','О нас','Про нас'),aboutItems)+group(lang==='uk'?'UA':lang.toUpperCase(),languageItems)+'</nav><a class="site-call" href="tel:+19169997975">'+tr('Call Us','Позвонить','Зателефонувати')+'</a></header>'
   const editorial=path==='resources'||path.startsWith('resources/')||path==='vehicle-brands'||path.startsWith('vehicle-brands/')||(path==='case-studies'||path.startsWith('case-studies/')||path==='ru/'+toyotaPath||path==='uk/'+toyotaPath)||path==='about-us'||path==='ru/resources'||path==='uk/resources'||path.startsWith('uk/resources/')
   if(editorial){
@@ -523,6 +525,9 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  await writeFile(privacyFile,privacyPage.replace('</head>',()=>'<script type="application/ld+json">'+json(privacySchema)+'</script></head>').replace('<div id="root">'+privacyBody+'</div>',()=>'<div id="root">'+privacyHeader+privacyBody+sharedFooters.en.replace('</footer>','<p><a href="/terms/">Terms &amp; Conditions</a></p></footer>')+'</div>'))
 
 
+ const spanishUrls=await generateSpanishServices(origin,template)
+ await writeFile('dist/sitemap.xml',(await readFile('dist/sitemap.xml','utf8')).replace('</urlset>',()=>spanishUrls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>'))
+ for(const name of ['llms.txt','llms-full.txt'])await writeFile('dist/'+name,(await readFile('dist/'+name,'utf8'))+'\n## Servicios en español (Estados Unidos)\n'+spanishUrls.map(url=>'- ['+spanishTitles.get(new URL(url).pathname)+']('+url+')').join('\n')+'\n')
  const reviewUrls=await generateEstimateReview(origin,css)
  await writeFile('dist/sitemap.xml',(await readFile('dist/sitemap.xml','utf8')).replace('</urlset>',()=>reviewUrls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>'))
  for(const name of ['llms.txt','llms-full.txt'])await writeFile('dist/'+name,(await readFile('dist/'+name,'utf8'))+'\n## Independent review\n'+reviewUrls.join('\n')+'\n')
@@ -533,9 +538,10 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  const directoryPaths=[...new Set([...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname))]
  const directoryTitles=new Map([['/','Home'],['/privacy/','Privacy Policy'],['/terms/','Terms & Conditions'],['/about-us/','About Collision Experts'],['/case-studies/','Case Studies'],['/ru/','Главная'],['/uk/','Головна'],...services.map(s=>['/'+s.slug+'/',s.title]),...resourcePages.map(p=>['/'+p.path+'/',p.title]),...brandPages.map(p=>['/'+p.path+'/',p.title]),...cityPages.map(p=>['/'+p.path+'/',p.title]),...ruArticles.map(a=>['/ru/resources/'+a.slug+'/',a.title]),...ukArticles.map(a=>['/uk/resources/'+a.slug+'/',a.title])])
  for(const l of locales)for(const [i,item] of l.services.entries())directoryTitles.set('/'+l.lang+'/'+item.slug+'/',localizedDetails[l.lang][i][0])
+ for(const [path,title] of spanishTitles)directoryTitles.set(path,title)
  const directoryGroups=new Map()
  for(const p of directoryPaths){
-  const group=p.startsWith('/ru/')?'Русские страницы':p.startsWith('/uk/')?'Українські сторінки':p.startsWith('/resources/')?'Resources & Guides':p.startsWith('/vehicle-brands/')?'Vehicle Brands':p.startsWith('/service-areas/')?'Service Areas':services.some(s=>p==='/'+s.slug+'/')?'Services':p.startsWith('/case-studies/')?'Case Studies':'Company & Other Pages'
+  const group=p.startsWith('/es/')?'Español (Estados Unidos)':p.startsWith('/ru/')?'Русские страницы':p.startsWith('/uk/')?'Українські сторінки':p.startsWith('/resources/')?'Resources & Guides':p.startsWith('/vehicle-brands/')?'Vehicle Brands':p.startsWith('/service-areas/')?'Service Areas':services.some(s=>p==='/'+s.slug+'/')?'Services':p.startsWith('/case-studies/')?'Case Studies':'Company & Other Pages'
   if(!directoryGroups.has(group))directoryGroups.set(group,[])
   directoryGroups.get(group).push(p)
  }

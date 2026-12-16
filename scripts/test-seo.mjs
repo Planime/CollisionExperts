@@ -47,3 +47,35 @@ for(const lang of ['en','ru','uk']){
  assert(form.includes('value="accident-towing"')&&form.includes('accident_towing'),towing+' missing callback routing/tracking')
 }
 console.log('Validated all 3 accident towing landing pages, homepage links and callback destinations.')
+
+// US Spanish is served as static HTML: all supported equivalents and reciprocal
+// hreflang tags must exist, with no pretend translation of untranslated guides.
+const spanishSlugs=['','collision-estimates','insurance-supplements','diminished-value','total-loss','appraisal-clause','vehicle-inspections','collision-repair','truck-estimates','classic-car-appraisals','exotic-car-appraisals','property-damage-claims','accident-towing','estimate-review']
+for(const slug of spanishSlugs){
+ const suffix=slug?slug+'/':''
+ const path='/es/'+suffix
+ const html=await readFile('dist'+path+'index.html','utf8')
+ assert(urls.includes(origin+path),path+' absent from sitemap')
+ assert(html.includes('<html lang="es-US">'),path+' invalid language')
+ assert.equal((html.match(/<h1[\s>]/g)||[]).length,1,path+' invalid H1')
+ assert(html.includes('rel="canonical" href="'+origin+path+'"'),path+' bad canonical')
+ for(const [lang,prefix] of [['en','/'],['ru','/ru/'],['uk','/uk/'],['es-US','/es/']]){
+  const alt=prefix+suffix
+  assert(html.includes('hreflang="'+lang+'" href="'+origin+alt+'"'),path+' missing alternate '+lang)
+  const other=await readFile('dist'+alt+'index.html','utf8')
+  assert(other.includes('hreflang="es-US" href="'+origin+path+'"'),alt+' missing reciprocal Spanish alternate')
+  if(slug)assert(other.includes('href="'+path+'"'),alt+' missing language navigation')
+ }
+ if(slug&&slug!=='estimate-review'){
+  assert(html.includes('href="/es/estimate-review/?service='+slug+'"'),path+' missing localized service CTA')
+  const home=await readFile('dist/es/index.html','utf8')
+  assert(home.includes('href="'+path+'"'),path+' missing homepage link')
+ }
+}
+const spanishTow=await readFile('dist/es/accident-towing/index.html','utf8')
+assert(spanishTow.includes('towing_call_click')&&spanishTow.includes('class="tow-sticky"')&&spanishTow.includes('href="/resources/accident-towing-sacramento-guide/"'))
+const spanishForm=await readFile('dist/es/estimate-review/index.html','utf8')
+for(const slug of spanishSlugs.filter(s=>s&&s!=='estimate-review'))assert(spanishForm.includes('value="'+slug+'"'),'Spanish form missing '+slug)
+assert(spanishForm.includes('Enviar solicitud')&&spanishForm.includes('Términos y condiciones (en inglés)'))
+assert(!urls.some(url=>url.startsWith(origin+'/es/resources/')))
+console.log('Validated '+spanishSlugs.length+' US Spanish pages, reciprocal language links and localized form.')
