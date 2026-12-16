@@ -9,7 +9,7 @@ const Footer = () => {
  const prefix = lang === 'en' ? '' : '/' + lang
  const groups = [
  {title: t('Services'), links: [['Collision Damage Estimates','collision-estimates'],['Insurance Supplement Estimates','insurance-supplements'],['Total Loss Valuations','total-loss'],['Diminished Value','diminished-value'],['Appraisal Clause','appraisal-clause'],['Post-Accident Inspections','vehicle-inspections'],['Collision Repair','collision-repair'],['Commercial Truck Estimates','truck-estimates']].map(([name,slug])=>({name:t(name),href:prefix+'/'+slug+'/'}))},
- {title: lang === 'ru' ? 'Полезное' : lang === 'uk' ? 'Корисне' : t('Resources'), links: [{name:t('Vehicle insurance claim guides'),href:'/resources/'},{name:t('View our case studies'),href:'/case-studies/'},{name:t('Explore vehicle brands'),href:'/vehicle-brands/'},{name:t('Service areas'),href:'/service-areas/'},{name:t('FAQ'),href:prefix+'/#faq'},{name:lang==='ru'?'Карта сайта':lang==='uk'?'Карта сайту':'Sitemap',href:'/sitemap/'}]},
+ {title: lang === 'ru' ? 'Полезное' : lang === 'uk' ? 'Корисне' : t('Resources'), links: [{name:t('Vehicle insurance claim guides'),href:'/resources/'},{name:t('View our case studies'),href:'/case-studies/'},{name:t('Explore vehicle brands'),href:'/vehicle-brands/'},{name:t('Service areas'),href:'/service-areas/'},{name:t('FAQ'),href:prefix+'/#faq'},{name:lang==='ru'?'Карта сайта':lang==='uk'?'Карта сайту':t('Sitemap'),href:'/sitemap/'}]},
  {title: lang === 'ru' ? 'Компания' : lang === 'uk' ? 'Компанія' : t('Company'), links: [{name:t('About Collision Experts'),href:'/about-us/'},{name:t('Customer reviews'),href:prefix+'/#feedback'},{name:t('Contact Us'),href:prefix+'/#payment'},{name:t(lang==='es'?'Privacy Policy (English)':'Privacy Policy'),href:'/privacy'},{name:t('Terms & Conditions'),href:'/terms/'},{name:'Google Maps',href:'https://www.google.com/maps/search/?api=1&query=6315+Watt+Ave+%23117+North+Highlands+CA+95660'}]}
  ]
  return (
@@ -65,7 +65,7 @@ const Footer = () => {
 							{t("© Collision Experts 2025 | All rights reserved").replace("2025", `2025-${new Date().getFullYear()}`)}
 						</div>
 						<a className='leading-normal text-white/70' href='/privacy' target='_blank'>
-							{t("Privacy Policy")}
+							{t(lang==='es'?'Privacy Policy (English)':'Privacy Policy')}
 						</a>
 					</div>
 				</Container>

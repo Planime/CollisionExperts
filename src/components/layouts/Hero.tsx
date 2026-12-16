@@ -29,7 +29,7 @@ const Hero = () => {
 
 
 
-						className='text-[30px] font-semibold md:text-[48px] lg:text-[56px]'
+						className={'text-[30px] font-semibold md:text-[48px] lg:text-[56px]' + (lang==='es'?' leading-tight':'')}
 					>
 						{locale?.heroHeading ?? t("Independent Auto Damage Appraisals & Collision Estimates in Sacramento")}
 					</h1>
