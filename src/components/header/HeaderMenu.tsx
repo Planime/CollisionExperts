@@ -27,15 +27,15 @@ export default function HeaderMenu() {
    { label: t('Appraisal Clause'), href: prefix + '/appraisal-clause/' },
   ] },
   { key: 'resources', label: label('Resources', 'Полезное', 'Корисне'), entries: [
-   { label: label('Articles & Guides', 'Статьи и руководства', 'Статті та посібники'), href: (lang === 'es' ? '' : prefix) + '/resources/' },
-   { label: label('Case Studies', 'Наши кейсы', 'Наші кейси'), href: ((lang === 'ru' || lang === 'uk') ? '/' + lang : '') + '/case-studies/' },
-   { label: label('Vehicle Brands', 'Марки автомобилей', 'Марки автомобілів'), href: ((lang === 'ru' || lang === 'uk') ? '/' + lang : '') + '/vehicle-brands/' },
+   { label: label('Articles & Guides', 'Статьи и руководства', 'Статті та посібники'), href: prefix + '/resources/' },
+   { label: label('Case Studies', 'Наши кейсы', 'Наші кейси'), href: prefix + '/case-studies/' },
+   { label: label('Vehicle Brands', 'Марки автомобилей', 'Марки автомобілів'), href: prefix + '/vehicle-brands/' },
    { label: t('FAQ'), id: 'faq' }
   ] },
   { key: 'about', label: label('About Us', 'О нас', 'Про нас'), entries: [
-   { label: label('About Collision Experts', 'О компании', 'Про компанію'), href: ((lang === 'ru' || lang === 'uk') ? '/' + lang : '') + '/about-us/' },
+   { label: label('About Collision Experts', 'О компании', 'Про компанію'), href: prefix + '/about-us/' },
    { label: label('Customer Reviews', 'Отзывы клиентов', 'Відгуки клієнтів'), id: 'feedback' },
-   { label: t('Service areas'), href: ((lang === 'ru' || lang === 'uk') ? '/' + lang : '') + '/service-areas/' },
+   { label: t('Service areas'), href: prefix + '/service-areas/' },
    { label: t('Contacts'), id: 'contact' },
    { label: t('Contact Us'), id: 'payment' }
   ] }

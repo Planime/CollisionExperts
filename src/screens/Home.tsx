@@ -78,14 +78,14 @@ function Home() {
                     <section aria-labelledby='articles-heading'>
                         <div className='mb-6 flex flex-wrap items-center justify-between gap-4'>
                             <h2 id='articles-heading' className='text-2xl font-semibold md:text-3xl'>{lang === 'ru' ? 'Полезные статьи' : lang === 'uk' ? 'Корисні статті' : t('Featured Articles')}</h2>
-                            <a className='rounded-full border border-[#1C68FF] px-5 py-2 text-sm font-semibold text-[#1C68FF]' href='/resources/'>{lang === 'ru' ? 'Все статьи' : lang === 'uk' ? 'Усі статті' : t('All articles')}</a>
+                            <a className='rounded-full border border-[#1C68FF] px-5 py-2 text-sm font-semibold text-[#1C68FF]' href={lang==='es'?'/es/resources/':'/resources/'}>{lang === 'ru' ? 'Все статьи' : lang === 'uk' ? 'Усі статті' : t('All articles')}</a>
                         </div>
                         <div className='grid gap-4 md:grid-cols-3'>
                             {articles.slice(0,3).map(article => <article key={article.slug} lang={lang==='es'?'es-US':'en'} className='flex flex-col gap-3 rounded-2xl border border-gray-200 bg-[#FAFAFA] p-6'>
                                 <span className='text-xs font-semibold uppercase tracking-wide text-[#1C68FF]'>{lang==='es'?t('Claim guide'):'Claim guide'}</span>
-                                <h3 className='text-lg font-semibold'><a href={'/resources/'+article.slug+'/'}>{lang==='es'?t(article.title):article.title}</a></h3>
+                                <h3 className='text-lg font-semibold'><a href={(lang==='es'?'/es':'')+'/resources/'+article.slug+'/'}>{lang==='es'?t(article.title):article.title}</a></h3>
                                 <p className='text-sm leading-relaxed'>{lang==='es'?t(article.description):article.description}</p>
-                                <a className='mt-auto text-sm font-semibold text-[#1C68FF] underline' href={'/resources/'+article.slug+'/'}>{lang==='es'?t('Read article →'):'Read article →'}</a>
+                                <a className='mt-auto text-sm font-semibold text-[#1C68FF] underline' href={(lang==='es'?'/es':'')+'/resources/'+article.slug+'/'}>{lang==='es'?t('Read article →'):'Read article →'}</a>
                             </article>)}
                         </div>
                     </section>

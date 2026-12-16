@@ -73,11 +73,11 @@ for(const slug of spanishSlugs){
  }
 }
 const spanishTow=await readFile('dist/es/accident-towing/index.html','utf8')
-assert(spanishTow.includes('towing_call_click')&&spanishTow.includes('class="tow-sticky"')&&spanishTow.includes('href="/resources/accident-towing-sacramento-guide/"'))
+assert(spanishTow.includes('towing_call_click')&&spanishTow.includes('class="tow-sticky"')&&spanishTow.includes('href="/es/resources/accident-towing-sacramento-guide/"'))
 const spanishForm=await readFile('dist/es/estimate-review/index.html','utf8')
 for(const slug of spanishSlugs.filter(s=>s&&s!=='estimate-review'))assert(spanishForm.includes('value="'+slug+'"'),'Spanish form missing '+slug)
-assert(spanishForm.includes('Enviar solicitud')&&spanishForm.includes('Términos y condiciones (en inglés)'))
-assert(!urls.some(url=>url.startsWith(origin+'/es/resources/')))
+assert(spanishForm.includes('Enviar solicitud')&&spanishForm.includes('Términos y condiciones'))
+assert.equal(urls.filter(url=>url.startsWith(origin+'/es/resources/')).length,18)
 console.log('Validated '+spanishSlugs.length+' US Spanish pages, reciprocal language links and localized form.')
 
 // Spanish home must be the same hydrated React home as other locales,
@@ -87,7 +87,7 @@ for(const marker of ['id="root"','id="hero"','/hero-bg.webp','id="service"','id=
  assert(spanishHomepage.includes(marker),'Spanish homepage missing shared layout or content: '+marker)
 }
 assert(!spanishHomepage.includes('class="es-hero"'),'Spanish homepage still uses old standalone layout')
-assert(!spanishHomepage.includes('href="/es/resources/"'),'Spanish home links to untranslated resource route')
+assert(spanishHomepage.includes('href="/es/resources/"'),'Spanish home lacks Spanish guides link')
 console.log('Spanish home uses the shared React homepage, translated content, and service links.')
 
 // US Spanish contact and footer social links must match the English profiles.
@@ -212,3 +212,46 @@ for(const path of ['/uk/privacy/','/uk/terms/'])assert(ukReview.includes('href="
 const ukEstimate=await readFile('dist/uk/collision-estimates/index.html','utf8')
 assert.equal((ukEstimate.match(/id="estimate-topic-/g)||[]).length,11,'Ukrainian collision estimate editorial incomplete')
 console.log('Validated '+translatedEditorial.length+' new Ukrainian equivalents, '+ukPaths.length+' Ukrainian sitemap URLs, complete guides and localized navigation.')
+
+// All 78 US Spanish URLs have real localized content and four-way hreflang.
+const esPaths=urls.map(u=>new URL(u).pathname).filter(p=>p.startsWith('/es/'))
+assert.equal(esPaths.length,78)
+assert.equal(esPaths.length,ruPaths.length)
+assert.equal(esPaths.length,ukPaths.length)
+const esDirectory=await readFile('dist/es/sitemap/index.html','utf8')
+for(const p of esPaths)assert(esDirectory.includes('href="'+p+'"'),p+' absent from Spanish directory')
+const esArticleRegistry=JSON.parse(await readFile('src/content/articles.json','utf8'))
+const esRuSlugs={'insurance-underestimates-car-damage':'insurance-underpayment-california','dispute-total-loss-california':'total-loss-valuation-dispute-california','auto-insurance-appraisal-clause':'appraisal-clause-usa','photo-estimates-hidden-damage':'hidden-collision-damage-california'}
+const esEditorialPaths=[...translatedEditorial,'/case-studies/toyota-sequoia-total-loss-appraisal/','/resources/',...esArticleRegistry.map(a=>'/resources/'+a.slug+'/')]
+assert.equal(esEditorialPaths.length,64)
+for(const p of esEditorialPaths){
+ const es='/es'+p,slug=p.split('/')[2]
+ const ru=p.startsWith('/resources/')&&esRuSlugs[slug]?'/ru/resources/'+esRuSlugs[slug]+'/':'/ru'+p
+ const variants=[['en',p],['ru',ru],['uk','/uk'+p],['es-US',es]]
+ for(const [,target] of variants){
+  const html=await readFile('dist'+target+'index.html','utf8')
+  assert(urls.includes(origin+target),target+' absent from sitemap')
+  assert(html.includes('href="'+es+'"'),target+' missing Spanish navigation')
+  for(const [lang,href] of [...variants,['x-default',p]])assert(html.includes('<link rel="alternate" hreflang="'+lang+'" href="'+origin+href+'">'),target+' missing '+lang+' alternate')
+ }
+ const html=await readFile('dist'+es+'index.html','utf8')
+ assert(html.includes('<html lang="es-US">'),es+' wrong language')
+ assert(html.includes('<link rel="canonical" href="'+origin+es+'">'),es+' canonical mismatch')
+ assert.equal((html.match(/<h1[\s>]/g)||[]).length,1)
+ for(const [,href] of html.matchAll(/href="(\/es\/[^"#?]*\/)(?:[?#][^"]*)?"/g))assert(urls.includes(origin+href),es+' broken link '+href)
+}
+for(const a of esArticleRegistry){
+ const html=await readFile('dist/es/resources/'+a.slug+'/index.html','utf8')
+ assert.equal((html.match(/<section id="guide-section-/g)||[]).length,a.sections.length,a.slug+' incomplete Spanish article')
+}
+for(const b of brandRegistry.filter(b=>b.sections)){
+ const html=await readFile('dist/es/vehicle-brands/'+b.slug+'/index.html','utf8')
+ assert.equal((html.match(/<section id="brand-topic-/g)||[]).length,b.sections.length,b.slug+' incomplete Spanish guide')
+ assert.equal((html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)[0].match(/<details>/g)||[]).length,b.faq.length,b.slug+' incomplete Spanish FAQ')
+}
+for(const [p,n] of [['privacy',20],['terms',21]])assert.equal((await readFile('dist/es/'+p+'/index.html','utf8')).match(/<section id="section-/g).length,n)
+for(const p of ['/es/vehicle-brands/','/es/service-areas/','/es/case-studies/','/es/about-us/','/es/sitemap/','/es/privacy/','/es/terms/'])assert(spanishHomepage.includes('href="'+p+'"'),'Missing Spanish home link '+p)
+for(const p of ['/es/privacy/','/es/terms/'])assert(spanishForm.includes('href="'+p+'"'),'Missing Spanish form link '+p)
+const esEstimate=await readFile('dist/es/collision-estimates/index.html','utf8')
+assert.equal((esEstimate.match(/id="estimate-topic-/g)||[]).length,11)
+console.log('Validated all 78 Spanish URLs, 64 new translations, language alternates, legal, article and brand section coverage.')
