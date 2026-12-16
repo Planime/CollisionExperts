@@ -1,5 +1,4 @@
-// US Spanish service content. The Spanish section is deliberately limited to services,
-// contact/review and a service overview, not untranslated articles or legal documents.
+// US Spanish service content; expanded editorial details are in spanish-service-content.mjs.
 export const spanishServices = {
  'collision-estimates': {
   name:'Estimado independiente de daños', title:'Estimado de daños de auto después de un accidente en Sacramento', desc:'Solicite un estimado independiente de reparación de su auto después de un choque en Sacramento. Revisamos daños, piezas, mano de obra y operaciones necesarias.',

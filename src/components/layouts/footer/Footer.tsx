@@ -7,11 +7,11 @@ import SocialBtn from '@components/ui/social-btn/SocialBtn'
 const Footer = () => {
  const {t, lang} = useTranslation()
  const prefix = lang === 'en' ? '' : '/' + lang
- const editorialPrefix = (lang === 'ru' || lang === 'uk') ? '/' + lang : ''
+ const editorialPrefix = prefix
  const groups = [
  {title: t('Services'), links: [['Collision Damage Estimates','collision-estimates'],['Insurance Supplement Estimates','insurance-supplements'],['Total Loss Valuations','total-loss'],['Diminished Value','diminished-value'],['Appraisal Clause','appraisal-clause'],['Post-Accident Inspections','vehicle-inspections'],['Collision Repair','collision-repair'],['Commercial Truck Estimates','truck-estimates']].map(([name,slug])=>({name:t(name),href:prefix+'/'+slug+'/'}))},
- {title: lang === 'ru' ? 'Полезное' : lang === 'uk' ? 'Корисне' : t('Resources'), links: [{name:t('Vehicle insurance claim guides'),href:(lang==='ru'||lang==='uk'?prefix:'')+'/resources/'},{name:t('View our case studies'),href:editorialPrefix+'/case-studies/'},{name:t('Explore vehicle brands'),href:editorialPrefix+'/vehicle-brands/'},{name:t('Service areas'),href:editorialPrefix+'/service-areas/'},{name:t('FAQ'),href:prefix+'/#faq'},{name:lang==='ru'?'Карта сайта':lang==='uk'?'Карта сайту':'Sitemap',href:editorialPrefix+'/sitemap/'}]},
- {title: lang === 'ru' ? 'Компания' : lang === 'uk' ? 'Компанія' : t('Company'), links: [{name:t('About Collision Experts'),href:editorialPrefix+'/about-us/'},{name:t('Customer reviews'),href:prefix+'/#feedback'},{name:t('Contact Us'),href:prefix+'/#payment'},{name:t(lang==='es'?'Privacy Policy (English)':'Privacy Policy'),href:editorialPrefix+'/privacy/'},{name:t('Terms & Conditions'),href:editorialPrefix+'/terms/'},{name:'Google Maps',href:'https://www.google.com/maps/search/?api=1&query=6315+Watt+Ave+%23117+North+Highlands+CA+95660'}]}
+ {title: lang === 'ru' ? 'Полезное' : lang === 'uk' ? 'Корисне' : t('Resources'), links: [{name:t('Vehicle insurance claim guides'),href:prefix+'/resources/'},{name:t('View our case studies'),href:editorialPrefix+'/case-studies/'},{name:t('Explore vehicle brands'),href:editorialPrefix+'/vehicle-brands/'},{name:t('Service areas'),href:editorialPrefix+'/service-areas/'},{name:t('FAQ'),href:prefix+'/#faq'},{name:lang==='ru'?'Карта сайта':lang==='uk'?'Карта сайту':lang==='es'?'Mapa del sitio':'Sitemap',href:editorialPrefix+'/sitemap/'}]},
+ {title: lang === 'ru' ? 'Компания' : lang === 'uk' ? 'Компанія' : t('Company'), links: [{name:t('About Collision Experts'),href:editorialPrefix+'/about-us/'},{name:t('Customer reviews'),href:prefix+'/#feedback'},{name:t('Contact Us'),href:prefix+'/#payment'},{name:t('Privacy Policy'),href:editorialPrefix+'/privacy/'},{name:t('Terms & Conditions'),href:editorialPrefix+'/terms/'},{name:'Google Maps',href:'https://www.google.com/maps/search/?api=1&query=6315+Watt+Ave+%23117+North+Highlands+CA+95660'}]}
  ]
  return (
 		<footer className='bg-[#0D1113]'>
