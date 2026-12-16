@@ -29,7 +29,7 @@ const Footer = () => {
 
 							<div className='ml-auto flex items-center gap-3 md:ml-0'>
 								<a
-									href={lang === 'en' ? 'https://www.instagram.com/collisionexperts.claims/' : 'https://www.instagram.com/collision_experts_/'}
+									href={lang === 'en' || lang === 'es' ? 'https://www.instagram.com/collisionexperts.claims/' : 'https://www.instagram.com/collision_experts_/'}
 								aria-label={t('Collision Experts on Instagram')}
 									target='_blank'
 									rel='noopener noreferrer'
@@ -38,7 +38,7 @@ const Footer = () => {
 								</a>
 
 								<a
-									href={lang === 'en' ? 'https://www.facebook.com/profile.php?id=61577860139495' : 'https://www.facebook.com/people/Collision-Experts/61577860139495/'}
+									href={lang === 'en' || lang === 'es' ? 'https://www.facebook.com/profile.php?id=61577860139495' : 'https://www.facebook.com/people/Collision-Experts/61577860139495/'}
 								aria-label={t('Collision Experts on Facebook')}
 									target='_blank'
 									rel='noopener noreferrer'
