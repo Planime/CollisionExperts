@@ -89,3 +89,21 @@ for(const marker of ['id="root"','id="hero"','/hero-bg.webp','id="service"','id=
 assert(!spanishHomepage.includes('class="es-hero"'),'Spanish homepage still uses old standalone layout')
 assert(!spanishHomepage.includes('href="/es/resources/"'),'Spanish home links to untranslated resource route')
 console.log('Spanish home uses the shared React homepage, translated content, and service links.')
+
+/* The large shared homepage towing section replaces the rental block in all locales. */
+for(const [prefix,title,call,details] of [
+ ['', 'Emergency Towing 24/7', 'Call for emergency towing', 'View towing details'],
+ ['/ru', 'Экстренная эвакуация 24/7', 'Вызвать эвакуатор', 'Подробнее об эвакуации'],
+ ['/uk', 'Екстрена евакуація 24/7', 'Викликати евакуатор', 'Докладніше про евакуацію'],
+ ['/es', 'Grúa de emergencia 24/7', 'Llamar para pedir una grúa', 'Ver detalles del servicio de grúa']
+]){
+ const home=await readFile('dist'+prefix+'/index.html','utf8')
+ const block=home.match(/<section[^>]*id="emergency-towing"[^>]*>[\s\S]*?<\/section>/)?.[0]
+ assert(block,prefix+' missing emergency towing service block')
+ assert(!home.includes('id="rental"'),prefix+' still contains rental reimbursement homepage block')
+ for(const marker of [title,call,details,'href="tel:+19169997975"','href="'+prefix+'/accident-towing/"','src="/emergency-towing.webp"']){
+  assert(block.includes(marker),prefix+' towing block missing '+marker)
+ }
+}
+assert((await readFile('dist/emergency-towing.webp')).length>0,'Emergency towing image missing')
+console.log('Validated emergency towing service block, localized CTAs and image in all four homepages.')

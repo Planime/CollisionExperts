@@ -50,13 +50,12 @@ export const servicesList = [
 		id: 'independent'
 	},
 	{
-		title: 'Rental Reimbursement Support',
+		title: 'Emergency Towing 24/7',
 		subtitle:
-			'Get help securing reimbursement for your rental car quickly and hassle-free.',
+			'Had an accident? Get help arranging a tow in Greater Sacramento, day or night.',
 		description:
-			"We guide you through the rental reimbursement process so you can stay mobile without added stress. From documentation to communication with insurers, we're here to make sure you get what you're entitled to.",
-		imgUrl: '/rental.webp',
-		imgUrl2x: '/rental@2x.webp',
-		id: 'rental'
+			'We help arrange transportation to Collision Experts in North Highlands for an inspection, estimate or collision repair. Free towing to our facility may be available for eligible not-at-fault drivers. We confirm eligibility, availability and any charges before dispatch.',
+		imgUrl: '/emergency-towing.webp',
+		id: 'emergency-towing'
 	}
 ]
