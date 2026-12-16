@@ -40,7 +40,7 @@ for(const lang of ['en','ru','uk']){
  assert(landing.includes('class="tow-sticky"'),towing+' missing mobile CTA')
  assert(landing.includes('href="'+prefix+'/resources/accident-towing-sacramento-guide/"'),towing+' missing educational guide')
  const homepage=await readFile('dist'+prefix+'/index.html','utf8')
- assert(homepage.includes('id="accident-towing-heading"')&&homepage.includes('href="'+towing+'"'),towing+' missing homepage promotion')
+ assert(homepage.includes('id="emergency-towing"')&&homepage.includes('href="'+towing+'"'),towing+' missing homepage service section')
  const guide=await readFile('dist'+prefix+'/resources/accident-towing-sacramento-guide/index.html','utf8')
  assert(guide.includes('href="'+towing+'"'),towing+' missing guide-to-service link')
  const form=await readFile('dist'+prefix+'/estimate-review/index.html','utf8')
@@ -83,7 +83,7 @@ console.log('Validated '+spanishSlugs.length+' US Spanish pages, reciprocal lang
 // Spanish home must be the same hydrated React home as other locales,
 // not the standalone detail-page design.
 const spanishHomepage=await readFile('dist/es/index.html','utf8')
-for(const marker of ['id="root"','id="hero"','/hero-bg.webp','id="service"','id="feedback"','id="payment"','id="faq"','id="contact"','id="spanish-services-heading"','id="accident-towing-heading"','value="es" selected=""','Estimados independientes de daños de auto en Sacramento','Cómo funciona','Preguntas frecuentes','Grúa por accidente 24/7 en Sacramento']){
+for(const marker of ['id="root"','id="hero"','/hero-bg.webp','id="service"','id="feedback"','id="payment"','id="faq"','id="contact"','id="spanish-services-heading"','id="emergency-towing"','value="es" selected=""','Estimados independientes de daños de auto en Sacramento','Cómo funciona','Preguntas frecuentes','Grúa de emergencia 24/7']){
  assert(spanishHomepage.includes(marker),'Spanish homepage missing shared layout or content: '+marker)
 }
 assert(!spanishHomepage.includes('class="es-hero"'),'Spanish homepage still uses old standalone layout')
@@ -111,6 +111,10 @@ for(const [prefix,title,call,details] of [
  const home=await readFile('dist'+prefix+'/index.html','utf8')
  const block=home.match(/<section[^>]*id="emergency-towing"[^>]*>[\s\S]*?<\/section>/)?.[0]
  assert(block,prefix+' missing emergency towing service block')
+ assert.equal((home.match(/id="emergency-towing"/g)||[]).length,1,prefix+' duplicate emergency towing service block')
+ assert(!home.includes('id="accident-towing-heading"')&&!home.includes('aria-labelledby="accident-towing-heading"'),prefix+' old duplicate towing banner still present')
+ const hero=home.match(/<div[^>]*id="hero"[^>]*>[\s\S]*?<section[\s\S]*?<\/section>/)?.[0]
+ assert(hero?.includes('href="'+prefix+'/accident-towing/"'),prefix+' missing localized hero towing link')
  assert(!home.includes('id="rental"'),prefix+' still contains rental reimbursement homepage block')
  for(const marker of [title,call,details,'href="tel:+19169997975"','href="'+prefix+'/accident-towing/"','src="/emergency-towing.webp"']){
   assert(block.includes(marker),prefix+' towing block missing '+marker)
