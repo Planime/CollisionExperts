@@ -501,5 +501,423 @@
         "body": "Send Collision Experts the complete valuation report, VIN, mileage, loss date, vehicle location, equipment records and any prior dispute correspondence. If you are considering formal appraisal, include the policy's appraisal provision and endorsements. We can discuss a remote independent ACV report or appraisal assignment where applicable qualifications and state requirements permit. Contact claims@collisionexperts.us or 916-999-7975 to confirm scope and fees. For official consumer assistance, locate your state insurance department at https://content.naic.org/state-insurance-departments. Do not send original title documents or unnecessary sensitive information for an initial review. Our role is to evaluate the evidence, not promise a predetermined increase."
       }
     ]
+  },
+  {
+    "slug": "independent-car-damage-estimate-california",
+    "title": "Independent Car Damage Estimates After an Accident in California",
+    "description": "Learn how to prepare for an independent vehicle inspection, review an insurance estimate and document repair costs.",
+    "related": [
+      "collision-estimates",
+      "collision-repair"
+    ],
+    "sections": [
+      {
+        "heading": "When an independent inspection helps",
+        "body": "If the insurer assessed damage from photographs and the shop discovered additional damage, a technical assessment may help. Its purpose is not simply to name a higher amount, but to explain which operations are needed and why. An assessment may also confirm the original estimate if it is sufficiently complete."
+      },
+      {
+        "heading": "What the estimate includes",
+        "body": "The specialist identifies the vehicle by VIN, records its equipment, mileage and condition, and studies the impact direction and accessible damage. Parts, labor, materials and additional operations are itemized separately. Where access is limited, the report identifies areas requiring disassembly or measurements."
+      },
+      {
+        "heading": "Prepare the documents",
+        "body": "Provide the initial estimate, photographs from the accident scene, claim number and earlier estimate versions. Disclose previous damage. Do not conceal repairs performed before inspection, as this makes establishing causation difficult."
+      },
+      {
+        "heading": "Inspection and teardown",
+        "body": "An exterior inspection does not replace examination of internal components. Authorize disassembly separately, considering cost, preservation of evidence and insurer access. If a part cannot be assessed without removal, identify that limitation rather than assuming damage."
+      },
+      {
+        "heading": "Comparing two estimates",
+        "body": "List differences line by line: part number, repair or replacement, labor hours, rate and necessary related operations. Check whether the disputed operation is already included in another line. This makes it possible to discuss specific discrepancies rather than only the total."
+      },
+      {
+        "heading": "Hypothetical example",
+        "body": "Following a rear-end impact, the initial estimate includes bumper refinishing. Inspection reveals a deformed bracket and the need to inspect the rear panel. Additional operations are documented with photos and measurements. The result depends on actual findings rather than a promised amount."
+      },
+      {
+        "heading": "How to use the report",
+        "body": "Send technical materials to the insurer or selected shop and request review of specific items. An independent estimate is not a binding decision for the insurer and does not replace legal assistance in a coverage dispute."
+      },
+      {
+        "heading": "FAQ: Can a car be estimated from photos?",
+        "body": "Yes, on a preliminary basis, but concealed damage and some technical operations require an in-person inspection."
+      },
+      {
+        "heading": "FAQ: Must I repair the vehicle after the estimate?",
+        "body": "No, unless the estimate agreement contains a separate obligation. Confirm the service terms."
+      },
+      {
+        "heading": "FAQ: Who pays for independent inspection?",
+        "body": "It depends on the agreement and claim circumstances. Reimbursement is not guaranteed."
+      },
+      {
+        "heading": "FAQ: Can completed repairs be inspected?",
+        "body": "Yes, within the scope of accessible components and documents."
+      }
+    ],
+    "sources": [
+      [
+        "California Department of Insurance",
+        "https://www.insurance.ca.gov/"
+      ],
+      [
+        "California Bureau of Automotive Repair",
+        "https://www.bar.ca.gov/"
+      ]
+    ]
+  },
+  {
+    "slug": "insurance-supplement-california",
+    "title": "Insurance Supplements After an Accident in California",
+    "description": "Learn how to prepare a supplemental estimate, substantiate hidden damage and avoid duplicate charges.",
+    "related": [
+      "insurance-supplements",
+      "collision-estimates"
+    ],
+    "sections": [
+      {
+        "heading": "Why a supplement is needed",
+        "body": "The initial estimate reflects information available at inspection. Teardown may reveal damaged internal components or operations that could not previously be confirmed. A supplement updates the estimate."
+      },
+      {
+        "heading": "Teardown authorization",
+        "body": "Before disassembly, agree on the scope, cost and storage terms. Allow additional insurer inspection if required. Do not destroy evidence before documenting it."
+      },
+      {
+        "heading": "Photographs and measurements",
+        "body": "Capture an overview of the area and a close-up of each damaged component. Identify its location and connection to the impact direction. Include measurements and diagnostic reports when needed."
+      },
+      {
+        "heading": "Line-by-line comparison",
+        "body": "Separate new operations from changes to those previously agreed. If replacement is proposed instead of repair, remove unnecessary lines from the original estimate. Check included operations to avoid billing labor twice."
+      },
+      {
+        "heading": "Technical justification",
+        "body": "For a disputed operation, identify the applicable manufacturer procedure, condition of the component and reason for the selected method. For sublet work, attach a quote or invoice. Do not substitute a general reference to safety for a specific explanation."
+      },
+      {
+        "heading": "Submission to the insurer",
+        "body": "Include claim number, VIN, estimate version and attachments list. Request acknowledgment and confirm whether reinspection is needed. Retain responses and document versions."
+      },
+      {
+        "heading": "Hypothetical example",
+        "body": "After removing the front bumper, damage to a headlamp mounting bracket is found. The supplement includes the necessary part and applicable installation operations. Labor already included in the original document is not charged again."
+      },
+      {
+        "heading": "FAQ: Are supplements always approved?",
+        "body": "No. The insurer reviews substantiation and applicable coverage."
+      },
+      {
+        "heading": "FAQ: How many supplements are allowed?",
+        "body": "It depends on the circumstances. It is better to document known damage systematically."
+      },
+      {
+        "heading": "FAQ: Can repairs continue before a response?",
+        "body": "Confirm owner authorization, inspection arrangements and responsibility for unapproved expenses."
+      },
+      {
+        "heading": "FAQ: What if the supplement is denied?",
+        "body": "Request a specific written explanation and submit relevant evidence."
+      }
+    ],
+    "sources": [
+      [
+        "California Department of Insurance",
+        "https://www.insurance.ca.gov/"
+      ],
+      [
+        "California Bureau of Automotive Repair",
+        "https://www.bar.ca.gov/"
+      ]
+    ]
+  },
+  {
+    "slug": "oem-aftermarket-parts-california",
+    "title": "OEM and Aftermarket Parts in California Collision Repairs",
+    "description": "Learn how to compare original, aftermarket and used parts in an insurance estimate.",
+    "related": [
+      "collision-estimates",
+      "collision-repair"
+    ],
+    "sections": [
+      {
+        "heading": "Main part categories",
+        "body": "OEM means an original vehicle manufacturer part. Aftermarket parts are made by third-party manufacturers. Recycled means used, while reconditioned means restored. These categories do not automatically establish an individual part's suitability."
+      },
+      {
+        "heading": "How to review the insurance estimate",
+        "body": "Find the part number, category, price and supplier. Confirm availability and equipment compatibility. Parts for a different version of the vehicle may differ in mounts, sensor openings or electronics."
+      },
+      {
+        "heading": "California requirements",
+        "body": "Special claim settlement and disclosure rules apply when non-original collision parts are used. Check current California Department of Insurance requirements, including 10 CCR §2695.8, and your policy. Shop choice does not mean an automatic right to every type of part."
+      },
+      {
+        "heading": "Safety and technical suitability",
+        "body": "Consider the part's material, geometry, installation method and applicable manufacturer procedures. Structural components and sensor mounting areas deserve particular attention. Suitability cannot be determined by price or appearance alone."
+      },
+      {
+        "heading": "Used parts",
+        "body": "Check condition, previous damage, corrosion, compatibility and manufacturer restrictions. Confirm which components are included and which must be transferred. Do not use parts whose condition or suitability for installation has not been confirmed."
+      },
+      {
+        "heading": "What to do if a part is incompatible",
+        "body": "Document the part number, photos of the mismatch and supplier information. Request a technically suitable alternative and revised estimate. Do not arbitrarily modify the part to make it fit."
+      },
+      {
+        "heading": "Hypothetical example",
+        "body": "The estimate specifies a bumper cover without accounting for sensor equipment. Checking the part number reveals a difference. The shop documents incompatibility and proposes the appropriate part. This is specific justification, not a blanket demand for OEM parts."
+      },
+      {
+        "heading": "FAQ: Is OEM always better?",
+        "body": "There is no universal answer. Suitability, condition and applicable technical requirements matter."
+      },
+      {
+        "heading": "FAQ: Can I request OEM parts?",
+        "body": "You can justify their necessity, but payment depends on rules, coverage and circumstances."
+      },
+      {
+        "heading": "FAQ: What if a part is unavailable?",
+        "body": "Keep the supplier's confirmation and present available suitable alternatives."
+      },
+      {
+        "heading": "FAQ: Who is responsible for installation quality?",
+        "body": "Clarify the shop's, supplier's and insurer's obligations under the relevant documents and applicable rules."
+      }
+    ],
+    "sources": [
+      [
+        "California Department of Insurance",
+        "https://www.insurance.ca.gov/"
+      ],
+      [
+        "California Bureau of Automotive Repair",
+        "https://www.bar.ca.gov/"
+      ]
+    ]
+  },
+  {
+    "slug": "what-to-do-after-accident-california",
+    "title": "What to Do After a Car Accident in California",
+    "description": "A step-by-step accident guide: safety, documents, DMV SR-1, insurance claims, independent estimates and vehicle repairs.",
+    "related": [
+      "collision-estimates",
+      "collision-repair",
+      "property-damage-claims"
+    ],
+    "sections": [
+      {
+        "heading": "First steps",
+        "body": "Stop, turn on hazard lights and check the people involved. Call 911 for injuries or immediate danger. Do not continue driving if damage affects safety."
+      },
+      {
+        "heading": "Documents and photographs",
+        "body": "Exchange contact, insurance and vehicle information. Keep witness contacts, the police report number, original videos and photos showing the overall scene, impact area, gaps and wheels."
+      },
+      {
+        "heading": "California DMV and SR-1",
+        "body": "Submit SR-1 within 10 days if property damage exceeds $1,000 or anyone is injured or killed. The requirement does not depend on fault. A police report does not replace SR-1."
+      },
+      {
+        "heading": "Insurance claim",
+        "body": "Notify your insurer, retain the claim number, adjuster's contacts, policy, correspondence and complete estimate. Report facts rather than speculating about damage not yet examined."
+      },
+      {
+        "heading": "Estimates and repairs",
+        "body": "The bumper may conceal damaged reinforcement, mounts, radiators and sensors. Inspection and, when necessary, teardown help clarify the required scope. You may choose your repair facility. Verify BAR registration and repair terms."
+      },
+      {
+        "heading": "Before closing the claim",
+        "body": "Review the final settlement terms, which claims it closes and whether necessary operations are accounted for. Do not operate the vehicle if safety is in doubt."
+      },
+      {
+        "heading": "First minutes: safety before documents",
+        "body": "Do not step into traffic if unsafe. Assess conditions, smoke, fuel leakage and the risk of a secondary collision. For injuries, tell dispatch the location, number of vehicles and known circumstances. Do not move injured people unnecessarily unless there is an immediate threat. If the collision is minor and vehicles can safely be moved, clear the lane as directed by police and road conditions.\n\nDo not infer suspension safety simply because the car starts. A wheel can contact its liner, a tire may have internal damage and a radiator may leak. If high-voltage battery damage is suspected, avoid damaged components and notify emergency personnel."
+      },
+      {
+        "heading": "Collect evidence",
+        "body": "If safe, take wide photos of the intersection or roadway, signs, markings, vehicle positions, travel direction and weather. Photograph each car from four sides, then damaged areas and license plates. Do not limit yourself to a scratch close-up; wide photos show impact direction.\n\nRecord driver name, contacts, driver's license, registration and insurance. If the driver is not the owner, obtain owner information. Do not publish other parties' documents on social media. Preserve unedited original photos and videos in a separate folder. Write your account while the details are fresh."
+      },
+      {
+        "heading": "Police, CHP and DMV: different documents",
+        "body": "Call emergency services for injuries or danger. For noninjury crashes, reporting depends on place and circumstances: CHP may handle freeways and local police city streets. Confirm whether a report was prepared and how to obtain it. Absence of a police report does not automatically bar a claim.\n\nSR-1 is for DMV, not an insurance claim. If the damage threshold applies or injuries occur, do not wait for a final estimate to determine your reporting obligation. Keep submission confirmation. If damage value is unclear, check directly with DMV."
+      },
+      {
+        "heading": "Whose insurance pays for repairs?",
+        "body": "Under your own policy, collision coverage and deductible depend on the contract. The other driver's insurer evaluates liability and coverage limits. These routes differ in timing, documents and dispute mechanisms in your own policy.\n\nIf your insurer pays, it may later seek recovery from the other party. Deductible recovery is not guaranteed. If liability is disputed, request a written explanation and review your policy options. Do not accept unknown terms just because another driver verbally promises to pay."
+      },
+      {
+        "heading": "Towing and storage",
+        "body": "Arrange towing if the car is unsafe. Confirm destination, rates, possible fees and storage terms beforehand. Keep receipts. If already at a yard, confirm daily rates and release procedures. Costs can accumulate; reimbursement depends on circumstances and coverage.\n\nRemove personal property and photograph the car before delivery to a shop. Clarify whether you authorize inspection only, teardown or full repair; they differ in cost and consequences."
+      },
+      {
+        "heading": "From the first estimate to the final cost",
+        "body": "An initial estimate often uses available photos or an exterior inspection. It is a starting point, not necessarily a final repair plan. A rear bumper cover may partly return to shape even though the reinforcement or rear panel remains deformed.\n\nAfter authorized teardown, the shop documents extra damage, determines operations and prepares a supplement. Compare work lists, not just totals. Clarify responsibility for expenses not yet approved. Do not sign a repair authorization without understanding its terms."
+      },
+      {
+        "heading": "If the vehicle is a total loss",
+        "body": "The insurer may find restoration economically inappropriate. The issue then becomes the vehicle's pre-loss value, not simply repair cost. Request the valuation report and verify VIN, trim, mileage, condition and comparables. Incorrect equipment can affect the calculation.\n\nIf you want to retain the vehicle, clarify payment, paperwork, registration and future operation implications. Consider restoration costs and DMV requirements, not just the offered amount."
+      },
+      {
+        "heading": "Example: parking lot collision",
+        "body": "Suppose another car struck your front corner. Photos show a scratched bumper and shifted headlamp. The initial estimate includes bumper refinishing, but inspection reveals a broken headlamp bracket and deformed guide. The specialist documents them separately, checks repairability against manufacturer procedures and submits a supplement. This is a hypothetical example, not a promised result. Evidence should connect each extra operation with specific damage."
+      },
+      {
+        "heading": "FAQ: Must I accept the first check?",
+        "body": "Receiving payment and signing a final settlement may have different consequences. Read payment terms and any release of further claims. Request written clarification or legal advice if unclear."
+      },
+      {
+        "heading": "FAQ: Who pays for rental cars?",
+        "body": "It depends on coverage, the other party's liability and circumstances. Confirm limits, allowable period and rental approval process. Keep agreements and receipts."
+      },
+      {
+        "heading": "FAQ: Can I use my own shop?",
+        "body": "Yes, California protects repair shop choice. Cost and insurance coverage remain separate issues."
+      },
+      {
+        "heading": "FAQ: What if the other driver leaves?",
+        "body": "Do not pursue them. Record available information, contact police and notify your insurer. Review your coverage."
+      },
+      {
+        "heading": "FAQ: When should I seek an independent estimate?",
+        "body": "When the initial document is incomplete, operations are disputed or technical justification of repair costs is needed. An inspection does not guarantee additional payment."
+      },
+      {
+        "heading": "FAQ: Can I repair before insurer inspection?",
+        "body": "Agree on documentation and vehicle availability for inspection. Premature repair may make damage difficult to substantiate."
+      },
+      {
+        "heading": "FAQ: What should I keep after repairs?",
+        "body": "Keep final invoices, estimates, photos, diagnostic results, calibration records and correspondence. They may help with later repair or resale questions."
+      }
+    ],
+    "sources": [
+      [
+        "California DMV",
+        "https://www.dmv.ca.gov/portal/dmv-virtual-office/accident-reporting/"
+      ],
+      [
+        "California Department of Insurance",
+        "https://www.insurance.ca.gov/"
+      ]
+    ]
+  },
+  {
+    "slug": "collision-repair-california",
+    "title": "Collision Repair After an Accident in California",
+    "description": "How to choose a body shop and restore your vehicle after an accident: parts, diagnostics, ADAS, repair procedures and quality checks.",
+    "related": [
+      "collision-estimates",
+      "collision-repair"
+    ],
+    "sections": [
+      {
+        "heading": "Professional repair",
+        "body": "Appearance does not establish safety. Initial inspection, diagnostics, disassembly and a repair plan help determine necessary operations. Assembly and quality checks follow body and paint work."
+      },
+      {
+        "heading": "Materials and technology",
+        "body": "High-strength steel, aluminum, composites, bonded and welded joints require different methods. Repair or replacement eligibility depends on manufacturer procedures for the specific model."
+      },
+      {
+        "heading": "Parts",
+        "body": "OEM means original equipment, aftermarket third-party, recycled used and reconditioned restored. Consider compatibility, safety, coverage and applicable rules."
+      },
+      {
+        "heading": "ADAS and diagnostics",
+        "body": "Cameras and radars may need calibration after certain operations. Follow manufacturer procedures. Absence of dashboard warnings does not establish correct system function."
+      },
+      {
+        "heading": "Choosing a body shop",
+        "body": "Check BAR registration, written estimate, hidden damage process, documentation, diagnostics and warranty. California Insurance Code §758.5 protects shop choice; insurers may not require a particular shop."
+      },
+      {
+        "heading": "Post-repair quality checks",
+        "body": "Check gaps, lights, doors and affected components. Request the final work list and completed diagnostic and calibration results. Document deficiencies and contact the shop."
+      },
+      {
+        "heading": "Vehicle intake and written authorization",
+        "body": "Before work, the shop must understand what the owner has authorized. Inspection, diagnostic teardown and full repair are different. Clarify initial diagnostic costs, storage terms, additional work approval and the ability to stop repair.\n\nPhotograph the car at intake, record mileage, body condition and dashboard warnings. Disclose existing faults to distinguish prior problems from collision damage. Keep the written estimate and later authorizations."
+      },
+      {
+        "heading": "Repair plan and manufacturer procedures",
+        "body": "A proper plan begins by identifying the exact model, equipment and material of damaged parts. Similar-looking vehicles of different years may have different joining methods and repair limits. Check applicable procedures rather than appearance alone.\n\nAccount for removal of adjacent components, access to joints, wiring protection, restoration of coatings and follow-up checks. Consider manufacturer limits on heating or straightening when selecting a method."
+      },
+      {
+        "heading": "Body geometry and suspension",
+        "body": "After a severe impact, outer panels may conceal altered structural geometry. Measuring reference points helps identify deviations against applicable specifications. Symmetrical gaps do not replace necessary measurements.\n\nA wheel impact may affect control arms, hub, knuckle and subframe. Wheel alignment must not substitute for correcting deformation. Diagnose suspension and verify results after restoration when required."
+      },
+      {
+        "heading": "Repair or replace a body part",
+        "body": "The decision depends on material, location and damage. A small exterior dent may be repairable, while a damaged reinforcement or crumple-zone element may require replacement. No universal rule applies.\n\nReplacement requires attention to joining method, permissible sectioning points, corrosion protection and one-time-use hardware. For repair, assess whether shape can be restored without compromising strength. Compare the full operations, not just new part price."
+      },
+      {
+        "heading": "Paint and corrosion protection",
+        "body": "Surface preparation, color matching and application procedures affect finish durability. Blending an adjacent panel may be needed depending on the color and repair method.\n\nRestore sealants, seams and inner cavity protection where specified after bodywork. They may be invisible at delivery, but omission can affect corrosion resistance. Request work documentation."
+      },
+      {
+        "heading": "Electric and hybrid vehicles",
+        "body": "EV repairs must account for high-voltage systems, battery location and manufacturer safe servicing requirements. A vehicle powering on does not establish absence of battery or protective-component damage.\n\nQualified personnel must work on high-voltage components. Notify towing provider and shop of suspected battery damage. Do not open or inspect high-voltage components yourself."
+      },
+      {
+        "heading": "Calibration and final diagnostics",
+        "body": "Determine which systems were affected. A camera may require static or dynamic calibration depending on model. Some procedures need special targets, site conditions or wheel alignment checks.\n\nRequest completed results. A diagnostic report without trouble codes and a successful calibration report serve different purposes. Conduct manufacturer-required functional checks where needed. Absence of dashboard warning lamps is not the sole readiness criterion."
+      },
+      {
+        "heading": "Comparing shop proposals",
+        "body": "Compare written estimates for parts, repair method, diagnostics, refinishing and additional operations. Clarify required checks and sublet work. A cheap initial estimate may omit operations discovered during teardown.\n\nVerify registration through California DCA. Ask about warranty and complaint procedures. BAR registration is different from manufacturer certification."
+      },
+      {
+        "heading": "Hypothetical example: front corner repair",
+        "body": "An impact damages the bumper, fender and headlamp. Initial inspection finds shifted gaps. Authorized teardown reveals a deformed guide and prompts a radar mounting position check. The plan is revised using manufacturer procedures. After assembly, lights, mounts and applicable electronic systems are checked. This hypothetical example illustrates why repair cannot be assessed from exterior photos alone."
+      },
+      {
+        "heading": "FAQ: Are OEM parts mandatory?",
+        "body": "Not in all cases. Choice depends on applicable requirements, technical suitability and coverage."
+      },
+      {
+        "heading": "FAQ: Can I verify shop registration?",
+        "body": "Yes, through the official California Department of Consumer Affairs registry."
+      },
+      {
+        "heading": "FAQ: Why does the price change after teardown?",
+        "body": "Hidden damage becomes accessible. Additional work must be documented and authorized as applicable."
+      },
+      {
+        "heading": "FAQ: Is calibration needed after bumper replacement?",
+        "body": "It depends on sensor locations and the particular manufacturer's procedures."
+      },
+      {
+        "heading": "FAQ: What if the paint shade differs?",
+        "body": "Document the issue under normal lighting and discuss it with the shop. Confirm the proposed remedy."
+      },
+      {
+        "heading": "FAQ: Can I obtain old parts?",
+        "body": "Check applicable rules and exceptions, and request in advance. Some parts must be returned to the supplier or insurer."
+      },
+      {
+        "heading": "FAQ: What should I check at delivery?",
+        "body": "Compare the final invoice with authorized work, inspect bodywork, test affected functions and request diagnostic records."
+      },
+      {
+        "heading": "FAQ: Where can I complain about a shop?",
+        "body": "Document deficiencies and contact the shop first. If needed, review the California Bureau of Automotive Repair complaint process."
+      }
+    ],
+    "sources": [
+      [
+        "California BAR",
+        "https://www.bar.ca.gov/"
+      ],
+      [
+        "Verify registration",
+        "https://search.dca.ca.gov/"
+      ],
+      [
+        "California Department of Insurance",
+        "https://www.insurance.ca.gov/"
+      ]
+    ]
   }
 ]
