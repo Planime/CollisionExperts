@@ -213,9 +213,9 @@ const ukEstimate=await readFile('dist/uk/collision-estimates/index.html','utf8')
 assert.equal((ukEstimate.match(/id="estimate-topic-/g)||[]).length,11,'Ukrainian collision estimate editorial incomplete')
 console.log('Validated '+translatedEditorial.length+' new Ukrainian equivalents, '+ukPaths.length+' Ukrainian sitemap URLs, complete guides and localized navigation.')
 
-// All 78 US Spanish URLs have real localized content and four-way hreflang.
+// All US Spanish URLs have real localized content and four-way hreflang.
 const esPaths=urls.map(u=>new URL(u).pathname).filter(p=>p.startsWith('/es/'))
-assert.equal(esPaths.length,78)
+assert.equal(esPaths.length,79)
 assert.equal(esPaths.length,ruPaths.length)
 assert.equal(esPaths.length,ukPaths.length)
 const esDirectory=await readFile('dist/es/sitemap/index.html','utf8')
@@ -254,4 +254,38 @@ for(const p of ['/es/vehicle-brands/','/es/service-areas/','/es/case-studies/','
 for(const p of ['/es/privacy/','/es/terms/'])assert(spanishForm.includes('href="'+p+'"'),'Missing Spanish form link '+p)
 const esEstimate=await readFile('dist/es/collision-estimates/index.html','utf8')
 assert.equal((esEstimate.match(/id="estimate-topic-/g)||[]).length,11)
-console.log('Validated all 78 Spanish URLs, 64 new translations, language alternates, legal, article and brand section coverage.')
+console.log('Validated all 79 Spanish URLs, 64 new translations, language alternates, legal, article and brand section coverage.')
+
+// Independent appraisal service: four equivalent pages, discovery and working lead form.
+for(const [lang,prefix] of [['en',''],['ru','/ru'],['uk','/uk'],['es-US','/es']]){
+ const path=prefix+'/independent-car-appraisal/'
+ assert(urls.includes(origin+path),path+' missing sitemap URL')
+ const html=await readFile('dist'+path+'index.html','utf8')
+ assert(html.includes('<html lang="'+lang+'">'),path+' wrong locale')
+ assert(html.includes('<link rel="canonical" href="'+origin+path+'">'),path+' wrong canonical')
+ assert.equal((html.match(/<h1[\s>]/g)||[]).length,1)
+ for(const [code,p] of [['en',''],['ru','/ru'],['uk','/uk'],['es-US','/es'],['x-default','']]){
+  const target=p+'/independent-car-appraisal/'
+  assert(html.includes('hreflang="'+code+'" href="'+origin+target+'"'),path+' missing alternate '+code)
+  assert(html.includes('href="'+target+'"')||code==='x-default',path+' missing language switch '+code)
+ }
+ assert(html.includes('href="tel:+19169997975"'))
+ assert(html.includes('href="'+prefix+'/estimate-review/?service=independent-car-appraisal"'))
+ assert(html.includes('appraisal_call_click')&&html.includes('appraisal_request_click'))
+ assert.equal((html.match(/<details>/g)||[]).length,6)
+ for(const [,href] of html.matchAll(/href="(\/[^"#?]*\/)(?:[?#][^"]*)?"/g))assert(urls.includes(origin+href),path+' broken internal URL '+href)
+ const form=await readFile('dist'+prefix+'/estimate-review/index.html','utf8')
+ assert(form.includes('value="independent-car-appraisal"'),path+' missing lead service option')
+ const home=await readFile('dist'+prefix+'/index.html','utf8')
+ const block=home.match(/<section[^>]*id="independent"[^>]*>[\s\S]*?<\/section>/)?.[0]
+ assert(block?.includes('href="'+path+'"'),path+' missing link in existing homepage appraisal block')
+ const directory=await readFile('dist'+prefix+'/sitemap/index.html','utf8')
+ assert(directory.includes('href="'+path+'"'),path+' missing directory link')
+ for(const service of ['collision-estimates','total-loss','appraisal-clause','diminished-value','service-areas/sacramento']){
+  const related=await readFile('dist'+prefix+'/'+service+'/index.html','utf8')
+  assert(related.includes('href="'+path+'"'),path+' missing contextual link from '+service)
+ }
+}
+for(const f of ['llms.txt','llms-full.txt'])assert((await readFile('dist/'+f,'utf8')).includes(origin+'/independent-car-appraisal/'))
+assert((await readFile('dist/vehicle.webp')).length>0,'Appraisal image missing')
+console.log('Validated all four independent appraisal pages, localized links, lead form and GEO discovery.')
