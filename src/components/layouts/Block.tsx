@@ -160,7 +160,7 @@ const Block: FC<BlockProps> = ({
                                 <a className='inline-flex min-h-[48px] items-center justify-center self-center rounded-2xl bg-[#1965ef] px-5 py-3 text-center font-semibold text-white hover:bg-[#174eaa] focus-visible:outline-2 focus-visible:outline-offset-2 md:self-start' href={offerReviewPath}>{lang === 'ru' ? 'Страховая занизила оценку Total Loss?' : lang === 'uk' ? 'Страхова занизила оцінку Total Loss?' : lang === 'es' ? '¿Oferta de pérdida total demasiado baja?' : 'Total loss offer too low?'}</a>
                             )}
                             {isIndependentAppraisal && (
-								<a className='inline-flex min-h-[48px] items-center justify-center self-center rounded-2xl bg-[#1965ef] px-5 py-3 text-center font-semibold text-white hover:bg-[#174eaa] focus-visible:outline-2 focus-visible:outline-offset-2 md:self-start' href={appraisalPath}>{lang === 'ru' ? 'Подробнее об оценке' : lang === 'uk' ? 'Докладніше про оцінку' : lang === 'es' ? 'Ver servicios de tasación' : 'Explore appraisal services'}</a>
+								<a className='inline-flex min-h-[48px] items-center justify-center self-center rounded-2xl bg-[#1965ef] px-5 py-3 text-center font-semibold text-white hover:bg-[#174eaa] focus-visible:outline-2 focus-visible:outline-offset-2 md:self-start' href={appraisalPath}>{lang === 'ru' ? 'Независимая оценка авто в Сакраменто' : lang === 'uk' ? 'Незалежна оцінка авто в Сакраменто' : lang === 'es' ? 'Tasación de autos en Sacramento' : 'Car appraisal in Sacramento'}</a>
 							)}
 							{isEmergencyTowing && (
 								<div className='flex flex-col items-stretch gap-3 md:items-start'>
