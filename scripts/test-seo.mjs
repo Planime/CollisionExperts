@@ -215,7 +215,7 @@ console.log('Validated '+translatedEditorial.length+' new Ukrainian equivalents,
 
 // All US Spanish URLs have real localized content and four-way hreflang.
 const esPaths=urls.map(u=>new URL(u).pathname).filter(p=>p.startsWith('/es/'))
-assert.equal(esPaths.length,79)
+assert.equal(esPaths.length,80)
 assert.equal(esPaths.length,ruPaths.length)
 assert.equal(esPaths.length,ukPaths.length)
 const esDirectory=await readFile('dist/es/sitemap/index.html','utf8')
@@ -254,7 +254,7 @@ for(const p of ['/es/vehicle-brands/','/es/service-areas/','/es/case-studies/','
 for(const p of ['/es/privacy/','/es/terms/'])assert(spanishForm.includes('href="'+p+'"'),'Missing Spanish form link '+p)
 const esEstimate=await readFile('dist/es/collision-estimates/index.html','utf8')
 assert.equal((esEstimate.match(/id="estimate-topic-/g)||[]).length,11)
-console.log('Validated all 79 Spanish URLs, 64 new translations, language alternates, legal, article and brand section coverage.')
+console.log('Validated all 80 Spanish URLs, 64 new translations, language alternates, legal, article and brand section coverage.')
 
 // Independent appraisal service: four equivalent pages, discovery and working lead form.
 for(const [lang,prefix] of [['en',''],['ru','/ru'],['uk','/uk'],['es-US','/es']]){
@@ -303,3 +303,48 @@ for(const [lang,prefix] of [['en',''],['ru','/ru'],['uk','/uk'],['es-US','/es']]
 for(const f of ['llms.txt','llms-full.txt'])assert((await readFile('dist/'+f,'utf8')).includes(origin+'/independent-car-appraisal/'))
 assert((await readFile('dist/vehicle.webp')).length>0,'Appraisal image missing')
 console.log('Validated all four independent appraisal pages, localized links, lead form and GEO discovery.')
+
+// Low total loss offer: localized commercial landing pages, correct form routing and case evidence.
+for(const [lang,prefix] of [['en',''],['ru','/ru'],['uk','/uk'],['es-US','/es']]){
+ const path=prefix+'/total-loss-offer-review/'
+ const html=await readFile('dist'+path+'index.html','utf8')
+ assert(urls.includes(origin+path),path+' missing sitemap URL')
+ assert(html.includes('<html lang="'+lang+'">'),path+' wrong locale')
+ assert(html.includes('<link rel="canonical" href="'+origin+path+'">'),path+' wrong canonical')
+ assert.equal((html.match(/<h1[\s>]/g)||[]).length,1)
+ const header=html.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0]||''
+ const menu=header.match(/<details class="appraisal-language">[\s\S]*?<\/details>/)?.[0]||''
+ assert(menu,path+' missing shared header language dropdown')
+ assert.equal((menu.match(/<a\s/g)||[]).length,4)
+ for(const [code,p] of [['en',''],['ru','/ru'],['uk','/uk'],['es-US','/es'],['x-default','']]){
+  const target=p+'/total-loss-offer-review/'
+  assert(html.includes('hreflang="'+code+'" href="'+origin+target+'"'),path+' missing alternate '+code)
+  if(code!=='x-default'){
+   const link=menu.match(new RegExp('<a[^>]*hreflang="'+code+'"[^>]*>'))?.[0]||''
+   assert(link.includes('href="'+target+'"'),path+' wrong dropdown destination '+code)
+   assert.equal(link.includes('aria-current="page"'),code===lang)
+  }
+ }
+ for(const label of ['$9,047','$11,787','+$2,740 (+30.3%)'])assert(html.includes(label),path+' missing published case data')
+ assert(html.includes('href="'+prefix+'/case-studies/total-loss-valuation-review/"'))
+ assert(html.includes('href="'+prefix+'/estimate-review/?service=total-loss-offer-review"'))
+ assert(html.includes('href="'+prefix+'/estimate-review/?service=appraisal-clause"'))
+ assert(html.includes('href="tel:+19169997975"'))
+ for(const event of ['total_loss_offer_review_click','total_loss_offer_appraisal_clause_click','total_loss_offer_call_click'])assert(html.includes(event))
+ assert.equal((html.match(/<details class="faq">/g)||[]).length,5)
+ for(const [,href] of html.matchAll(/href="(\/[^"#?]*\/)(?:[?#][^"]*)?"/g))assert(urls.includes(origin+href),path+' broken internal URL '+href)
+ const form=await readFile('dist'+prefix+'/estimate-review/index.html','utf8')
+ for(const service of ['total-loss-offer-review','appraisal-clause'])assert(form.includes('value="'+service+'"'),path+' missing form selection '+service)
+ const home=await readFile('dist'+prefix+'/index.html','utf8')
+ const block=home.match(/<section[^>]*id="total"[^>]*>[\s\S]*?<\/section>/)?.[0]
+ assert(block?.includes('href="'+path+'"'),path+' missing existing homepage Total Loss block link')
+ const directory=await readFile('dist'+prefix+'/sitemap/index.html','utf8')
+ assert(directory.includes('href="'+path+'"'),path+' missing directory link')
+ for(const service of ['total-loss','appraisal-clause','independent-car-appraisal','resources/insurance-total-loss-offer-too-low','case-studies/total-loss-valuation-review']){
+  const related=await readFile('dist'+prefix+'/'+service+'/index.html','utf8')
+  assert(related.includes('href="'+path+'"'),path+' missing related page link '+service)
+ }
+}
+for(const f of ['llms.txt','llms-full.txt'])assert((await readFile('dist/'+f,'utf8')).includes(origin+'/total-loss-offer-review/'))
+for(const img of ['total.webp','total@2x.webp'])assert((await readFile('dist/'+img)).length>0,'Total loss image missing: '+img)
+console.log('Validated all four low total loss offer landing pages, case, standard language dropdown, review and appraisal clause form links, sitemap and GEO discovery.')
