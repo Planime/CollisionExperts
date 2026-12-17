@@ -23,6 +23,8 @@ const Block: FC<BlockProps> = ({
 }) => {
 	const {t, lang}=useTranslation()
 	const isEmergencyTowing = id === 'emergency-towing'
+	const isIndependentAppraisal = id === 'independent'
+	const appraisalPath = (lang === 'en' ? '' : '/' + lang) + '/independent-car-appraisal/'
 	const towingPath = (lang === 'en' ? '' : '/' + lang) + '/accident-towing/'
 	const sectionRef = useRef<HTMLDivElement | null>(null)
 	const containerRef = useRef<HTMLDivElement | null>(null)
@@ -149,9 +151,12 @@ const Block: FC<BlockProps> = ({
 					<div className='flex flex-col items-stretch gap-4 md:flex-row md:gap-6 lg:gap-8'>
 						<div
 							ref={textBlockRef}
-							className={`flex-[0_0_44%] rounded-4xl bg-[#F0F1F3] p-8 text-center md:p-12 md:text-left lg:p-[72px] ${isEmergencyTowing ? 'flex flex-col justify-center gap-5 md:min-h-[350px]' : 'md:aspect-square'}`}
+							className={`flex-[0_0_44%] rounded-4xl bg-[#F0F1F3] p-8 text-center md:p-12 md:text-left lg:p-[72px] ${(isEmergencyTowing || isIndependentAppraisal) ? 'flex flex-col justify-center gap-5 md:min-h-[350px]' : 'md:aspect-square'}`}
 						>
 							<p className='leading-normal'>{description}</p>
+							{isIndependentAppraisal && (
+								<a className='inline-flex min-h-[48px] items-center justify-center self-center rounded-2xl bg-[#1965ef] px-5 py-3 text-center font-semibold text-white hover:bg-[#174eaa] focus-visible:outline-2 focus-visible:outline-offset-2 md:self-start' href={appraisalPath}>{lang === 'ru' ? 'Подробнее об оценке' : lang === 'uk' ? 'Докладніше про оцінку' : lang === 'es' ? 'Ver servicios de tasación' : 'Explore appraisal services'}</a>
+							)}
 							{isEmergencyTowing && (
 								<div className='flex flex-col items-stretch gap-3 md:items-start'>
 									<a className='inline-flex min-h-[48px] flex-col items-center justify-center rounded-2xl bg-[#c92329] px-5 py-3 text-center font-semibold text-white hover:bg-[#aa2024] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c92329]' href='tel:+19169997975'>

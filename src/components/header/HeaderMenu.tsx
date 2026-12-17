@@ -23,6 +23,7 @@ export default function HeaderMenu() {
    { label: t('Auto Property Damage Claim Handling'), href: prefix + '/property-damage-claims/' },
   ] },
   { key: 'valuation', label: label('Total Loss & ACV', 'Total Loss и ACV', 'Total Loss та ACV'), entries: [
+   { label: t('Independent Vehicle Appraisals'), href: prefix + '/independent-car-appraisal/' },
    { label: label('Total Loss & Independent ACV Reports', 'Total Loss и независимая оценка ACV', 'Total Loss та незалежна оцінка ACV'), href: prefix + '/total-loss/' },
    { label: t('Appraisal Clause'), href: prefix + '/appraisal-clause/' },
   ] },
