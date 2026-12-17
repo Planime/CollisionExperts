@@ -325,7 +325,7 @@ for(const [lang,prefix] of [['en',''],['ru','/ru'],['uk','/uk'],['es-US','/es']]
    assert.equal(link.includes('aria-current="page"'),code===lang)
   }
  }
- for(const label of ['$9,047','$11,787','+$2,740 (+30.3%)'])assert(html.includes(label),path+' missing published case data')
+ for(const label of ['$9,047','$11,787.71','+$2,740.71 (+30.3%)'])assert(html.includes(label),path+' missing published case data')
  assert(html.includes('href="'+prefix+'/case-studies/total-loss-valuation-review/"'))
  assert(html.includes('href="'+prefix+'/estimate-review/?service=total-loss-offer-review"'))
  assert(html.includes('href="'+prefix+'/estimate-review/?service=appraisal-clause"'))
@@ -348,3 +348,25 @@ for(const [lang,prefix] of [['en',''],['ru','/ru'],['uk','/uk'],['es-US','/es']]
 for(const f of ['llms.txt','llms-full.txt'])assert((await readFile('dist/'+f,'utf8')).includes(origin+'/total-loss-offer-review/'))
 for(const img of ['total.webp','total@2x.webp'])assert((await readFile('dist/'+img)).length>0,'Total loss image missing: '+img)
 console.log('Validated all four low total loss offer landing pages, case, standard language dropdown, review and appraisal clause form links, sitemap and GEO discovery.')
+
+const mustangAssets=['mustang-front-lift.webp','mustang-front-inspection.webp','mustang-airbags.webp','mustang-rear-redacted.webp','mustang-insurer-valuation-redacted.webp','mustang-appraisal-award-redacted.webp']
+for(const filename of mustangAssets){
+ const bytes=await readFile('dist/case-media/mustang/'+filename)
+ assert.equal(bytes.toString('ascii',0,4),'RIFF')
+ assert.equal(bytes.toString('ascii',8,12),'WEBP')
+ assert(bytes.length<200000,'Unoptimized Mustang image: '+filename)
+ // Public evidence must use freshly rasterized images, not an embedded original document.
+ assert(!bytes.includes(Buffer.from('EXIF'))&&!bytes.includes(Buffer.from('XMP ')),'Metadata found in '+filename)
+}
+for(const prefix of ['','/ru','/uk','/es']){
+ const casePath=prefix+'/case-studies/total-loss-valuation-review/'
+ const page=await readFile('dist'+casePath+'index.html','utf8')
+ assert(page.includes('id="mustang-case-evidence"')&&page.includes('id="mustang-valuation-documents"'),casePath)
+ for(const filename of mustangAssets)assert(page.includes('src="/case-media/mustang/'+filename+'"'),casePath+' missing '+filename)
+ for(const value of ['$9,047.00','$11,787.71','$2,740.71'])assert(page.includes(value),casePath+' missing '+value)
+ const listing=await readFile('dist'+prefix+'/case-studies/index.html','utf8')
+ assert(listing.includes('src="/case-media/mustang/mustang-front-lift.webp"'),casePath+' missing real case cover')
+ const offer=await readFile('dist'+prefix+'/total-loss-offer-review/index.html','utf8')
+ assert(offer.includes('href="'+casePath+'#mustang-valuation-documents"')&&offer.includes('src="/case-media/mustang/mustang-front-lift.webp"'),casePath+' missing evidence link')
+}
+console.log('Validated redacted Mustang appraisal evidence and actual inspection photos across all four languages.')
