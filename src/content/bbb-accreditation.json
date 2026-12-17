@@ -1,0 +1,26 @@
+{
+  "profile": "https://www.bbb.org/us/ca/north-highlands/profile/auto-repair-consultants/collision-experts-1156-90107628",
+  "accreditedSince": "2026-12-17",
+  "locales": {
+    "en": {
+      "title": "BBB Accredited Business",
+      "announcement": "Collision Experts has been accredited by the Better Business Bureau since December 17, 2026.",
+      "link": "Verify our BBB accreditation"
+    },
+    "ru": {
+      "title": "Аккредитация BBB",
+      "announcement": "Collision Experts имеет аккредитацию Better Business Bureau с 17 декабря 2026 года.",
+      "link": "Проверить нашу аккредитацию BBB"
+    },
+    "uk": {
+      "title": "Акредитація BBB",
+      "announcement": "Collision Experts має акредитацію Better Business Bureau з 17 грудня 2026 року.",
+      "link": "Перевірити нашу акредитацію BBB"
+    },
+    "es": {
+      "title": "Empresa acreditada por BBB",
+      "announcement": "Collision Experts cuenta con la acreditación de Better Business Bureau desde el 17 de diciembre de 2026.",
+      "link": "Verificar nuestra acreditación BBB"
+    }
+  }
+}
