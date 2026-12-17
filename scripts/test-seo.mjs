@@ -401,3 +401,42 @@ for(const prefix of ['','/ru','/uk','/es']){
  }
 }
 console.log('Validated calculator arithmetic, invalid inputs, expired transfers, and generated localized JavaScript.')
+
+// The homepage accident helper provides crawlable, localized routes with
+// native disclosures, without replacing the existing emergency towing section.
+const accidentHelperServices = ['accident-towing','collision-estimates','total-loss-offer-review','total-loss','diminished-value','independent-car-appraisal']
+for(const [prefix,heading,firstLabel,lastLabel] of [
+ ['', 'What happened to your car?', 'I need towing after an accident', 'I need an independent auto appraisal'],
+ ['/ru','Что произошло с вашим автомобилем?', 'Нужен эвакуатор после ДТП', 'Нужна независимая автооценка'],
+ ['/uk','Що сталося з вашим автомобілем?', 'Потрібен евакуатор після ДТП', 'Потрібна незалежна оцінка авто'],
+ ['/es','¿Qué le pasó a su auto?', 'Necesito una grúa después de un choque', 'Necesito una tasación independiente'],
+]){
+ const home=await readFile('dist'+prefix+'/index.html','utf8')
+ const helper=home.match(/<section[^>]*id="accident-helper"[^>]*>[\s\S]*?<\/section>/)?.[0]
+ assert(helper,prefix+' missing homepage accident helper')
+ assert.equal((home.match(/id="accident-helper"/g)||[]).length,1,prefix+' duplicate accident helper')
+ for(const marker of [heading,firstLabel,lastLabel,'911','aria-labelledby="accident-helper-heading"']) assert(helper.includes(marker),prefix+' missing helper content: '+marker)
+ assert.equal((helper.match(/<details[\s>]/g)||[]).length,6,prefix+' helper must have six situations')
+ assert.equal((helper.match(/<summary[\s>]/g)||[]).length,6,prefix+' helper must have six disclosure controls')
+ assert(!/<details[^>]*\sopen(?:=|\s|>)/.test(helper),prefix+' helper must start collapsed')
+ const form=await readFile('dist'+prefix+'/estimate-review/index.html','utf8')
+ assert(form.includes("lead_origin:'accident_helper'"),prefix+' missing helper lead origin')
+ for(const slug of accidentHelperServices){
+  const detail=helper.match(new RegExp('<details[^>]*data-accident-helper-service="'+slug+'"[^>]*>[\\s\\S]*?<\\/details>'))?.[0]
+  assert(detail,prefix+' missing helper situation '+slug)
+  const servicePath=prefix+'/'+slug+'/'
+  assert(urls.includes(origin+servicePath),servicePath+' not in sitemap')
+  assert(detail.includes('href="'+servicePath+'?from=accident-helper'),prefix+' missing helper service destination '+slug)
+  if(slug==='accident-towing'){
+   assert(detail.includes('href="tel:+19169997975"'),prefix+' helper missing towing phone')
+  }else{
+   assert(detail.includes('href="'+prefix+'/estimate-review/?service='+slug+'&amp;from=accident-helper"'),prefix+' helper missing matching form '+slug)
+   assert(form.includes('value="'+slug+'"'),prefix+' form lacks helper service '+slug)
+  }
+  if(slug==='total-loss-offer-review') assert(detail.includes('#offer-calculator"'),prefix+' helper missing calculator link')
+ }
+ for(const [,href] of helper.matchAll(/href="(\/[^"]+)"/g)){
+  assert(urls.includes(origin+new URL(href.replaceAll('&amp;','&'),origin).pathname),prefix+' broken helper link '+href)
+ }
+}
+console.log('Validated localized, accessible accident helper disclosures, service routes and preselected request forms on all four homepages.')
