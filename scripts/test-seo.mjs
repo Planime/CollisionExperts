@@ -84,7 +84,7 @@ console.log('Validated '+spanishSlugs.length+' US Spanish pages, reciprocal lang
 // Spanish home must be the same hydrated React home as other locales,
 // not the standalone detail-page design.
 const spanishHomepage=await readFile('dist/es/index.html','utf8')
-for(const marker of ['id="root"','id="hero"','/hero-bg.webp','id="service"','id="feedback"','id="payment"','id="faq"','id="contact"','id="spanish-services-heading"','id="emergency-towing"','value="es" selected=""','Estimados independientes de daños de auto en Sacramento','Cómo funciona','Preguntas frecuentes','Grúa de emergencia 24/7']){
+for(const marker of ['id="root"','id="hero"','/case-media/mustang/mustang-front-lift.webp','id="service"','id="feedback"','id="payment"','id="faq"','id="contact"','id="spanish-services-heading"','id="emergency-towing"','value="es" selected=""','Estimados independientes de daños de auto en Sacramento','Cómo funciona','Preguntas frecuentes','Grúa de emergencia 24/7']){
  assert(spanishHomepage.includes(marker),'Spanish homepage missing shared layout or content: '+marker)
 }
 assert(!spanishHomepage.includes('class="es-hero"'),'Spanish homepage still uses old standalone layout')
@@ -402,28 +402,54 @@ for(const prefix of ['','/ru','/uk','/es']){
 }
 console.log('Validated calculator arithmetic, invalid inputs, expired transfers, and generated localized JavaScript.')
 
-// The homepage accident helper provides crawlable, localized routes with
-// native disclosures, without replacing the existing emergency towing section.
-const accidentHelperServices = ['accident-towing','collision-estimates','total-loss-offer-review','total-loss','diminished-value','independent-car-appraisal']
-for(const [prefix,heading,firstLabel,lastLabel] of [
- ['', 'What happened to your car?', 'I need towing after an accident', 'I need an independent auto appraisal'],
- ['/ru','Что произошло с вашим автомобилем?', 'Нужен эвакуатор после ДТП', 'Нужна независимая автооценка'],
- ['/uk','Що сталося з вашим автомобілем?', 'Потрібен евакуатор після ДТП', 'Потрібна незалежна оцінка авто'],
- ['/es','¿Qué le pasó a su auto?', 'Necesito una grúa después de un choque', 'Necesito una tasación independiente'],
+// The homepage now presents a shorter value proposition and a documented
+// example of the difference between vehicle valuation and net payout.
+for(const [prefix,heading,request,next,caseLabel] of [
+ ['', 'Independent Auto Damage Appraisals', 'Request an independent review', 'Find the right service', 'A real total loss appraisal'],
+ ['/ru','Независимая оценка авто после ДТП в Сакраменто','Запросить независимую оценку','Подобрать услугу','Реальный кейс Total Loss'],
+ ['/uk','Незалежна оцінка авто після ДТП у Сакраменто','Запросити незалежну оцінку','Обрати послугу','Реальний випадок Total Loss'],
+ ['/es','Estimados independientes de daños de auto en Sacramento','Solicitar una revisión independiente','Elegir el servicio adecuado','Caso real de tasación por pérdida total'],
+]){
+ const home=await readFile('dist'+prefix+'/index.html','utf8')
+ const hero=home.match(/<section[^>]*id="homepage-intro"[^>]*>[\s\S]*?<\/section>/)?.[0]
+ assert(hero,prefix+' missing homepage intro')
+ assert.equal((home.match(/<h1[\s>]/g)||[]).length,1,prefix+' homepage must have one H1')
+ assert(!hero.includes('h-screen'),prefix+' hero must not force full screen height')
+ for (const marker of [heading,request,next,caseLabel,'$9,047.00','$11,787.71','+$2,740.71 (+30.3%)','href="#accident-helper"','href="'+prefix+'/estimate-review/"','href="'+prefix+'/accident-towing/"','href="'+prefix+'/case-studies/total-loss-valuation-review/#mustang-valuation-documents"','src="/case-media/mustang/mustang-front-lift.webp"']){
+  assert(hero.includes(marker),prefix+' homepage hero missing '+marker)
+ }
+ const evidence=await readFile('dist'+prefix+'/case-studies/total-loss-valuation-review/index.html','utf8')
+ assert(evidence.includes('id="mustang-valuation-documents"'),prefix+' missing underlying case evidence')
+}
+console.log('Validated compact homepage hero, localized CTAs and documented Mustang valuation evidence across four languages.')
+
+// The homepage helper uses visible descriptions and a shared result area
+// containing localized links, preselected forms, and a no-JavaScript fallback.
+const accidentHelperServices = ['accident-towing','collision-estimates','insurance-supplements','collision-repair','total-loss-offer-review','total-loss','diminished-value','independent-car-appraisal']
+for(const [prefix,heading,firstLabel,lastLabel,supplementLabel] of [
+ ['', 'How can we help after an accident?', 'I need towing after an accident', 'I need an independent auto appraisal','My insurance repair estimate is too low'],
+ ['/ru','Чем мы можем помочь после ДТП?', 'Нужен эвакуатор после ДТП', 'Нужна независимая автооценка','Страховая занизила эстимейт ремонта'],
+ ['/uk','Чим ми можемо допомогти після ДТП?', 'Потрібен евакуатор після ДТП', 'Потрібна незалежна оцінка авто','Страхова занизила кошторис ремонту'],
+ ['/es','¿Cómo podemos ayudarle después de un choque?', 'Necesito una grúa después de un choque', 'Necesito una tasación independiente','El estimado de reparación del seguro es demasiado bajo'],
 ]){
  const home=await readFile('dist'+prefix+'/index.html','utf8')
  const helper=home.match(/<section[^>]*id="accident-helper"[^>]*>[\s\S]*?<\/section>/)?.[0]
  assert(helper,prefix+' missing homepage accident helper')
  assert.equal((home.match(/id="accident-helper"/g)||[]).length,1,prefix+' duplicate accident helper')
- for(const marker of [heading,firstLabel,lastLabel,'911','aria-labelledby="accident-helper-heading"']) assert(helper.includes(marker),prefix+' missing helper content: '+marker)
- assert.equal((helper.match(/<details[\s>]/g)||[]).length,6,prefix+' helper must have six situations')
- assert.equal((helper.match(/<summary[\s>]/g)||[]).length,6,prefix+' helper must have six disclosure controls')
- assert(!/<details[^>]*\sopen(?:=|\s|>)/.test(helper),prefix+' helper must start collapsed')
+ for(const marker of [heading,firstLabel,lastLabel,supplementLabel,'911','aria-labelledby="accident-helper-heading"','<noscript>']) assert(helper.includes(marker),prefix+' missing helper content: '+marker)
+ assert.equal((helper.match(/<button[^>]*data-accident-helper-service=/g)||[]).length,8,prefix+' helper must have eight situations')
+ assert.equal((helper.match(/data-helper-preview=/g)||[]).length,8,prefix+' helper descriptions must be visible on the cards')
+ const panels=[...helper.matchAll(/<div[^>]*data-accident-helper-panel="([^"]+)"[^>]*>/g)]
+ assert.equal(panels.length,8,prefix+' helper must have eight result panels')
  const form=await readFile('dist'+prefix+'/estimate-review/index.html','utf8')
  assert(form.includes("lead_origin:'accident_helper'"),prefix+' missing helper lead origin')
  for(const slug of accidentHelperServices){
-  const detail=helper.match(new RegExp('<details[^>]*data-accident-helper-service="'+slug+'"[^>]*>[\\s\\S]*?<\\/details>'))?.[0]
-  assert(detail,prefix+' missing helper situation '+slug)
+  const button=helper.match(new RegExp('<button[^>]*data-accident-helper-service="'+slug+'"[^>]*>[\s\S]*?<\/button>'))?.[0]
+  assert(button?.includes('aria-expanded="false"')&&button.includes('aria-controls="helper-panel-'+slug+'"')&&button.includes('data-helper-preview'),prefix+' missing accessible card or preview '+slug)
+  const i=panels.findIndex(m=>m[1]===slug)
+  assert(i>=0,prefix+' missing helper panel '+slug)
+  assert(panels[i][0].includes('hidden=""'),prefix+' result panel must start hidden '+slug)
+  const detail=helper.slice(panels[i].index,panels[i+1]?.index??helper.indexOf('<noscript>'))
   const servicePath=prefix+'/'+slug+'/'
   assert(urls.includes(origin+servicePath),servicePath+' not in sitemap')
   assert(detail.includes('href="'+servicePath+'?from=accident-helper'),prefix+' missing helper service destination '+slug)
@@ -439,4 +465,4 @@ for(const [prefix,heading,firstLabel,lastLabel] of [
   assert(urls.includes(origin+new URL(href.replaceAll('&amp;','&'),origin).pathname),prefix+' broken helper link '+href)
  }
 }
-console.log('Validated localized, accessible accident helper disclosures, service routes and preselected request forms on all four homepages.')
+console.log('Validated eight localized, accessible accident helper cards with visible descriptions, service routes and preselected request forms.')

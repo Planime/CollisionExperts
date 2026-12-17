@@ -43,7 +43,8 @@ function Home() {
 
 				</div>
 
-				<Container className='my-6 md:my-8'>
+				<div className='mt-3 mb-5 md:mt-5 md:mb-8'>
+                <Container>
                     <section aria-label={lang === 'ru' ? 'Наш опыт' : lang === 'uk' ? 'Наш досвід' : t('Our expertise')} className='grid grid-cols-2 gap-3 rounded-2xl border border-gray-200 bg-white p-4 text-center md:grid-cols-4 md:p-6'>
                         {[
                             ['1,000+', lang === 'ru' ? 'Кейсов в работе за годы опыта' : lang === 'uk' ? 'Кейсів за роки досвіду' : t('Cases handled')],
@@ -53,6 +54,7 @@ function Home() {
                         ].map(([title,description]) => <div key={title} className='p-2'><p className='text-lg font-bold text-[#1C68FF] md:text-2xl'>{title}</p><p className='mt-1 text-xs text-slate-600 md:text-sm'>{description}</p></div>)}
                     </section>
                 </Container>
+                </div>
                 <AccidentHelper />
                 {lang === 'es' && (
                     <Container className='my-12 md:my-16'><section aria-labelledby='spanish-services-heading'>
