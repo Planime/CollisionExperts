@@ -134,7 +134,7 @@ export default function AccidentHelper() {
     }
 
     return (
-        <Container className='my-6 md:my-10'>
+        <Container className='pb-8 md:pb-12'>
             <section id='accident-helper' aria-labelledby='accident-helper-heading' className='rounded-3xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6 md:p-8'>
                 <h2 id='accident-helper-heading' className='text-2xl font-semibold leading-tight md:text-3xl'>{text.heading}</h2>
                 <p className='mt-2 text-sm text-slate-600 md:text-base'>{text.intro}</p>

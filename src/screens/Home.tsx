@@ -44,7 +44,7 @@ function Home() {
 
 				</div>
 
-				<Container className='my-6 md:my-8'>
+				<Container className='pt-6 pb-6 md:pt-10 md:pb-10'>
                     <section aria-label={lang === 'ru' ? 'Наш опыт' : lang === 'uk' ? 'Наш досвід' : t('Our expertise')} className='grid grid-cols-2 gap-3 rounded-2xl border border-gray-200 bg-white p-4 text-center md:grid-cols-4 md:p-6'>
                         {[
                             ['1,000+', lang === 'ru' ? 'Кейсов в работе за годы опыта' : lang === 'uk' ? 'Кейсів за роки досвіду' : t('Cases handled')],
@@ -54,13 +54,13 @@ function Home() {
                         ].map(([title,description]) => <div key={title} className='p-2'><p className='text-lg font-bold text-[#1C68FF] md:text-2xl'>{title}</p><p className='mt-1 text-xs text-slate-600 md:text-sm'>{description}</p></div>)}
                     </section>
                 </Container>
-                <Container className='my-6 md:my-8'>
-                    <aside id='bbb-accreditation' className='flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between md:p-6' aria-labelledby='bbb-accreditation-title'>
-                        <div>
-                            <h2 id='bbb-accreditation-title' className='text-lg font-semibold text-[#1554D1]'>{bbb.locales[lang].title}</h2>
+                <Container className='pb-8 md:pb-12'>
+                    <aside id='bbb-accreditation' className='flex flex-col gap-4 rounded-xl border border-[#D8E5FB] border-l-4 border-l-[#1554D1] bg-[#F0F5FF] px-4 py-4 sm:flex-row sm:items-center sm:justify-between md:px-6 md:py-5' aria-labelledby='bbb-accreditation-title'>
+                        <div className='min-w-0'>
+                            <h2 id='bbb-accreditation-title' className='text-lg font-semibold text-[#173D84]'>{bbb.locales[lang].title}</h2>
                             <p className='mt-1 text-sm leading-normal text-slate-600'>{bbb.locales[lang].announcement}</p>
                         </div>
-                        <a className='shrink-0 text-sm font-semibold text-[#1554D1] underline' href={bbb.profile} target='_blank' rel='noopener noreferrer'>{bbb.locales[lang].link}</a>
+                        <a className='inline-flex min-h-11 w-fit max-w-full shrink-0 items-center justify-center rounded-lg border border-[#A8C2EF] bg-white px-4 py-2 text-center text-sm font-semibold text-[#1554D1] transition-colors hover:bg-[#E4EDFD] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1554D1] sm:max-w-[40%]' href={bbb.profile} target='_blank' rel='noopener noreferrer'>{bbb.locales[lang].link}</a>
                     </aside>
                 </Container>
                 <AccidentHelper />
