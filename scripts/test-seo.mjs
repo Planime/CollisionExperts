@@ -437,14 +437,15 @@ for(const [prefix,heading,firstLabel,lastLabel,supplementLabel] of [
  assert(helper,prefix+' missing homepage accident helper')
  assert.equal((home.match(/id="accident-helper"/g)||[]).length,1,prefix+' duplicate accident helper')
  for(const marker of [heading,firstLabel,lastLabel,supplementLabel,'911','aria-labelledby="accident-helper-heading"','<noscript>']) assert(helper.includes(marker),prefix+' missing helper content: '+marker)
- assert.equal((helper.match(/<button[^>]*data-accident-helper-service=/g)||[]).length,8,prefix+' helper must have eight situations')
+ const buttons=[...helper.matchAll(/<button[^>]*data-accident-helper-service="([^"]+)"[^>]*>[\s\S]*?<\/button>/g)]
+ assert.equal(buttons.length,8,prefix+' helper must have eight situations')
  assert.equal((helper.match(/data-helper-preview=/g)||[]).length,8,prefix+' helper descriptions must be visible on the cards')
  const panels=[...helper.matchAll(/<div[^>]*data-accident-helper-panel="([^"]+)"[^>]*>/g)]
  assert.equal(panels.length,8,prefix+' helper must have eight result panels')
  const form=await readFile('dist'+prefix+'/estimate-review/index.html','utf8')
  assert(form.includes("lead_origin:'accident_helper'"),prefix+' missing helper lead origin')
  for(const slug of accidentHelperServices){
-  const button=helper.match(new RegExp('<button[^>]*data-accident-helper-service="'+slug+'"[^>]*>[\s\S]*?<\/button>'))?.[0]
+  const button=buttons.find(m=>m[1]===slug)?.[0]
   assert(button?.includes('aria-expanded="false"')&&button.includes('aria-controls="helper-panel-'+slug+'"')&&button.includes('data-helper-preview'),prefix+' missing accessible card or preview '+slug)
   const i=panels.findIndex(m=>m[1]===slug)
   assert(i>=0,prefix+' missing helper panel '+slug)
