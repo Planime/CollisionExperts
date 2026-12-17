@@ -274,7 +274,12 @@ for(const [lang,prefix] of [['en',''],['ru','/ru'],['uk','/uk'],['es-US','/es']]
  assert(html.includes('href="'+prefix+'/estimate-review/?service=independent-car-appraisal"'))
  assert(html.includes('appraisal_call_click')&&html.includes('appraisal_request_click'))
  const main=html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0]||''
- assert.equal((main.match(/<details>/g)||[]).length,6)
+ assert.equal((main.match(/<details>/g)||[]).length,8)
+ assert(main.includes('id="appraisal-method"')&&main.includes('id="appraisal-case"'),path+' missing appraisal methodology or case evidence')
+ assert(main.includes('src="/case-media/mustang/mustang-front-lift.webp"'),path+' missing real appraisal photo')
+ for(const value of ['$9,047.00','$11,787.71','+$2,740.71'])assert(main.includes(value),path+' missing documented value '+value)
+ assert(main.includes('href="'+prefix+'/case-studies/total-loss-valuation-review/#mustang-valuation-documents"'),path+' missing redacted appraisal document link')
+ if(lang==='en'){assert(html.includes('<title>Car Appraisal in Sacramento, CA | Collision Experts</title>'));assert(main.includes('<h1>Independent Car Appraisal in Sacramento, CA</h1>'))}
  const header=html.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0]||''
  const originalHeader=(await readFile('dist'+prefix+'/total-loss/index.html','utf8')).match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0]||''
  const menu=header.match(/<details class="appraisal-language">[\s\S]*?<\/details>/)?.[0]||''
@@ -294,11 +299,14 @@ for(const [lang,prefix] of [['en',''],['ru','/ru'],['uk','/uk'],['es-US','/es']]
  const home=await readFile('dist'+prefix+'/index.html','utf8')
  const block=home.match(/<section[^>]*id="independent"[^>]*>[\s\S]*?<\/section>/)?.[0]
  assert(block?.includes('href="'+path+'"'),path+' missing link in existing homepage appraisal block')
+ if(lang==='en')assert(block.includes('Car appraisal in Sacramento'),path+' missing descriptive home anchor')
  const directory=await readFile('dist'+prefix+'/sitemap/index.html','utf8')
  assert(directory.includes('href="'+path+'"'),path+' missing directory link')
- for(const service of ['collision-estimates','total-loss','appraisal-clause','diminished-value','service-areas/sacramento']){
+ for(const service of ['collision-estimates','total-loss','appraisal-clause','diminished-value','service-areas/sacramento','classic-car-appraisals','exotic-car-appraisals','case-studies/total-loss-valuation-review','case-studies']){
   const related=await readFile('dist'+prefix+'/'+service+'/index.html','utf8')
-  assert(related.includes('href="'+path+'"'),path+' missing contextual link from '+service)
+  const contextual=related.match(/<section id="related-appraisal-service">[\s\S]*?<\/section>/)?.[0]||''
+  assert(contextual.includes('href="'+path+'"'),path+' missing contextual appraisal link from '+service)
+  assert.equal((related.match(/id="related-appraisal-service"/g)||[]).length,1,path+' duplicate appraisal block '+service)
  }
 }
 for(const f of ['llms.txt','llms-full.txt'])assert((await readFile('dist/'+f,'utf8')).includes(origin+'/independent-car-appraisal/'))
