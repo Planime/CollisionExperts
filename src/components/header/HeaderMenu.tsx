@@ -26,6 +26,7 @@ export default function HeaderMenu() {
    { label: t('Independent Vehicle Appraisals'), href: prefix + '/independent-car-appraisal/' },
    { label: label('Total Loss & Independent ACV Reports', 'Total Loss и независимая оценка ACV', 'Total Loss та незалежна оцінка ACV'), href: prefix + '/total-loss/' },
    { label: t('Appraisal Clause'), href: prefix + '/appraisal-clause/' },
+   { label: lang === 'es' ? 'Oferta de pérdida total baja' : label('Low Total Loss Offer Review','Заниженная оценка Total Loss','Занижена оцінка Total Loss'), href: prefix + '/total-loss-offer-review/' },
   ] },
   { key: 'resources', label: label('Resources', 'Полезное', 'Корисне'), entries: [
    { label: label('Articles & Guides', 'Статьи и руководства', 'Статті та посібники'), href: prefix + '/resources/' },
