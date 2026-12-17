@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mustangCover } from './mustang-case-evidence.mjs'
 
 const slug = 'independent-car-appraisal'
 const address = '6315 Watt Ave #117, North Highlands, CA 95660'
@@ -14,10 +15,11 @@ const json = value => JSON.stringify(value).replace(/</g, '\\u003c')
 
 const copy = {
  en: {
-  title:'Independent Car Appraisal in Sacramento',
-  description:'Independent car appraisal in Sacramento. Review vehicle market value, collision damage, total loss ACV and diminished value with Collision Experts.',
+  title:'Independent Car Appraisal in Sacramento, CA',
+  seoTitle:'Car Appraisal in Sacramento, CA | Collision Experts',
+  description:'Independent car appraisal in Sacramento, CA. Compare vehicle market value, total loss ACV, collision damage and diminished value. Request an appraisal.',
   home:'Home', nav:'Independent Car Appraisal', language:'Language', call:'Call us', request:'Request an appraisal', alt:'Vehicle appraisal and damage assessment',
-  intro:'Need an independent opinion about what your car is worth or how much its damage should cost to repair? Collision Experts provides vehicle appraisal and damage assessment services in Greater Sacramento. We review the available evidence, explain our findings and help you choose the right type of report.',
+  intro:'Need to know what your car is worth, challenge an insurance valuation or document collision damage? Collision Experts is a local independent car appraisal and damage assessment service in North Highlands, serving Sacramento and surrounding communities. We review vehicle-specific evidence and explain the right type of report before you authorize work.',
   trust:'North Highlands, CA · English, Russian and Ukrainian',
   overviewTitle:'Choose the right vehicle appraisal',
   overview:'A repair estimate and a market value appraisal answer different questions. Tell us why you need the report so we can define its scope before you authorize any work.',
@@ -176,6 +178,162 @@ const copy = {
 }
 
 // Reuse the existing service header so the navigation labels stay in sync.
+// Evidence-led appraisal content shared across the four existing canonical URLs.
+const appraisalDetails = {
+  "en": {
+    "methodTitle": "How we evaluate a car's market value",
+    "methodIntro": "A price from an online calculator is a starting point, not a vehicle-specific appraisal. Our analysis starts with the purpose and relevant valuation date, then looks at evidence for your particular car.",
+    "method": [
+      [
+        "Identify the exact vehicle",
+        "We check VIN, trim, drivetrain, factory options, mileage, condition, prior damage and documented upgrades. A vehicle with the wrong trim or mileage is not a useful comparison."
+      ],
+      [
+        "Compare relevant market evidence",
+        "For a market-value assignment, we look for comparable vehicles based on year, configuration, mileage, condition and the relevant market. We explain meaningful differences rather than treating asking prices as confirmed sales."
+      ],
+      [
+        "Explain the findings",
+        "We distinguish facts from assumptions and document adjustments and limitations. If photos or records do not establish condition, we discuss an in-person inspection before drawing conclusions."
+      ]
+    ],
+    "caseTitle": "Real car appraisal case: 2011 Ford Mustang",
+    "caseIntro": "An insurance valuation review resulted in an agreed actual cash value of $11,787.71, compared with the initial base vehicle value of $9,047.00. See the actual inspection and original redacted valuation documents.",
+    "initial": "Initial base value",
+    "final": "Agreed ACV",
+    "difference": "Value difference",
+    "caseNote": "This is a comparison of vehicle values, not the net insurance payment. Individual results vary; no increase is guaranteed.",
+    "caseLink": "View the real appraisal case and redacted documents",
+    "caseAlt": "2011 Ford Mustang on a lift during the documented inspection",
+    "relatedText": "Need a broader vehicle value or damage appraisal? Explore our independent car appraisal services in Sacramento to choose the appropriate report.",
+    "relatedLabel": "Car appraisal in Sacramento",
+    "faqs": [
+      [
+        "What is the difference between a car appraisal and a repair estimate?",
+        "A value appraisal addresses what the car is worth for a defined purpose and date. A repair estimate addresses the parts, labor and procedures needed to repair damage. We confirm which report you need before work begins."
+      ],
+      [
+        "Can I request an appraisal if I am buying or selling a car?",
+        "Contact us with the vehicle details and your intended use. We can discuss the appropriate market-value assignment and confirm whether the requested report is within our scope."
+      ]
+    ]
+  },
+  "ru": {
+    "methodTitle": "Как мы определяем рыночную стоимость автомобиля",
+    "methodIntro": "Цена из онлайн-калькулятора - это отправная точка, а не индивидуальная оценка автомобиля. Сначала определяем цель и дату оценки, затем изучаем доказательства, относящиеся именно к вашему авто.",
+    "method": [
+      [
+        "Проверяем характеристики автомобиля",
+        "Уточняем VIN, модификацию, привод, комплектацию, пробег, состояние, предыдущие повреждения и подтвержденные доработки. Автомобиль с другой комплектацией или пробегом не всегда подходит для сравнения."
+      ],
+      [
+        "Анализируем рынок",
+        "Для оценки стоимости подбираем аналоги по году, комплектации, пробегу, состоянию и соответствующему рынку. Объясняем существенные различия, не выдавая цены объявлений за подтвержденные продажи."
+      ],
+      [
+        "Обосновываем выводы",
+        "Разделяем факты и допущения, описываем корректировки и ограничения. Если по фотографиям и документам невозможно установить состояние, обсуждаем очный осмотр."
+      ]
+    ],
+    "caseTitle": "Реальный кейс оценки: Ford Mustang 2011 года",
+    "caseIntro": "В результате пересмотра страховой оценки согласованная рыночная стоимость (ACV) составила $11,787.71 вместо первоначальной базовой оценки $9,047.00. Посмотрите реальные фотографии осмотра и оригинальные документы с удаленными личными данными.",
+    "initial": "Первоначальная стоимость",
+    "final": "Согласованная ACV",
+    "difference": "Разница в стоимости",
+    "caseNote": "Это сравнение стоимости автомобиля, а не чистой страховой выплаты. Результат индивидуален; увеличение суммы не гарантируется.",
+    "caseLink": "Посмотреть реальный кейс и обезличенные документы",
+    "caseAlt": "Ford Mustang 2011 года на подъемнике во время осмотра",
+    "relatedText": "Нужна комплексная оценка стоимости или повреждений? Узнайте о независимой автооценке в Сакраменто и выберите подходящий отчет.",
+    "relatedLabel": "Независимая оценка авто в Сакраменто",
+    "faqs": [
+      [
+        "Чем оценка стоимости отличается от эстимейта ремонта?",
+        "Оценка стоимости отвечает на вопрос о стоимости автомобиля на определенную дату и для конкретной цели. Эстимейт рассчитывает детали, трудозатраты и необходимые ремонтные процедуры. До начала работ согласуем нужный вид отчета."
+      ],
+      [
+        "Можно заказать оценку при покупке или продаже машины?",
+        "Сообщите данные автомобиля и цель оценки. Мы обсудим подходящий вид рыночной оценки и подтвердим, входит ли он в объем наших услуг."
+      ]
+    ]
+  },
+  "uk": {
+    "methodTitle": "Як ми визначаємо ринкову вартість автомобіля",
+    "methodIntro": "Ціна з онлайн-калькулятора - це відправна точка, а не індивідуальна оцінка автомобіля. Спочатку визначаємо мету й дату оцінки, а потім вивчаємо докази саме щодо вашого авто.",
+    "method": [
+      [
+        "Перевіряємо характеристики автомобіля",
+        "Уточнюємо VIN, модифікацію, привід, комплектацію, пробіг, стан, попередні пошкодження та задокументовані доопрацювання. Автомобіль з іншою комплектацією чи пробігом не завжди придатний для порівняння."
+      ],
+      [
+        "Аналізуємо ринок",
+        "Для оцінки вартості підбираємо аналоги за роком, комплектацією, пробігом, станом і відповідним ринком. Пояснюємо суттєві відмінності, не видаючи ціни оголошень за підтверджені продажі."
+      ],
+      [
+        "Обґрунтовуємо висновки",
+        "Розділяємо факти та припущення, описуємо коригування й обмеження. Якщо фото й документи не дають визначити стан, обговорюємо очний огляд."
+      ]
+    ],
+    "caseTitle": "Реальний кейс оцінки: Ford Mustang 2011 року",
+    "caseIntro": "Після перегляду страхової оцінки погоджена ринкова вартість (ACV) становила $11,787.71 замість початкової базової оцінки $9,047.00. Перегляньте реальні фотографії огляду й оригінальні документи з прихованими особистими даними.",
+    "initial": "Початкова вартість",
+    "final": "Погоджена ACV",
+    "difference": "Різниця у вартості",
+    "caseNote": "Це порівняння вартості автомобіля, а не чистої страхової виплати. Результат індивідуальний; збільшення суми не гарантується.",
+    "caseLink": "Переглянути реальний кейс і знеособлені документи",
+    "caseAlt": "Ford Mustang 2011 року на підйомнику під час огляду",
+    "relatedText": "Потрібна комплексна оцінка вартості або пошкоджень? Дізнайтеся про незалежну оцінку авто в Сакраменто та оберіть відповідний звіт.",
+    "relatedLabel": "Незалежна оцінка авто в Сакраменто",
+    "faqs": [
+      [
+        "Чим оцінка вартості відрізняється від кошторису ремонту?",
+        "Оцінка вартості відповідає на питання про вартість автомобіля на певну дату й для конкретної мети. Кошторис визначає деталі, трудовитрати та необхідні ремонтні процедури. До початку робіт погодимо потрібний вид звіту."
+      ],
+      [
+        "Чи можна замовити оцінку під час купівлі або продажу авто?",
+        "Повідомте дані автомобіля та мету оцінки. Обговоримо відповідний вид ринкової оцінки й підтвердимо, чи входить він до наших послуг."
+      ]
+    ]
+  },
+  "es": {
+    "methodTitle": "Cómo determinamos el valor de mercado de un auto",
+    "methodIntro": "El precio de una calculadora en línea es un punto de partida, no una tasación individual. Primero definimos el propósito y la fecha de valoración, y luego revisamos la evidencia de su vehículo.",
+    "method": [
+      [
+        "Identificamos el vehículo exacto",
+        "Verificamos VIN, versión, tracción, equipo de fábrica, millaje, estado, daños anteriores y modificaciones documentadas. Un auto con una versión o millaje distintos no siempre es un comparable adecuado."
+      ],
+      [
+        "Revisamos la evidencia del mercado",
+        "Para una valoración de mercado, buscamos comparables por año, configuración, millaje, estado y mercado pertinente. Explicamos las diferencias importantes sin confundir precios anunciados con ventas confirmadas."
+      ],
+      [
+        "Explicamos los resultados",
+        "Distinguimos hechos de supuestos y documentamos los ajustes y limitaciones. Si las fotos y los documentos no permiten determinar el estado, conversamos sobre una inspección presencial."
+      ]
+    ],
+    "caseTitle": "Caso real de tasación: Ford Mustang 2011",
+    "caseIntro": "Tras revisar la valoración de la aseguradora, se acordó un valor real en efectivo (ACV) de $11,787.71 frente al valor base inicial de $9,047.00. Vea las fotos reales de la inspección y los documentos originales con datos personales ocultos.",
+    "initial": "Valor base inicial",
+    "final": "ACV acordado",
+    "difference": "Diferencia de valor",
+    "caseNote": "Se comparan valores del vehículo, no el pago neto del seguro. Los resultados varían; no se garantiza un aumento.",
+    "caseLink": "Ver el caso real y los documentos con datos ocultos",
+    "caseAlt": "Ford Mustang 2011 en un elevador durante la inspección",
+    "relatedText": "¿Necesita una valoración del auto o de los daños más completa? Explore nuestros servicios de tasación independiente en Sacramento para elegir el informe adecuado.",
+    "relatedLabel": "Tasación independiente de autos en Sacramento",
+    "faqs": [
+      [
+        "¿Cuál es la diferencia entre una tasación y un estimado de reparación?",
+        "La tasación determina el valor del auto para una fecha y un propósito específicos. El estimado calcula las piezas, la mano de obra y los procedimientos de reparación necesarios. Confirmamos el tipo de informe antes de comenzar."
+      ],
+      [
+        "¿Puedo solicitar una tasación si voy a comprar o vender un auto?",
+        "Comuníquese con nosotros y comparta los datos del vehículo y el uso previsto. Podemos conversar sobre la valoración de mercado adecuada y confirmar si el informe está dentro de nuestro alcance."
+      ]
+    ]
+  }
+}
+
 const headerLanguageLabels={en:'EN',ru:'RU',uk:'UA',es:'Español (US)'}
 export async function localizedServiceHeader(lang,targetSlug=slug){
  const source=await readFile('dist'+pathFor(lang,'total-loss')+'index.html','utf8')
@@ -199,6 +357,7 @@ export const serviceLandingHeaderCss = `
 
 const css = `
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#17212e;background:#f7f7f8;line-height:1.6}a{color:#174eaa;text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid #1c60cf;outline-offset:4px}nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:14px}nav a[aria-current=page]{font-weight:700;color:#17212e}.wrap{max-width:1200px;margin:0 auto;padding:0 20px}main{padding-top:24px!important;padding-bottom:48px!important}h1,h2,h3{line-height:1.22;color:#151719;margin:0 0 14px}h1{font-size:clamp(2rem,4.4vw,3.65rem);letter-spacing:-.035em}h2{font-size:clamp(1.5rem,2.6vw,2.15rem)}h3{font-size:1.18rem}p{margin:0 0 16px} .crumb{font-size:14px;margin-bottom:18px;color:#586171}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;background:white;border:1px solid #e1e3e6;border-top:5px solid #c92329;border-radius:24px;padding:clamp(22px,4vw,48px)}.hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}.hero p{font-size:1.08rem;color:#465361}.buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.button{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none;background:#174eaa;color:white;border:2px solid #174eaa;text-align:center}.button.call{background:#176e45;border-color:#176e45}.button:hover{filter:brightness(.9)}.trust{margin:16px 0 0;color:#465361;font-size:14px;font-weight:600}.section{margin-top:22px;background:white;border:1px solid #e1e3e6;border-radius:20px;padding:clamp(20px,3.5vw,36px)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tile{background:#f5f6f8;border:1px solid #e3e5e9;padding:20px;border-radius:14px}.tile h3 a{color:#17212e}.tile p{margin:0;color:#465361}.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0;list-style:none;counter-reset:step}.steps li{counter-increment:step;background:#f5f6f8;padding:20px;border-radius:14px}.steps li h3:before{content:counter(step) ". ";color:#b9121b}.steps p{margin:0}.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.report{padding-left:22px;margin:0}.report li{margin:8px 0}.notice{border-left:4px solid #c92329;padding-left:18px}.area-links{display:flex;flex-wrap:wrap;gap:14px}details{border-top:1px solid #dde1e5;padding:16px 0}summary{cursor:pointer;font-weight:700}details p{margin:10px 0 0;color:#465361}.final{background:#edf2fb;border-color:#d6e2f6}.footer{background:#111821;color:#fff;padding:28px 0}.footer a{color:#fff}.footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px}.footer p{margin:0}.sticky{display:none}@media(max-width:850px){.hero,.columns{grid-template-columns:1fr}.hero img{max-height:300px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.wrap{padding-left:14px;padding-right:14px}.hero{gap:18px}.grid,.steps{grid-template-columns:1fr}.buttons .button{flex:1 1 100%}.sticky{display:flex;position:fixed;bottom:0;left:0;right:0;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:white;border-top:1px solid #ddd;z-index:10}.sticky a{flex:1;font-size:14px;padding:9px}.footer{padding-bottom:100px}nav{gap:9px}h1{font-size:2rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.appraisal-proof{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:center}.appraisal-proof img{width:100%;height:auto;display:block;border-radius:14px}.appraisal-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}.appraisal-values div{background:#f5f6f8;padding:12px;border-radius:10px;min-width:0}.appraisal-values dt{font-size:.8rem;color:#465361}.appraisal-values dd{font-size:clamp(1rem,2vw,1.4rem);font-weight:700;margin:4px 0 0;color:#17212e}.appraisal-values div:last-child dd{color:#176e45}.appraisal-note{font-size:.85rem;color:#465361}.appraisal-proof a:not(.button){font-weight:700}@media(max-width:760px){.appraisal-proof{grid-template-columns:1fr}}@media(max-width:420px){.appraisal-values{grid-template-columns:1fr}}
 ${serviceLandingHeaderCss}
 `
 
@@ -211,14 +370,16 @@ export async function generateIndependentAppraisal(origin) {
   const review = pathFor(lang,'estimate-review')+'?service='+slug
   const link = (label,service) => '<a href="'+pathFor(lang,service)+'">'+esc(label)+'</a>'
   const buttons = () => '<a href="'+review+'" class="button" data-appraisal-action="request">'+esc(c.request)+'</a><a href="'+tel+'" class="button call" data-appraisal-action="call">'+esc(c.call)+': '+phone+'</a>'
-  const title = c.title+' | Collision Experts'
+  const title = c.seoTitle || c.title+' | Collision Experts'
+  const d = appraisalDetails[lang]
+  const casePath = pathFor(lang,'case-studies/total-loss-valuation-review')
   const schema = {'@context':'https://schema.org','@graph':[
    {'@type':'WebPage','@id':url+'#page',url,name:c.title,description:c.description,inLanguage:locale(lang),mainEntity:{'@id':url+'#service'},breadcrumb:{'@id':url+'#breadcrumbs'}},
    {'@type':'Service','@id':url+'#service',url,name:c.title,description:c.description,serviceType:c.nav,provider:{'@id':origin+'/#business'},areaServed:[{'@type':'City',name:'Sacramento'},{'@type':'Place',name:'North Highlands'}]},
    {'@type':'AutoRepair','@id':origin+'/#business',name:'Collision Experts',url:origin+'/',telephone:'+1-916-999-7975',address:{'@type':'PostalAddress',streetAddress:'6315 Watt Ave #117',addressLocality:'North Highlands',addressRegion:'CA',postalCode:'95660',addressCountry:'US'}},
    {'@type':'BreadcrumbList','@id':url+'#breadcrumbs',itemListElement:[{'@type':'ListItem',position:1,name:c.home,item:origin+homeFor(lang)},{'@type':'ListItem',position:2,name:c.nav,item:url}]}
   ]}
-  const html = `<!doctype html><html lang="${locale(lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(c.description)}"><link rel="canonical" href="${url}">${alternates}<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(c.description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${origin}/vehicle@2x.webp"><meta name="twitter:card" content="summary_large_image"><style>${css}</style><script type="application/ld+json">${json(schema)}</script><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':Date.now(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer','GTM-NF28S7DC');</script></head><body>${await localizedServiceHeader(lang)}<main class="wrap"><nav class="crumb" aria-label="${esc(c.home)}"><a href="${homeFor(lang)}">${esc(c.home)}</a><span>/</span><span aria-current="page">${esc(c.nav)}</span></nav><section class="hero"><div><h1>${esc(c.title)}</h1><p>${esc(c.intro)}</p><div class="buttons">${buttons()}</div><div class="trust">${esc(c.trust)}</div></div><img src="/vehicle.webp" srcset="/vehicle.webp 1x, /vehicle@2x.webp 2x" alt="${esc(c.alt)}" width="640" height="480" fetchpriority="high" decoding="async"></section><section class="section"><h2>${esc(c.overviewTitle)}</h2><p>${esc(c.overview)}</p><div class="grid">${c.services.map(([s,label,body])=>'<article class="tile"><h3>'+link(label,s)+'</h3><p>'+esc(body)+'</p></article>').join('')}</div></section><section class="section"><h2>${esc(c.processTitle)}</h2><ol class="steps">${c.steps.map(([heading,body])=>'<li><h3>'+esc(heading)+'</h3><p>'+esc(body)+'</p></li>').join('')}</ol></section><div class="columns"><section class="section"><h2>${esc(c.reportTitle)}</h2><ul class="report">${c.report.map(item=>'<li>'+esc(item)+'</li>').join('')}</ul></section><section class="section"><div class="notice"><h2>${esc(c.independenceTitle)}</h2><p>${esc(c.independence)}</p></div></section></div><section class="section"><h2>${esc(c.areaTitle)}</h2><p>${esc(c.area)}</p><p><strong>Collision Experts LLC</strong><br>${address}<br><a href="${tel}">${phone}</a></p><div class="area-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=6315+Watt+Ave+%23117+North+Highlands+CA+95660">${esc(c.directions)}</a>${link(c.areas,'service-areas/sacramento')}${link(c.about,'about-us')}${link(c.cases,'case-studies')}</div></section><section class="section"><h2>${esc(c.faqTitle)}</h2>${c.faq.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join('')}</section><section class="section final"><h2>${esc(c.finalTitle)}</h2><p>${esc(c.final)}</p><div class="buttons">${buttons()}</div></section></main><footer class="footer"><div class="wrap"><p><strong>Collision Experts LLC</strong><br>${address}<br><a href="${tel}">${phone}</a></p><nav><a href="${homeFor(lang)}">${esc(c.home)}</a>${link(c.about,'about-us')}${link(c.privacy,'privacy')}</nav></div></footer><div class="sticky">${buttons()}</div><script>var header=document.querySelector('body>header');if(header){header.querySelectorAll('details').forEach(function(menu){menu.addEventListener('toggle',function(){if(menu.open)header.querySelectorAll('details[open]').forEach(function(other){if(other!==menu)other.open=false})})});document.addEventListener('click',function(e){if(!header.contains(e.target))header.querySelectorAll('details[open]').forEach(function(menu){menu.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')header.querySelectorAll('details[open]').forEach(function(menu){menu.open=false;menu.querySelector('summary').focus()})})}document.addEventListener('click',function(e){var el=e.target.closest('[data-appraisal-action]');if(el){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:el.dataset.appraisalAction==='call'?'appraisal_call_click':'appraisal_request_click',language:document.documentElement.lang})}});</script></body></html>`
+  const html = `<!doctype html><html lang="${locale(lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(c.description)}"><link rel="canonical" href="${url}">${alternates}<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(c.description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${origin}/vehicle@2x.webp"><meta name="twitter:card" content="summary_large_image"><style>${css}</style><script type="application/ld+json">${json(schema)}</script><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':Date.now(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer','GTM-NF28S7DC');</script></head><body>${await localizedServiceHeader(lang)}<main class="wrap"><nav class="crumb" aria-label="${esc(c.home)}"><a href="${homeFor(lang)}">${esc(c.home)}</a><span>/</span><span aria-current="page">${esc(c.nav)}</span></nav><section class="hero"><div><h1>${esc(c.title)}</h1><p>${esc(c.intro)}</p><div class="buttons">${buttons()}</div><div class="trust">${esc(c.trust)}</div></div><img src="/vehicle.webp" srcset="/vehicle.webp 1x, /vehicle@2x.webp 2x" alt="${esc(c.alt)}" width="640" height="480" fetchpriority="high" decoding="async"></section><section class="section"><h2>${esc(c.overviewTitle)}</h2><p>${esc(c.overview)}</p><div class="grid">${c.services.map(([s,label,body])=>'<article class="tile"><h3>'+link(label,s)+'</h3><p>'+esc(body)+'</p></article>').join('')}</div></section><section class="section" id="appraisal-method"><h2>${esc(d.methodTitle)}</h2><p>${esc(d.methodIntro)}</p><div class="grid">${d.method.map(([heading,body])=>'<article class="tile"><h3>'+esc(heading)+'</h3><p>'+esc(body)+'</p></article>').join('')}</div></section><section class="section" id="appraisal-case"><div class="appraisal-proof"><a href="${casePath}"><img src="${mustangCover}" width="1000" height="563" loading="lazy" decoding="async" alt="${esc(d.caseAlt)}"></a><div><h2>${esc(d.caseTitle)}</h2><p>${esc(d.caseIntro)}</p><dl class="appraisal-values"><div><dt>${esc(d.initial)}</dt><dd>$9,047.00</dd></div><div><dt>${esc(d.final)}</dt><dd>$11,787.71</dd></div><div><dt>${esc(d.difference)}</dt><dd>+$2,740.71</dd></div></dl><p class="appraisal-note">${esc(d.caseNote)}</p><a href="${casePath}#mustang-valuation-documents">${esc(d.caseLink)}</a></div></div></section><section class="section"><h2>${esc(c.processTitle)}</h2><ol class="steps">${c.steps.map(([heading,body])=>'<li><h3>'+esc(heading)+'</h3><p>'+esc(body)+'</p></li>').join('')}</ol></section><div class="columns"><section class="section"><h2>${esc(c.reportTitle)}</h2><ul class="report">${c.report.map(item=>'<li>'+esc(item)+'</li>').join('')}</ul></section><section class="section"><div class="notice"><h2>${esc(c.independenceTitle)}</h2><p>${esc(c.independence)}</p></div></section></div><section class="section"><h2>${esc(c.areaTitle)}</h2><p>${esc(c.area)}</p><p><strong>Collision Experts LLC</strong><br>${address}<br><a href="${tel}">${phone}</a></p><div class="area-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=6315+Watt+Ave+%23117+North+Highlands+CA+95660">${esc(c.directions)}</a>${link(c.areas,'service-areas/sacramento')}${link(c.about,'about-us')}${link(c.cases,'case-studies')}</div></section><section class="section"><h2>${esc(c.faqTitle)}</h2>${[...c.faq,...d.faqs].map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join('')}</section><section class="section final"><h2>${esc(c.finalTitle)}</h2><p>${esc(c.final)}</p><div class="buttons">${buttons()}</div></section></main><footer class="footer"><div class="wrap"><p><strong>Collision Experts LLC</strong><br>${address}<br><a href="${tel}">${phone}</a></p><nav><a href="${homeFor(lang)}">${esc(c.home)}</a>${link(c.about,'about-us')}${link(c.privacy,'privacy')}</nav></div></footer><div class="sticky">${buttons()}</div><script>var header=document.querySelector('body>header');if(header){header.querySelectorAll('details').forEach(function(menu){menu.addEventListener('toggle',function(){if(menu.open)header.querySelectorAll('details[open]').forEach(function(other){if(other!==menu)other.open=false})})});document.addEventListener('click',function(e){if(!header.contains(e.target))header.querySelectorAll('details[open]').forEach(function(menu){menu.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')header.querySelectorAll('details[open]').forEach(function(menu){menu.open=false;menu.querySelector('summary').focus()})})}document.addEventListener('click',function(e){var el=e.target.closest('[data-appraisal-action]');if(el){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:el.dataset.appraisalAction==='call'?'appraisal_call_click':'appraisal_request_click',language:document.documentElement.lang})}});</script></body></html>`
   await mkdir('dist'+path,{recursive:true})
   await writeFile('dist'+path+'index.html',html)
   titles.set(path,c.title)
@@ -229,11 +390,11 @@ export async function generateIndependentAppraisal(origin) {
    if(!source.includes('href="'+path+'"'))await writeFile(directory,source.replace('</main>',()=>'<section><h2>'+esc(c.nav)+'</h2><ul><li><a href="'+path+'">'+esc(c.title)+'</a></li></ul></section></main>'))
   }
   // Contextual cross-links from existing localized service pages, not a second homepage block.
-  for(const service of ['collision-estimates','total-loss','appraisal-clause','diminished-value','service-areas/sacramento']) {
+  for(const service of ['collision-estimates','total-loss','appraisal-clause','diminished-value','service-areas/sacramento','classic-car-appraisals','exotic-car-appraisals','case-studies/total-loss-valuation-review','case-studies']) {
    const file='dist'+pathFor(lang,service)+'index.html'
    const source=await readFile(file,'utf8')
    if(!source.includes('</main>')) throw new Error('Appraisal cross-link target missing main: '+file)
-   if(!source.includes('href="'+path+'"')) await writeFile(file,source.replace('</main>',()=>'<p class="related-appraisal"><a href="'+path+'">'+esc(c.title)+'</a></p></main>'))
+   if(!source.includes('id="related-appraisal-service"')) await writeFile(file,source.replace('</main>',()=>'<section id="related-appraisal-service"><h2><a href="'+path+'">'+esc(d.relatedLabel)+'</a></h2><p>'+esc(d.relatedText)+'</p></section></main>'))
   }
  }
  const sitemap=await readFile('dist/sitemap.xml','utf8')
