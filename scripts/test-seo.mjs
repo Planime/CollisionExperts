@@ -272,7 +272,21 @@ for(const [lang,prefix] of [['en',''],['ru','/ru'],['uk','/uk'],['es-US','/es']]
  assert(html.includes('href="tel:+19169997975"'))
  assert(html.includes('href="'+prefix+'/estimate-review/?service=independent-car-appraisal"'))
  assert(html.includes('appraisal_call_click')&&html.includes('appraisal_request_click'))
- assert.equal((html.match(/<details>/g)||[]).length,6)
+ const main=html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0]||''
+ assert.equal((main.match(/<details>/g)||[]).length,6)
+ const header=html.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0]||''
+ const originalHeader=(await readFile('dist'+prefix+'/total-loss/index.html','utf8')).match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0]||''
+ const menu=header.match(/<details class="appraisal-language">[\s\S]*?<\/details>/)?.[0]||''
+ assert(menu,path+' missing standard language dropdown')
+ const label={'en':'EN','ru':'RU','uk':'UA','es-US':'Español (US)'}[lang]
+ assert(menu.includes('>'+label+'</summary>'),path+' wrong current language label')
+ assert.equal((menu.match(/<a\s/g)||[]).length,4,path+' language dropdown should contain four links')
+ for(const [code,p] of [['en',''],['ru','/ru'],['uk','/uk'],['es-US','/es']]){
+  const link=menu.match(new RegExp('<a[^>]*hreflang="'+code+'"[^>]*>'))?.[0]||''
+  assert(link.includes('href="'+p+'/independent-car-appraisal/"'),path+' wrong dropdown target '+code)
+  assert.equal(link.includes('aria-current="page"'),code===lang,path+' incorrect current locale '+code)
+ }
+ assert.equal(header.replace(menu,''),originalHeader.replace(/<details><summary>(?:EN|RU|UA|Español \(US\))<\/summary><ul>[\s\S]*?<\/ul><\/details>/,''),path+' header diverged from standard service header')
  for(const [,href] of html.matchAll(/href="(\/[^"#?]*\/)(?:[?#][^"]*)?"/g))assert(urls.includes(origin+href),path+' broken internal URL '+href)
  const form=await readFile('dist'+prefix+'/estimate-review/index.html','utf8')
  assert(form.includes('value="independent-car-appraisal"'),path+' missing lead service option')
