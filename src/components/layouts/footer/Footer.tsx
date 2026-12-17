@@ -1,5 +1,6 @@
 import { useTranslation } from '@hooks/useTranslation'
 import cities from '../../../content/cities.json'
+import bbb from '../../../content/bbb-accreditation.json'
 import Container from '@components/container/Container'
 import Logo from '@components/logo/Logo'
 import SocialBtn from '@components/ui/social-btn/SocialBtn'
@@ -56,6 +57,7 @@ const Footer = () => {
 
 			<Container><div className='border-t border-white/10 py-4 text-sm text-white/80'><p className='mb-2 font-semibold'>{t('Service areas')}</p><div className='flex flex-wrap gap-x-4 gap-y-2'>{cities.map(city=><a key={city.slug} href={editorialPrefix+'/service-areas/'+city.slug+'/'} className='hover:underline'>{city.name}</a>)}</div><p className='mt-3'>6315 Watt Ave #117, North Highlands, CA 95660</p></div></Container>
 <Container><div className='border-t border-white/10 py-4 text-sm leading-normal text-white/80'>
+  <p className='mb-2'><a data-bbb-profile='true' className='font-semibold underline hover:text-white' href={bbb.profile} target='_blank' rel='noopener noreferrer'>{bbb.locales[lang].title}</a></p>
   <p>Collision Experts LLC | {lang === 'ru' ? 'Регистрация BAR (Automotive Repair Dealer)' : lang === 'uk' ? 'Реєстрація BAR (Automotive Repair Dealer)' : t('California BAR Automotive Repair Dealer registration')} #313071</p>
   <p><a href='tel:+19169997975'>916-999-7975</a> | <a className='underline' href='https://search.dca.ca.gov/' target='_blank' rel='noopener noreferrer'>{lang === 'ru' ? 'Проверить регистрацию в реестре DCA' : lang === 'uk' ? 'Перевірити реєстрацію в реєстрі DCA' : t('Verify registration in the California DCA registry')}</a></p>
 </div></Container>

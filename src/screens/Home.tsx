@@ -3,6 +3,7 @@ import { useTranslation } from '@hooks/useTranslation'
 import locales from '../content/locales.json'
 import spanishHome from '../content/spanish-home.json'
 import articles from '../content/articles.json'
+import bbb from '../content/bbb-accreditation.json'
 import Container from '@components/container/Container'
 import AccidentHelper from '@components/layouts/accident-helper/AccidentHelper'
 import Header from '@components/header/Header'
@@ -52,6 +53,15 @@ function Home() {
                             [lang === 'ru' ? 'Независимая' : lang === 'uk' ? 'Незалежна' : t('Independent'), lang === 'ru' ? 'Оценка повреждений' : lang === 'uk' ? 'Оцінка пошкоджень' : t('Damage assessments')]
                         ].map(([title,description]) => <div key={title} className='p-2'><p className='text-lg font-bold text-[#1C68FF] md:text-2xl'>{title}</p><p className='mt-1 text-xs text-slate-600 md:text-sm'>{description}</p></div>)}
                     </section>
+                </Container>
+                <Container className='my-6 md:my-8'>
+                    <aside id='bbb-accreditation' className='flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between md:p-6' aria-labelledby='bbb-accreditation-title'>
+                        <div>
+                            <h2 id='bbb-accreditation-title' className='text-lg font-semibold text-[#1554D1]'>{bbb.locales[lang].title}</h2>
+                            <p className='mt-1 text-sm leading-normal text-slate-600'>{bbb.locales[lang].announcement}</p>
+                        </div>
+                        <a className='shrink-0 text-sm font-semibold text-[#1554D1] underline' href={bbb.profile} target='_blank' rel='noopener noreferrer'>{bbb.locales[lang].link}</a>
+                    </aside>
                 </Container>
                 <AccidentHelper />
                 {lang === 'es' && (
