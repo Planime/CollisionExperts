@@ -4,6 +4,7 @@ import locales from '../content/locales.json'
 import spanishHome from '../content/spanish-home.json'
 import articles from '../content/articles.json'
 import Container from '@components/container/Container'
+import AccidentHelper from '@components/layouts/accident-helper/AccidentHelper'
 import Header from '@components/header/Header'
 import Hero from '@components/layouts/Hero'
 import Contacts from '@components/layouts/contacts/Contacts'
@@ -52,6 +53,7 @@ function Home() {
                         ].map(([title,description]) => <div key={title} className='p-2'><p className='text-lg font-bold text-[#1C68FF] md:text-2xl'>{title}</p><p className='mt-1 text-xs text-slate-600 md:text-sm'>{description}</p></div>)}
                     </section>
                 </Container>
+                <AccidentHelper />
                 {lang === 'es' && (
                     <Container className='my-12 md:my-16'><section aria-labelledby='spanish-services-heading'>
                         <h2 id='spanish-services-heading' className='mb-6 text-2xl font-semibold md:text-3xl'>Nuestros servicios</h2>
