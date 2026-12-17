@@ -1,3 +1,4 @@
+import { generateIndependentAppraisal } from './generate-independent-appraisal.mjs'
 import { generateSpanishEditorial, linkSpanishAlternates } from './generate-spanish-editorial.mjs'
 import { collisionEstimateEditorialUk } from './ukrainian-page-content.mjs'
 import { generateUkrainianPages, linkUkrainianAlternates } from './generate-ukrainian-pages.mjs'
@@ -546,6 +547,7 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  const russianTitles=await generateRussianPages(origin,{brands,cities,services,serviceTitles:new Map(locales.find(l=>l.lang==='ru').services.map((item,i)=>[item.slug,localizedDetails.ru[i]])),articleTitles:ruArticles.map(a=>['/ru/resources/'+a.slug+'/',a.title]),toyotaPath})
  const ukrainianTitles=await generateUkrainianPages(origin,{brands,cities,services,serviceTitles:new Map(locales.find(l=>l.lang==='uk').services.map((item,i)=>[item.slug,localizedDetails.uk[i]])),articleTitles:ukArticles.map(a=>['/uk/resources/'+a.slug+'/',a.title]),toyotaPath})
  const spanishEditorialTitles=await generateSpanishEditorial(origin,{brands,cities,articles,resourceVariants,toyotaPath})
+ const appraisalTitles=await generateIndependentAppraisal(origin)
  await writeFile('dist/favicon.svg',await readFile('dist/ce-logo.svg','utf8'))
 
  // Generate a human-readable directory from the complete XML inventory.
@@ -557,9 +559,10 @@ console.log('Generated '+services.length+' static service pages and sitemap.')
  for(const [path,title] of ukrainianTitles)directoryTitles.set(path,title)
  for(const [path,title] of spanishTitles)directoryTitles.set(path,title)
  for(const [path,title] of spanishEditorialTitles)directoryTitles.set(path,title)
+ for(const [path,title] of appraisalTitles)directoryTitles.set(path,title)
  const directoryGroups=new Map()
  for(const p of directoryPaths){
-  const group=p.startsWith('/es/')?'Español (Estados Unidos)':p.startsWith('/ru/')?'Русские страницы':p.startsWith('/uk/')?'Українські сторінки':p.startsWith('/resources/')?'Resources & Guides':p.startsWith('/vehicle-brands/')?'Vehicle Brands':p.startsWith('/service-areas/')?'Service Areas':services.some(s=>p==='/'+s.slug+'/')?'Services':p.startsWith('/case-studies/')?'Case Studies':'Company & Other Pages'
+  const group=p.startsWith('/es/')?'Español (Estados Unidos)':p.startsWith('/ru/')?'Русские страницы':p.startsWith('/uk/')?'Українські сторінки':p.startsWith('/resources/')?'Resources & Guides':p.startsWith('/vehicle-brands/')?'Vehicle Brands':p.startsWith('/service-areas/')?'Service Areas':(services.some(s=>p==='/'+s.slug+'/')||p==='/independent-car-appraisal/')?'Services':p.startsWith('/case-studies/')?'Case Studies':'Company & Other Pages'
   if(!directoryGroups.has(group))directoryGroups.set(group,[])
   directoryGroups.get(group).push(p)
  }
