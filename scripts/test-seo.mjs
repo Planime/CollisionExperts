@@ -1,3 +1,4 @@
+import { parseCalculatorAmount, compareCalculatorValues, validateCalculatorTransfer } from './total-loss-calculator.mjs';
 import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const origin='https://collisionexperts.us';
@@ -370,3 +371,33 @@ for(const prefix of ['','/ru','/uk','/es']){
  assert(offer.includes('href="'+casePath+'#mustang-valuation-documents"')&&offer.includes('src="/case-media/mustang/mustang-front-lift.webp"'),casePath+' missing evidence link')
 }
 console.log('Validated redacted Mustang appraisal evidence and actual inspection photos across all four languages.')
+
+
+// Calculator uses integer cents, compares values (not settlement amounts), and only carries
+// explicit user-entered numbers to the review form using temporary session storage.
+assert.deepEqual(compareCalculatorValues('9,047.00','11,787.71'),{insurerCents:904700,marketCents:1178771,differenceCents:274071,percent:274071/904700*100})
+assert.equal(compareCalculatorValues('12000','9000').differenceCents,-300000)
+assert.equal(compareCalculatorValues('10000','10000').differenceCents,0)
+assert.equal(compareCalculatorValues('0.10','0.30').differenceCents,20)
+for(const [input,cents] of [['$9,047.00',904700],['9 047,00',904700],['11.787,71',1178771],['12000',1200000],['0.01',1]]) assert.equal(parseCalculatorAmount(input),cents)
+for(const input of ['', '0','-1','Infinity','1e5','1.234','1,2,3','12345.678','10000000.01','abc','9 04'])assert.equal(parseCalculatorAmount(input),null,input)
+for(const [a,b] of [['','12000'],['0','100'],['100','-10']])assert.equal(compareCalculatorValues(a,b),null)
+const time=1700000000000
+const transfer=JSON.stringify({insurerCents:904700,marketCents:1178771,createdAt:time,differenceCents:99999})
+assert.deepEqual(validateCalculatorTransfer(transfer,time+1000),{insurerCents:904700,marketCents:1178771,differenceCents:274071})
+assert.equal(validateCalculatorTransfer(transfer,time+15*60*1000+1),null)
+assert.equal(validateCalculatorTransfer(transfer,time-1),null)
+assert.equal(validateCalculatorTransfer('{}',time),null)
+assert.equal(validateCalculatorTransfer('invalid',time),null)
+for(const prefix of ['','/ru','/uk','/es']){
+ const landing=await readFile('dist'+prefix+'/total-loss-offer-review/index.html','utf8')
+ const form=await readFile('dist'+prefix+'/estimate-review/index.html','utf8')
+ for(const id of ['offer-calculator','calculator-insurer','calculator-market','calculator-output','calculator-amount','calculator-continue'])assert(landing.includes('id="'+id+'"'),prefix+' missing '+id)
+ assert(landing.includes('aria-live="polite"')&&landing.includes('sessionStorage.setItem')&&landing.includes('total_loss_offer_calculator_continue'),prefix+' missing calculator interaction or event')
+ assert(form.includes('id="calculator-transfer-hint"')&&form.includes('validateCalculatorTransfer')&&form.includes("query.get('from')!=='calculator'")&&form.includes('sessionStorage.getItem'),prefix+' missing calculator handoff')
+ for(const html of [landing,form]){
+  // Compile the generated inline JavaScript, catching template syntax errors.
+  for(const script of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g))if(!/application\/ld\+json|src=/.test(script[1]))new Function(script[2])
+ }
+}
+console.log('Validated calculator arithmetic, invalid inputs, expired transfers, and generated localized JavaScript.')
