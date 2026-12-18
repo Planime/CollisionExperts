@@ -1,4 +1,4 @@
-import { FiAward, FiCheckCircle, FiClipboard, FiShield } from 'react-icons/fi'
+import { FiAward, FiCheckCircle, FiUsers, FiShield } from 'react-icons/fi'
 import { useEffect } from 'react'
 import { useTranslation } from '@hooks/useTranslation'
 import locales from '../content/locales.json'
@@ -25,10 +25,10 @@ const Feedback = lazy(() => import('@components/layouts/feedback/Feedback'))
 function Home() {
  const {lang,t} = useTranslation()
  const trust = {
-     en: { heading: 'Trusted. Registered. Independent.', cases: 'Cases handled', registration: 'California registration', verifyBar: 'Verify BAR registration', oem: 'OEM repair procedures', independent: 'Independent damage assessments' },
-     ru: { heading: 'Доверие. Регистрация. Независимость.', cases: 'Кейсов за годы опыта', registration: 'Регистрация в Калифорнии', verifyBar: 'Проверить регистрацию BAR', oem: 'Процедуры ремонта производителя', independent: 'Независимая оценка повреждений' },
-     uk: { heading: 'Довіра. Реєстрація. Незалежність.', cases: 'Кейсів за роки досвіду', registration: 'Реєстрація в Каліфорнії', verifyBar: 'Перевірити реєстрацію BAR', oem: 'Процедури ремонту виробника', independent: 'Незалежна оцінка пошкоджень' },
-     es: { heading: 'Confianza. Registro. Independencia.', cases: 'Casos atendidos', registration: 'Registro en California', verifyBar: 'Verificar registro BAR', oem: 'Procedimientos de reparación OEM', independent: 'Evaluaciones independientes de daños' },
+     en: { heading: 'Trusted. Registered. Independent.', clients: 'Clients Helped', registration: 'California registration', verifyBar: 'Verify BAR registration', oem: 'OEM repair procedures', independent: 'Independent damage assessments' },
+     ru: { heading: 'Доверие. Регистрация. Независимость.', clients: 'Клиентов получили помощь', registration: 'Регистрация в Калифорнии', verifyBar: 'Проверить регистрацию BAR', oem: 'Процедуры ремонта производителя', independent: 'Независимая оценка повреждений' },
+     uk: { heading: 'Довіра. Реєстрація. Незалежність.', clients: 'Клієнтів отримали допомогу', registration: 'Реєстрація в Каліфорнії', verifyBar: 'Перевірити реєстрацію BAR', oem: 'Процедури ремонту виробника', independent: 'Незалежна оцінка пошкоджень' },
+     es: { heading: 'Confianza. Registro. Independencia.', clients: 'Clientes atendidos', registration: 'Registro en California', verifyBar: 'Verificar registro BAR', oem: 'Procedimientos de reparación OEM', independent: 'Evaluaciones independientes de daños' },
  }[lang]
  const locale = lang === 'es' ? spanishHome : locales.find(item => item.lang === lang)
 
@@ -68,9 +68,9 @@ function Home() {
                                 <a className='inline-flex min-h-11 items-center justify-center rounded text-sm font-semibold text-[#1554D1] underline underline-offset-4 hover:text-[#173D84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1554D1]' href='https://search.dca.ca.gov/advanced?BD=21' target='_blank' rel='noopener noreferrer'>{trust.verifyBar}</a>
                             </div>
                             <div className='flex min-w-0 flex-col items-center gap-2 px-2 pt-4 md:px-3 md:py-2'>
-                                <FiClipboard aria-hidden='true' className='h-7 w-7 text-[#1554D1]' />
+                                <FiUsers aria-hidden='true' className='h-7 w-7 text-[#1554D1]' />
                                 <h3 className='text-xl font-bold text-[#1C68FF] md:text-2xl'>1,000+</h3>
-                                <p className='text-sm font-medium text-slate-700'>{trust.cases}</p>
+                                <p className='text-sm font-medium text-slate-700'>{trust.clients}</p>
                             </div>
                         </div>
                         <div className='mt-4 flex flex-col items-center justify-center gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:flex-wrap sm:gap-x-8 md:mt-6'>
