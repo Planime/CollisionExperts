@@ -1,3 +1,4 @@
+import { FiAward, FiCheckCircle, FiClipboard, FiShield } from 'react-icons/fi'
 import { useEffect } from 'react'
 import { useTranslation } from '@hooks/useTranslation'
 import locales from '../content/locales.json'
@@ -23,6 +24,12 @@ const Feedback = lazy(() => import('@components/layouts/feedback/Feedback'))
 
 function Home() {
  const {lang,t} = useTranslation()
+ const trust = {
+     en: { heading: 'Trusted. Registered. Independent.', cases: 'Cases handled', registration: 'California registration', verifyBar: 'Verify BAR registration', oem: 'OEM repair procedures', independent: 'Independent damage assessments' },
+     ru: { heading: 'Доверие. Регистрация. Независимость.', cases: 'Кейсов за годы опыта', registration: 'Регистрация в Калифорнии', verifyBar: 'Проверить регистрацию BAR', oem: 'Процедуры ремонта производителя', independent: 'Независимая оценка повреждений' },
+     uk: { heading: 'Довіра. Реєстрація. Незалежність.', cases: 'Кейсів за роки досвіду', registration: 'Реєстрація в Каліфорнії', verifyBar: 'Перевірити реєстрацію BAR', oem: 'Процедури ремонту виробника', independent: 'Незалежна оцінка пошкоджень' },
+     es: { heading: 'Confianza. Registro. Independencia.', cases: 'Casos atendidos', registration: 'Registro en California', verifyBar: 'Verificar registro BAR', oem: 'Procedimientos de reparación OEM', independent: 'Evaluaciones independientes de daños' },
+ }[lang]
  const locale = lang === 'es' ? spanishHome : locales.find(item => item.lang === lang)
 
  useEffect(() => { document.documentElement.lang = lang === 'es' ? 'es-US' : lang }, [lang])
@@ -44,24 +51,37 @@ function Home() {
 
 				</div>
 
-				<Container className='pt-6 pb-6 md:pt-10 md:pb-10'>
-                    <section aria-label={lang === 'ru' ? 'Наш опыт' : lang === 'uk' ? 'Наш досвід' : t('Our expertise')} className='grid grid-cols-2 gap-3 rounded-2xl border border-gray-200 bg-white p-4 text-center md:grid-cols-4 md:p-6'>
-                        {[
-                            ['1,000+', lang === 'ru' ? 'Кейсов в работе за годы опыта' : lang === 'uk' ? 'Кейсів за роки досвіду' : t('Cases handled')],
-                            ['BAR #313071', lang === 'ru' ? 'Регистрация в Калифорнии' : lang === 'uk' ? 'Реєстрація в Каліфорнії' : t('California registration')],
-                            ['OEM', lang === 'ru' ? 'Процедуры производителя' : lang === 'uk' ? 'Процедури виробника' : t('Manufacturer repair procedures')],
-                            [lang === 'ru' ? 'Независимая' : lang === 'uk' ? 'Незалежна' : t('Independent'), lang === 'ru' ? 'Оценка повреждений' : lang === 'uk' ? 'Оцінка пошкоджень' : t('Damage assessments')]
-                        ].map(([title,description]) => <div key={title} className='p-2'><p className='text-lg font-bold text-[#1C68FF] md:text-2xl'>{title}</p><p className='mt-1 text-xs text-slate-600 md:text-sm'>{description}</p></div>)}
-                    </section>
-                </Container>
-                <Container className='pb-8 md:pb-12'>
-                    <aside id='bbb-accreditation' className='flex flex-col gap-4 rounded-xl border border-[#D8E5FB] border-l-4 border-l-[#1554D1] bg-[#F0F5FF] px-4 py-4 sm:flex-row sm:items-center sm:justify-between md:px-6 md:py-5' aria-labelledby='bbb-accreditation-title'>
-                        <div className='min-w-0'>
-                            <h2 id='bbb-accreditation-title' className='text-lg font-semibold text-[#173D84]'>{bbb.locales[lang].title}</h2>
-                            <p className='mt-1 text-sm leading-normal text-slate-600'>{bbb.locales[lang].announcement}</p>
+				<Container className='pt-6 pb-8 md:pt-10 md:pb-12'>
+                    <section id='bbb-accreditation' aria-labelledby='trust-credentials-heading' className='rounded-2xl border border-gray-200 bg-white px-4 py-5 text-center md:px-8 md:py-7'>
+                        <h2 id='trust-credentials-heading' className='text-xl font-semibold text-slate-900 md:text-2xl'>{trust.heading}</h2>
+                        <div className='mt-4 grid grid-cols-2 md:mt-6 md:grid-cols-3 md:divide-x md:divide-gray-200'>
+                            <div className='col-span-2 flex min-w-0 flex-col items-center gap-2 border-b border-gray-200 px-3 pb-3 md:col-span-1 md:border-b-0 md:py-2'>
+                                <FiAward aria-hidden='true' className='h-7 w-7 text-[#1554D1]' />
+                                <h3 className='text-xl font-bold text-[#1C68FF] md:text-2xl'>BBB</h3>
+                                <p className='text-sm font-medium text-slate-700'>{bbb.locales[lang].title}</p>
+                                <a className='inline-flex min-h-11 items-center justify-center rounded text-sm font-semibold text-[#1554D1] underline underline-offset-4 hover:text-[#173D84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1554D1]' href={bbb.profile} target='_blank' rel='noopener noreferrer'>{bbb.locales[lang].link}</a>
+                            </div>
+                            <div className='flex min-w-0 flex-col items-center gap-2 border-r border-gray-200 px-2 pt-4 md:border-r-0 md:px-3 md:py-2'>
+                                <FiShield aria-hidden='true' className='h-7 w-7 text-[#1554D1]' />
+                                <h3 className='text-xl font-bold text-[#1C68FF] md:text-2xl'>BAR #313071</h3>
+                                <p className='text-sm font-medium text-slate-700'>{trust.registration}</p>
+                                <a className='inline-flex min-h-11 items-center justify-center rounded text-sm font-semibold text-[#1554D1] underline underline-offset-4 hover:text-[#173D84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1554D1]' href='https://search.dca.ca.gov/advanced?BD=21' target='_blank' rel='noopener noreferrer'>{trust.verifyBar}</a>
+                            </div>
+                            <div className='flex min-w-0 flex-col items-center gap-2 px-2 pt-4 md:px-3 md:py-2'>
+                                <FiClipboard aria-hidden='true' className='h-7 w-7 text-[#1554D1]' />
+                                <h3 className='text-xl font-bold text-[#1C68FF] md:text-2xl'>1,000+</h3>
+                                <p className='text-sm font-medium text-slate-700'>{trust.cases}</p>
+                            </div>
                         </div>
-                        <a className='inline-flex min-h-11 w-fit max-w-full shrink-0 items-center justify-center rounded-lg border border-[#A8C2EF] bg-white px-4 py-2 text-center text-sm font-semibold text-[#1554D1] transition-colors hover:bg-[#E4EDFD] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1554D1] sm:max-w-[40%]' href={bbb.profile} target='_blank' rel='noopener noreferrer'>{bbb.locales[lang].link}</a>
-                    </aside>
+                        <div className='mt-4 flex flex-col items-center justify-center gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:flex-wrap sm:gap-x-8 md:mt-6'>
+                            {[trust.oem, trust.independent].map(label => (
+                                <p key={label} className='flex items-center gap-2 text-left text-sm font-medium text-slate-700'>
+                                    <FiCheckCircle aria-hidden='true' className='h-4 w-4 shrink-0 text-[#1554D1]' />
+                                    <span>{label}</span>
+                                </p>
+                            ))}
+                        </div>
+                    </section>
                 </Container>
                 <AccidentHelper />
                 {lang === 'es' && (
