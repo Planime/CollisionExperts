@@ -51,7 +51,7 @@ for (const path of paths) {
  })
  if (isHomepage || (parts.length === 1 && targets.has(parts[0]))) {
   assert.equal((html.match(/id="bbb-accreditation"/g) || []).length, 1, 'BBB block missing or duplicated: ' + path)
-  assert(html.includes(copy.announcement), 'BBB translated announcement missing: ' + path)
+  assert(html.includes(isHomepage ? copy.title : copy.announcement), 'BBB translated accreditation missing: ' + path)
   assert(html.includes('href="' + profile + '"'), 'BBB public verification link missing: ' + path)
  }
  if (html !== original) {
