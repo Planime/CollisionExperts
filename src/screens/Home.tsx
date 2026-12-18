@@ -1,4 +1,4 @@
-import { FiAward, FiCheckCircle, FiUsers, FiShield } from 'react-icons/fi'
+import { FiActivity, FiAward, FiClipboard, FiFileText, FiMapPin, FiShield, FiTool, FiUsers } from 'react-icons/fi'
 import { useEffect } from 'react'
 import { useTranslation } from '@hooks/useTranslation'
 import locales from '../content/locales.json'
@@ -25,10 +25,10 @@ const Feedback = lazy(() => import('@components/layouts/feedback/Feedback'))
 function Home() {
  const {lang,t} = useTranslation()
  const trust = {
-     en: { heading: 'Trusted. Registered. Independent.', clients: 'Clients Helped', registration: 'California registration', verifyBar: 'Verify BAR registration', oem: 'OEM repair procedures', independent: 'Independent damage assessments' },
-     ru: { heading: 'Доверие. Регистрация. Независимость.', clients: 'Клиентов получили помощь', registration: 'Регистрация в Калифорнии', verifyBar: 'Проверить регистрацию BAR', oem: 'Процедуры ремонта производителя', independent: 'Независимая оценка повреждений' },
-     uk: { heading: 'Довіра. Реєстрація. Незалежність.', clients: 'Клієнтів отримали допомогу', registration: 'Реєстрація в Каліфорнії', verifyBar: 'Перевірити реєстрацію BAR', oem: 'Процедури ремонту виробника', independent: 'Незалежна оцінка пошкоджень' },
-     es: { heading: 'Confianza. Registro. Independencia.', clients: 'Clientes atendidos', registration: 'Registro en California', verifyBar: 'Verificar registro BAR', oem: 'Procedimientos de reparación OEM', independent: 'Evaluaciones independientes de daños' },
+     en: { reviews: 'Read Customer Reviews', insurance: 'Insurance Claim Support', diagnostics: 'Advanced Diagnostics', local: 'Locally Owned & Operated', heading: 'Trusted. Registered. Independent.', clients: 'Clients Helped', registration: 'California registration', verifyBar: 'Verify BAR registration', oem: 'OEM Repair Procedures', independent: 'Independent Appraisals' },
+     ru: { reviews: 'Читать отзывы клиентов', insurance: 'Помощь со страховыми', diagnostics: 'Расширенная диагностика', local: 'Местная компания', heading: 'Доверие. Регистрация. Независимость.', clients: 'Клиентов получили помощь', registration: 'Регистрация в Калифорнии', verifyBar: 'Проверить регистрацию BAR', oem: 'Процедуры ремонта производителя', independent: 'Независимая оценка авто' },
+     uk: { reviews: 'Читати відгуки клієнтів', insurance: 'Допомога зі страховими', diagnostics: 'Розширена діагностика', local: 'Місцева компанія', heading: 'Довіра. Реєстрація. Незалежність.', clients: 'Клієнтів отримали допомогу', registration: 'Реєстрація в Каліфорнії', verifyBar: 'Перевірити реєстрацію BAR', oem: 'Процедури ремонту виробника', independent: 'Незалежна оцінка авто' },
+     es: { reviews: 'Leer reseñas de clientes', insurance: 'Apoyo con reclamaciones de seguros', diagnostics: 'Diagnóstico avanzado', local: 'Empresa local', heading: 'Confianza. Registro. Independencia.', clients: 'Clientes atendidos', registration: 'Registro en California', verifyBar: 'Verificar registro BAR', oem: 'Procedimientos de reparación OEM', independent: 'Tasaciones independientes' },
  }[lang]
  const locale = lang === 'es' ? spanishHome : locales.find(item => item.lang === lang)
 
@@ -59,28 +59,35 @@ function Home() {
                                 <FiAward aria-hidden='true' className='h-7 w-7 text-[#1554D1]' />
                                 <h3 className='text-xl font-bold text-[#1C68FF] md:text-2xl'>BBB</h3>
                                 <p className='text-sm font-medium text-slate-700'>{bbb.locales[lang].title}</p>
-                                <a className='inline-flex min-h-11 items-center justify-center rounded text-sm font-semibold text-[#1554D1] underline underline-offset-4 hover:text-[#173D84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1554D1]' href={bbb.profile} target='_blank' rel='noopener noreferrer'>{bbb.locales[lang].link}</a>
+                                <a className='mt-auto inline-flex min-h-11 items-center justify-center rounded text-sm font-semibold text-[#1554D1] underline underline-offset-4 hover:text-[#173D84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1554D1]' href={bbb.profile} target='_blank' rel='noopener noreferrer'>{bbb.locales[lang].link}</a>
                             </div>
                             <div className='flex min-w-0 flex-col items-center gap-2 border-r border-gray-200 px-2 pt-4 md:border-r-0 md:px-3 md:py-2'>
                                 <FiShield aria-hidden='true' className='h-7 w-7 text-[#1554D1]' />
                                 <h3 className='text-xl font-bold text-[#1C68FF] md:text-2xl'>BAR #313071</h3>
                                 <p className='text-sm font-medium text-slate-700'>{trust.registration}</p>
-                                <a className='inline-flex min-h-11 items-center justify-center rounded text-sm font-semibold text-[#1554D1] underline underline-offset-4 hover:text-[#173D84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1554D1]' href='https://search.dca.ca.gov/advanced?BD=21' target='_blank' rel='noopener noreferrer'>{trust.verifyBar}</a>
+                                <a className='mt-auto inline-flex min-h-11 items-center justify-center rounded text-sm font-semibold text-[#1554D1] underline underline-offset-4 hover:text-[#173D84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1554D1]' href='https://search.dca.ca.gov/advanced?BD=21' target='_blank' rel='noopener noreferrer'>{trust.verifyBar}</a>
                             </div>
                             <div className='flex min-w-0 flex-col items-center gap-2 px-2 pt-4 md:px-3 md:py-2'>
                                 <FiUsers aria-hidden='true' className='h-7 w-7 text-[#1554D1]' />
                                 <h3 className='text-xl font-bold text-[#1C68FF] md:text-2xl'>1,000+</h3>
                                 <p className='text-sm font-medium text-slate-700'>{trust.clients}</p>
+                                <a className='mt-auto inline-flex min-h-11 items-center justify-center rounded text-sm font-semibold text-[#1554D1] underline underline-offset-4 hover:text-[#173D84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1554D1]' href='#feedback'>{trust.reviews}</a>
                             </div>
                         </div>
-                        <div className='mt-4 flex flex-col items-center justify-center gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:flex-wrap sm:gap-x-8 md:mt-6'>
-                            {[trust.oem, trust.independent].map(label => (
-                                <p key={label} className='flex items-center gap-2 text-left text-sm font-medium text-slate-700'>
-                                    <FiCheckCircle aria-hidden='true' className='h-4 w-4 shrink-0 text-[#1554D1]' />
-                                    <span>{label}</span>
-                                </p>
+                        <ul className='mt-4 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-gray-200 pt-5 md:mt-6 md:grid-cols-5 md:gap-x-3 md:pt-6'>
+                            {[
+                                { Icon: FiTool, label: trust.oem },
+                                { Icon: FiClipboard, label: trust.independent },
+                                { Icon: FiFileText, label: trust.insurance },
+                                { Icon: FiActivity, label: trust.diagnostics },
+                                { Icon: FiMapPin, label: trust.local },
+                            ].map(({ Icon, label }, index) => (
+                                <li key={label} className={`flex min-w-0 flex-col items-center gap-2 px-1 text-center text-sm font-medium leading-snug text-slate-700 ${index === 4 ? 'col-span-2 md:col-span-1' : ''}`}>
+                                    <Icon aria-hidden='true' className='h-6 w-6 shrink-0 text-[#1554D1]' />
+                                    <span className='break-words'>{label}</span>
+                                </li>
                             ))}
-                        </div>
+                        </ul>
                     </section>
                 </Container>
                 <AccidentHelper />
@@ -101,7 +108,7 @@ function Home() {
 					<Steps />
 				</div>
 
-				<div id='feedback' className='overlap-next'>
+				<div id='feedback' className='overlap-next scroll-mt-24'>
 					<DeferredSection fallback={<section className='p-6'><h2 className='text-2xl font-semibold'>{t("Customer reviews")}</h2><p>{t("Read customer feedback when this section loads.")}</p></section>}><Suspense fallback={<p role='status'>{t("Loading reviews...")}</p>}><Feedback /></Suspense></DeferredSection>
 					
 				</div>
