@@ -89,7 +89,11 @@ export async function generateSpanishEditorial(origin,{brands,cities,articles,re
  const groups=new Map();
  for(const [p,title] of all){const g=p.startsWith('/es/vehicle-brands/')?'Marcas de vehículos':p.startsWith('/es/service-areas/')?'Áreas de servicio':p.startsWith('/es/resources/')?'Artículos y guías':p.startsWith('/es/case-studies/')?'Casos reales':spanishServices[p.split('/')[2]]?'Servicios':'Empresa y otras páginas';if(!groups.has(g))groups.set(g,[]);groups.get(g).push([p,title]);}
  await page('/sitemap/','Mapa del sitio','Todas las páginas en español de Collision Experts.','<div class="es-grid">'+Array.from(groups,([g,items])=>'<section><h2>'+g+'</h2>'+links(items)+'</section>').join('')+'</div><p><a href="/sitemap/">Mapa en todos los idiomas</a> | <a href="/sitemap.xml">XML sitemap</a></p>',{type:'CollectionPage',contact:false});
- if(titles.size!==64||all.size!==78)throw Error('Unexpected Spanish coverage '+titles.size+'/'+all.size);
+ // Validate the complete path inventory rather than freezing the number of cities.
+ const expectedEditorialPaths=['/vehicle-brands/',...brands.map(b=>'/vehicle-brands/'+b.slug+'/'),'/service-areas/',...cities.map(c=>'/service-areas/'+c.slug+'/'),'/about-us/','/case-studies/',t,a,b,'/resources/',...articles.map(article=>'/resources/'+article.slug+'/'),'/privacy/','/terms/','/sitemap/'].map(p=>'/es'+p);
+ const expectedEditorial=new Set(expectedEditorialPaths);
+ const expectedAll=new Set([...spanishTitles.keys(),...expectedEditorial]);
+ if(expectedEditorial.size!==expectedEditorialPaths.length||titles.size!==expectedEditorial.size||[...expectedEditorial].some(p=>!titles.has(p))||all.size!==expectedAll.size||[...expectedAll].some(p=>!all.has(p)))throw Error('Unexpected Spanish coverage '+titles.size+'/'+all.size);
  await writeFile('dist/sitemap.xml',sitemap.replace('</urlset>',()=>Array.from(titles.keys(),p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>'));
  for(const name of ['llms.txt','llms-full.txt'])await writeFile('dist/'+name,(await readFile('dist/'+name,'utf8'))+'\n## Páginas en español (Estados Unidos)\n'+Array.from(titles,([p,t])=>'- ['+t+']('+origin+p+')').join('\n')+'\n');
  return titles;
