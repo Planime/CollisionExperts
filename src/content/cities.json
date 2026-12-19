@@ -86,5 +86,170 @@
       "truck-estimates",
       "collision-estimates"
     ]
+  },
+  {
+    "slug": "antelope",
+    "name": "Antelope",
+    "type": "Place",
+    "intro": "After a serious collision in Antelope, exterior photographs may miss damage to bumper reinforcements, mounts or wiring. Our North Highlands facility can inspect the vehicle and, with authorization, document hidden damage through disassembly before preparing an updated estimate.",
+    "prepare": "Send the original insurer estimate, VIN, damage photos and current vehicle location. If the car cannot be driven safely, call first to arrange towing, storage and inspection terms.",
+    "related": [
+      "collision-estimates",
+      "accident-towing",
+      "total-loss",
+      "vehicle-inspections",
+      "insurance-supplements"
+    ]
+  },
+  {
+    "slug": "foothill-farms",
+    "name": "Foothill Farms",
+    "type": "Place",
+    "intro": "Drivers in Foothill Farms can request an independent damage assessment before committing to repairs, especially when panels have shifted or doors no longer align. An inspection at our North Highlands facility can help distinguish visible damage from areas needing further examination.",
+    "prepare": "Bring the claim number, insurer estimate and photos from different angles. Tell us if the vehicle is already at another shop or storage yard so access and transport can be coordinated.",
+    "related": [
+      "collision-estimates",
+      "accident-towing",
+      "total-loss",
+      "vehicle-inspections",
+      "property-damage-claims"
+    ]
+  },
+  {
+    "slug": "carmichael",
+    "name": "Carmichael",
+    "type": "Place",
+    "intro": "For Carmichael owners who received a low repair estimate, we can compare the insurer's line items with documented damage and applicable vehicle repair procedures. A supplement may be appropriate when necessary parts or operations were missed; an increase is not guaranteed.",
+    "prepare": "Provide the complete estimate, any repair shop supplement, VIN and correspondence. If disassembly has already started, keep photos and records of removed components.",
+    "related": [
+      "collision-estimates",
+      "accident-towing",
+      "total-loss",
+      "insurance-supplements",
+      "vehicle-inspections"
+    ]
+  },
+  {
+    "slug": "fair-oaks",
+    "name": "Fair Oaks",
+    "type": "Place",
+    "intro": "Fair Oaks drivers facing a total loss decision can ask for a review of the valuation report and damage evidence. Repair cost and pre-loss market value are separate questions; checking trim, mileage, condition and comparable vehicles can help identify unsupported adjustments.",
+    "prepare": "Request the entire insurer valuation report, not only the settlement amount. Send VIN, mileage, equipment, pre-loss photos and the written offer before agreeing to a valuation review.",
+    "related": [
+      "collision-estimates",
+      "accident-towing",
+      "total-loss",
+      "appraisal-clause"
+    ]
+  },
+  {
+    "slug": "orangevale",
+    "name": "Orangevale",
+    "type": "Place",
+    "intro": "After a rear or side impact in Orangevale, the initial estimate may not account for damage behind trim, body panels or mounting points. At our North Highlands facility we can discuss a documented inspection, authorized teardown and a revised repair estimate when additional damage is confirmed.",
+    "prepare": "Keep photos from the scene, the first estimate and any diagnostic report. Let us know whether doors, lights or other functions stopped working after the impact.",
+    "related": [
+      "collision-estimates",
+      "accident-towing",
+      "total-loss",
+      "vehicle-inspections",
+      "insurance-supplements"
+    ]
+  },
+  {
+    "slug": "west-sacramento",
+    "name": "West Sacramento",
+    "type": "City",
+    "intro": "If your damaged vehicle is at a West Sacramento tow yard or repair shop, contact us before arranging a transfer to North Highlands. We can discuss independent inspection, documentation of the damage and whether an updated estimate or valuation review is appropriate.",
+    "prepare": "Share the current storage location, release requirements, insurer contact and existing estimate. Confirm transfer authorization and any towing or storage charges before transport.",
+    "related": [
+      "collision-estimates",
+      "accident-towing",
+      "total-loss",
+      "property-damage-claims",
+      "vehicle-inspections"
+    ]
+  },
+  {
+    "slug": "rio-linda",
+    "name": "Rio Linda",
+    "type": "Place",
+    "intro": "Rio Linda customers whose cars have significant front-end damage can request an inspection before relying on a photo estimate. Depending on the vehicle and impact, additional documentation may be needed for cooling-system components, structural mounts or electronic systems.",
+    "prepare": "Send photos and VIN and tell us whether the vehicle has already been moved or inspected. If towing is needed, coordinate delivery to North Highlands before dispatch.",
+    "related": [
+      "collision-estimates",
+      "accident-towing",
+      "total-loss",
+      "vehicle-inspections",
+      "insurance-supplements"
+    ]
+  },
+  {
+    "slug": "lincoln",
+    "name": "Lincoln",
+    "type": "City",
+    "intro": "Lincoln residents with a disputed repair estimate or total loss offer can begin by sending documents for review before making the trip to North Highlands. We can discuss whether an in-person inspection is necessary or whether the initial question concerns the insurer's valuation evidence.",
+    "prepare": "Provide the complete repair estimate or valuation report, VIN, mileage and damage photographs. Confirm inspection scope and transportation arrangements before bringing the vehicle.",
+    "related": [
+      "collision-estimates",
+      "accident-towing",
+      "total-loss",
+      "appraisal-clause"
+    ]
+  },
+  {
+    "slug": "elverta",
+    "name": "Elverta",
+    "type": "Place",
+    "intro": "Elverta owners of damaged pickups, vans or passenger vehicles can discuss a damage estimate at our North Highlands facility. Vehicle configuration, accessories and the extent of damage can affect the inspection and the documentation needed for an accurate estimate.",
+    "prepare": "Provide the VIN, body configuration, photos of relevant equipment and the insurer's estimate. If the vehicle is not drivable, confirm its dimensions and condition when arranging transport.",
+    "related": [
+      "collision-estimates",
+      "accident-towing",
+      "total-loss",
+      "truck-estimates",
+      "vehicle-inspections"
+    ]
+  },
+  {
+    "slug": "natomas",
+    "name": "Natomas",
+    "type": "Place",
+    "intro": "Natomas drivers who receive an insurance estimate immediately after an accident can request an independent review before authorizing a repair plan. We can look at missing operations and discuss whether further inspection at our North Highlands facility would be useful.",
+    "prepare": "Keep the claim number, original estimate and photos. If the insurer issued payment already, include the written explanation so it can be distinguished from the total repair estimate.",
+    "related": [
+      "collision-estimates",
+      "accident-towing",
+      "total-loss",
+      "property-damage-claims",
+      "insurance-supplements"
+    ]
+  },
+  {
+    "slug": "arden-arcade",
+    "name": "Arden-Arcade",
+    "type": "Place",
+    "intro": "Arden-Arcade vehicle owners dealing with a collision involving parking sensors, cameras or other electronic features can discuss a damage inspection. A repair estimate should account for applicable diagnostic and calibration procedures where supported by the vehicle and damage evidence.",
+    "prepare": "Provide VIN, dashboard warnings, diagnostic results if available and the original estimate. Avoid treating a warning as proof of a specific damaged component without inspection.",
+    "related": [
+      "collision-estimates",
+      "accident-towing",
+      "total-loss",
+      "vehicle-inspections",
+      "insurance-supplements"
+    ]
+  },
+  {
+    "slug": "el-dorado-hills",
+    "name": "El Dorado Hills",
+    "type": "Place",
+    "intro": "El Dorado Hills customers with newer, premium or specialized vehicles can discuss repair-estimate review or market valuation. Trim-specific parts, vehicle equipment and manufacturer procedures can affect the documented repair scope, while total loss reviews need separate market evidence.",
+    "prepare": "Provide VIN, equipment list, mileage, estimate and pre-loss condition records. Before any trip to North Highlands, discuss whether document review or physical inspection is the appropriate first step.",
+    "related": [
+      "collision-estimates",
+      "accident-towing",
+      "total-loss",
+      "exotic-car-appraisals"
+    ]
   }
 ]
