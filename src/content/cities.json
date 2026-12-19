@@ -251,5 +251,46 @@
       "total-loss",
       "exotic-car-appraisals"
     ]
+  },
+  {
+    "slug": "san-francisco",
+    "name": "San Francisco",
+    "type": "City",
+    "remoteReview": true,
+    "intro": "If your vehicle was declared a total loss in San Francisco, start by sending the complete insurer valuation report to Collision Experts for a possible independent review. We can examine comparable vehicles, trim, mileage, condition adjustments and the repair estimate when relevant. Document-based review and formal appraisal are subject to the assignment and policy. Our physical facility is in North Highlands, not San Francisco.",
+    "prepare": "Send the full ACV report, VIN, mileage, equipment list, insurer offer, relevant photographs and policy appraisal provision if available. If a physical inspection, teardown, storage or towing is needed, confirm arrangements and charges before moving the vehicle.",
+    "related": [
+      "total-loss",
+      "appraisal-clause",
+      "collision-estimates"
+    ]
+  },
+  {
+    "slug": "san-jose",
+    "name": "San Jose",
+    "type": "City",
+    "remoteReview": true,
+    "intro": "For San Jose vehicle owners who disagree with an insurer's estimate after an accident, a document-based review can be a useful first step. We can compare documented repair operations and, for total loss, review the pre-accident market valuation separately. If damage cannot be assessed from records, an in-person inspection may be necessary. Our only physical facility is in North Highlands.",
+    "prepare": "Gather the original estimate, supplements, VIN, photographs, diagnostic records and correspondence; for a total loss, include the full ACV report. Contact us to confirm remote eligibility, scope and fees or to discuss an inspection appointment before arranging transport.",
+    "related": [
+      "collision-estimates",
+      "insurance-supplements",
+      "total-loss",
+      "appraisal-clause"
+    ]
+  },
+  {
+    "slug": "bay-area",
+    "name": "San Francisco Bay Area",
+    "type": "Place",
+    "remoteReview": true,
+    "intro": "Collision Experts welcomes inquiries from the San Francisco Bay Area for independent vehicle appraisal, total loss offer review and appraisal clause assignments. We begin by identifying whether the dispute concerns repair costs or vehicle market value. Remote work may be appropriate when the documents and assignment permit it; physical work is performed at our North Highlands facility by arrangement, not at a Bay Area branch.",
+    "prepare": "Tell us the vehicle's city and current condition, whether it is drivable, and what you want reviewed. Share the original estimate or valuation report, VIN and photographs. Confirm availability, timing and applicable fees before authorizing work; no settlement increase is guaranteed.",
+    "related": [
+      "total-loss",
+      "appraisal-clause",
+      "diminished-value",
+      "collision-estimates"
+    ]
   }
 ]
