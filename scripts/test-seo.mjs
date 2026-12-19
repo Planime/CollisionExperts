@@ -216,7 +216,7 @@ console.log('Validated '+translatedEditorial.length+' new Ukrainian equivalents,
 
 // All US Spanish URLs have real localized content and four-way hreflang.
 const esPaths=urls.map(u=>new URL(u).pathname).filter(p=>p.startsWith('/es/'))
-assert.equal(esPaths.length,80)
+assert.equal(new Set(esPaths).size,esPaths.length,'Duplicate Spanish sitemap URLs')
 assert.equal(esPaths.length,ruPaths.length)
 assert.equal(esPaths.length,ukPaths.length)
 const esDirectory=await readFile('dist/es/sitemap/index.html','utf8')
@@ -224,7 +224,8 @@ for(const p of esPaths)assert(esDirectory.includes('href="'+p+'"'),p+' absent fr
 const esArticleRegistry=JSON.parse(await readFile('src/content/articles.json','utf8'))
 const esRuSlugs={'insurance-underestimates-car-damage':'insurance-underpayment-california','dispute-total-loss-california':'total-loss-valuation-dispute-california','auto-insurance-appraisal-clause':'appraisal-clause-usa','photo-estimates-hidden-damage':'hidden-collision-damage-california'}
 const esEditorialPaths=[...translatedEditorial,'/case-studies/toyota-sequoia-total-loss-appraisal/','/resources/',...esArticleRegistry.map(a=>'/resources/'+a.slug+'/')]
-assert.equal(esEditorialPaths.length,64)
+assert.equal(esEditorialPaths.length,brandRegistry.length+cityRegistry.length+esArticleRegistry.length+11,'Spanish editorial inventory incomplete')
+assert.equal(new Set(esEditorialPaths).size,esEditorialPaths.length,'Duplicate Spanish editorial paths')
 for(const p of esEditorialPaths){
  const es='/es'+p,slug=p.split('/')[2]
  const ru=p.startsWith('/resources/')&&esRuSlugs[slug]?'/ru/resources/'+esRuSlugs[slug]+'/':'/ru'+p
@@ -255,7 +256,7 @@ for(const p of ['/es/vehicle-brands/','/es/service-areas/','/es/case-studies/','
 for(const p of ['/es/privacy/','/es/terms/'])assert(spanishForm.includes('href="'+p+'"'),'Missing Spanish form link '+p)
 const esEstimate=await readFile('dist/es/collision-estimates/index.html','utf8')
 assert.equal((esEstimate.match(/id="estimate-topic-/g)||[]).length,11)
-console.log('Validated all 80 Spanish URLs, 64 new translations, language alternates, legal, article and brand section coverage.')
+console.log('Validated all '+esPaths.length+' Spanish URLs, '+esEditorialPaths.length+' editorial translations, language alternates, legal, article and brand section coverage.')
 
 // Independent appraisal service: four equivalent pages, discovery and working lead form.
 for(const [lang,prefix] of [['en',''],['ru','/ru'],['uk','/uk'],['es-US','/es']]){
