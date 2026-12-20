@@ -361,7 +361,7 @@
   {
     "slug": "insurance-total-loss-offer-too-low",
     "title": "Insurance Total Loss Offer Too Low? Here's What to Do",
-    "description": "Learn how to review a low total loss offer, identify valuation errors and request an independent vehicle appraisal in the United States.",
+    "description": "Check a low total loss offer against the valuation report and settlement breakdown. See how a deductible changes the check and when to request an ACV review.",
     "related": [
       "total-loss",
       "appraisal-clause"
@@ -369,8 +369,12 @@
     "source": null,
     "sections": [
       {
-        "heading": "Start with the valuation, not the settlement check",
-        "body": "When an insurance company declares your vehicle a total loss, the amount offered may be lower than you expected. Before deciding whether to accept or dispute it, request the complete valuation report and the settlement calculation. These are different documents: the first estimates the vehicle's pre-loss value, while the second explains how that value becomes a payment. A deductible, retained salvage, applicable taxes or fees, prior payments and a lender's interest can affect the amount you receive. A low net payment does not necessarily mean the underlying vehicle valuation is wrong. Identify which number you are challenging before spending money on an appraisal. This guide concerns vehicle property damage in the United States, not personal injury compensation."
+        "heading": "Why is my total loss check lower than my car’s value?",
+        "body": "Ask the adjuster for two documents. The valuation report estimates what your car was worth just before the loss. The settlement breakdown shows how much the insurer plans to pay and who will receive it. If the insurer sent a repair estimate and has not declared a total loss, start by checking the estimate for missing damage instead. This guide covers vehicle damage claims in the United States."
+      },
+      {
+        "heading": "A $1,000 difference explained",
+        "body": "Suppose the report lists an actual cash value (ACV) of $18,000. With a $1,000 deductible and no other adjustments in this simplified example, the payment is $17,000. Check the deductible against your policy. In an actual offer, also look for taxes, fees, retained salvage, prior payments and any amount payable to a lender. If the report lists a lower trim or the wrong mileage, send the insurer evidence of that error and ask for a revised valuation. Compare local listings with the $18,000 vehicle value before deductions."
       },
       {
         "heading": "What actual cash value means",
