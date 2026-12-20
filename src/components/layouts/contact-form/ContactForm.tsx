@@ -91,6 +91,12 @@ const ContactForm = () => {
 				EMAILJS_PUBLIC_KEY
 			)
 
+			const intake = window as Window & {
+				ceWebsiteLead?: (lead: { name: string; email?: string; phone?: string; message?: string; language: string }) => void
+			}
+			intake.ceWebsiteLead?.({
+				name: data.name, email: data.email, phone: data.phone ?? '', message: data.message, language: lang
+			})
 			return response
 		},
 
