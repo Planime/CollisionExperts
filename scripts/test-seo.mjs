@@ -18,6 +18,24 @@ for(const url of urls){
 for(const path of ['/','/ru/','/uk/'])assert(urls.includes(origin+path));
 for(const file of ['robots.txt','llms.txt','llms-full.txt'])assert((await readFile('dist/'+file,'utf8')).length>0);
 console.log('Validated '+urls.length+' sitemap pages');
+ 
+// The homepage trust credentials stay in one row in all four languages.
+for(const [prefix,heading,result,qualifier] of [
+ ['', 'No Upfront Payment', 'Results-Driven Service', 'For qualifying cases'],
+ ['/ru', 'Без предоплаты', 'Работаем на результат', 'Для подходящих страховых случаев'],
+ ['/uk', 'Без передоплати', 'Працюємо на результат', 'Для відповідних страхових випадків'],
+ ['/es', 'Sin pago por adelantado', 'Enfocados en resultados', 'Para casos que califican']
+]){
+ const home=await readFile('dist'+prefix+'/index.html','utf8');
+ const block=home.match(/<section[^>]*id="bbb-accreditation"[^>]*>[\s\S]*?<\/section>/)?.[0];
+ assert(block,prefix+' missing trust section');
+ assert.equal((block.match(/<h3\b/g)||[]).length,4,prefix+' trust section must have four credentials');
+ for(const item of ['grid-cols-4','overflow-x-auto','BBB','BAR #313071','1,000+',heading,result,qualifier,'href="#feedback"']){
+  assert(block.includes(item),prefix+' trust section missing '+item);
+ }
+}
+console.log('Validated four localized trust credentials and single-row layout.');
+
 
 const services=['collision-estimates','insurance-supplements','diminished-value','total-loss','appraisal-clause','vehicle-inspections','collision-repair','truck-estimates'];
 for(const slug of services){for(const lang of ['en','ru','uk']){const path=(lang==='en'?'':'/'+lang)+'/'+slug+'/';assert(urls.includes(origin+path),path+' missing from sitemap');const html=await readFile('dist'+path+'index.html','utf8');assert(new RegExp('<html[^>]*lang=["\\\']'+lang+'["\\\']').test(html),path+' language mismatch');for(const alternate of ['en','ru','uk']){const target=origin+(alternate==='en'?'':'/'+alternate)+'/'+slug+'/';assert(html.includes(target),path+' alternate missing '+target);}}}
