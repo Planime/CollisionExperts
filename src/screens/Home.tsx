@@ -1,4 +1,4 @@
-import { FiActivity, FiAward, FiClipboard, FiFileText, FiMapPin, FiShield, FiTool, FiUsers } from 'react-icons/fi'
+import { FiActivity, FiAward, FiClipboard, FiCreditCard, FiFileText, FiMapPin, FiShield, FiTool, FiUsers } from 'react-icons/fi'
 import { useEffect } from 'react'
 import { useTranslation } from '@hooks/useTranslation'
 import locales from '../content/locales.json'
@@ -25,10 +25,10 @@ const Feedback = lazy(() => import('@components/layouts/feedback/Feedback'))
 function Home() {
  const {lang,t} = useTranslation()
  const trust = {
-     en: { reviews: 'Read Customer Reviews', insurance: 'Insurance Claim Support', diagnostics: 'Advanced Diagnostics', local: 'Locally Owned & Operated', heading: 'Trusted. Registered. Independent.', clients: 'Clients Helped', registration: 'California registration', verifyBar: 'Verify BAR registration', oem: 'OEM Repair Procedures', independent: 'Independent Appraisals' },
-     ru: { reviews: 'Читать отзывы клиентов', insurance: 'Помощь со страховыми', diagnostics: 'Расширенная диагностика', local: 'Местная компания', heading: 'Доверие. Регистрация. Независимость.', clients: 'Клиентов получили помощь', registration: 'Регистрация в Калифорнии', verifyBar: 'Проверить регистрацию BAR', oem: 'Процедуры ремонта производителя', independent: 'Независимая оценка авто' },
-     uk: { reviews: 'Читати відгуки клієнтів', insurance: 'Допомога зі страховими', diagnostics: 'Розширена діагностика', local: 'Місцева компанія', heading: 'Довіра. Реєстрація. Незалежність.', clients: 'Клієнтів отримали допомогу', registration: 'Реєстрація в Каліфорнії', verifyBar: 'Перевірити реєстрацію BAR', oem: 'Процедури ремонту виробника', independent: 'Незалежна оцінка авто' },
-     es: { reviews: 'Leer reseñas de clientes', insurance: 'Apoyo con reclamaciones de seguros', diagnostics: 'Diagnóstico avanzado', local: 'Empresa local', heading: 'Confianza. Registro. Independencia.', clients: 'Clientes atendidos', registration: 'Registro en California', verifyBar: 'Verificar registro BAR', oem: 'Procedimientos de reparación OEM', independent: 'Tasaciones independientes' },
+     en: { reviews: 'Read Customer Reviews', insurance: 'Insurance Claim Support', diagnostics: 'Advanced Diagnostics', local: 'Locally Owned & Operated', heading: 'Trusted. Registered. Independent.', clients: 'Clients Helped', registration: 'California registration', verifyBar: 'Verify BAR registration', oem: 'OEM Repair Procedures', independent: 'Independent Appraisals', noUpfront: 'No Upfront Payment', results: 'Results-Driven Service', qualifying: 'For qualifying cases' },
+     ru: { reviews: 'Читать отзывы клиентов', insurance: 'Помощь со страховыми', diagnostics: 'Расширенная диагностика', local: 'Местная компания', heading: 'Доверие. Регистрация. Независимость.', clients: 'Клиентов получили помощь', registration: 'Регистрация в Калифорнии', verifyBar: 'Проверить регистрацию BAR', oem: 'Процедуры ремонта производителя', independent: 'Независимая оценка авто', noUpfront: 'Без предоплаты', results: 'Работаем на результат', qualifying: 'Для подходящих страховых случаев' },
+     uk: { reviews: 'Читати відгуки клієнтів', insurance: 'Допомога зі страховими', diagnostics: 'Розширена діагностика', local: 'Місцева компанія', heading: 'Довіра. Реєстрація. Незалежність.', clients: 'Клієнтів отримали допомогу', registration: 'Реєстрація в Каліфорнії', verifyBar: 'Перевірити реєстрацію BAR', oem: 'Процедури ремонту виробника', independent: 'Незалежна оцінка авто', noUpfront: 'Без передоплати', results: 'Працюємо на результат', qualifying: 'Для відповідних страхових випадків' },
+     es: { reviews: 'Leer reseñas de clientes', insurance: 'Apoyo con reclamaciones de seguros', diagnostics: 'Diagnóstico avanzado', local: 'Empresa local', heading: 'Confianza. Registro. Independencia.', clients: 'Clientes atendidos', registration: 'Registro en California', verifyBar: 'Verificar registro BAR', oem: 'Procedimientos de reparación OEM', independent: 'Tasaciones independientes', noUpfront: 'Sin pago por adelantado', results: 'Enfocados en resultados', qualifying: 'Para casos que califican' },
  }[lang]
  const locale = lang === 'es' ? spanishHome : locales.find(item => item.lang === lang)
 
@@ -54,25 +54,33 @@ function Home() {
 				<Container className='pt-6 pb-8 md:pt-10 md:pb-12'>
                     <section id='bbb-accreditation' aria-labelledby='trust-credentials-heading' className='rounded-2xl border border-gray-200 bg-white px-4 py-5 text-center md:px-8 md:py-7'>
                         <h2 id='trust-credentials-heading' className='text-xl font-semibold text-slate-900 md:text-2xl'>{trust.heading}</h2>
-                        <div className='mt-4 grid grid-cols-2 md:mt-6 md:grid-cols-3 md:divide-x md:divide-gray-200'>
-                            <div className='col-span-2 flex min-w-0 flex-col items-center gap-2 border-b border-gray-200 px-3 pb-3 md:col-span-1 md:border-b-0 md:py-2'>
+                        <div role='region' aria-labelledby='trust-credentials-heading' tabIndex={0} className='mt-4 overflow-x-auto rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1554D1] md:mt-6'>
+                        <div className='grid min-w-[560px] grid-cols-4 divide-x divide-gray-200'>
+                            <div className='flex min-w-0 flex-col items-center gap-2 px-2 py-2 md:px-3'>
                                 <FiAward aria-hidden='true' className='h-7 w-7 text-[#1554D1]' />
                                 <h3 className='text-xl font-bold text-[#1C68FF] md:text-2xl'>BBB</h3>
                                 <p className='text-sm font-medium text-slate-700'>{bbb.locales[lang].title}</p>
                                 <a className='mt-auto inline-flex min-h-11 items-center justify-center rounded text-sm font-semibold text-[#1554D1] underline underline-offset-4 hover:text-[#173D84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1554D1]' href={bbb.profile} target='_blank' rel='noopener noreferrer'>{bbb.locales[lang].link}</a>
                             </div>
-                            <div className='flex min-w-0 flex-col items-center gap-2 border-r border-gray-200 px-2 pt-4 md:border-r-0 md:px-3 md:py-2'>
+                            <div className='flex min-w-0 flex-col items-center gap-2 px-2 py-2 md:px-3'>
                                 <FiShield aria-hidden='true' className='h-7 w-7 text-[#1554D1]' />
                                 <h3 className='text-xl font-bold text-[#1C68FF] md:text-2xl'>BAR #313071</h3>
                                 <p className='text-sm font-medium text-slate-700'>{trust.registration}</p>
                                 <a className='mt-auto inline-flex min-h-11 items-center justify-center rounded text-sm font-semibold text-[#1554D1] underline underline-offset-4 hover:text-[#173D84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1554D1]' href='https://search.dca.ca.gov/advanced?BD=21' target='_blank' rel='noopener noreferrer'>{trust.verifyBar}</a>
                             </div>
-                            <div className='flex min-w-0 flex-col items-center gap-2 px-2 pt-4 md:px-3 md:py-2'>
+                            <div className='flex min-w-0 flex-col items-center gap-2 px-2 py-2 md:px-3'>
                                 <FiUsers aria-hidden='true' className='h-7 w-7 text-[#1554D1]' />
                                 <h3 className='text-xl font-bold text-[#1C68FF] md:text-2xl'>1,000+</h3>
                                 <p className='text-sm font-medium text-slate-700'>{trust.clients}</p>
                                 <a className='mt-auto inline-flex min-h-11 items-center justify-center rounded text-sm font-semibold text-[#1554D1] underline underline-offset-4 hover:text-[#173D84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1554D1]' href='#feedback'>{trust.reviews}</a>
                             </div>
+                            <div className='flex min-w-0 flex-col items-center gap-2 px-2 py-2 md:px-3'>
+                                <FiCreditCard aria-hidden='true' className='h-7 w-7 shrink-0 text-[#1554D1]' />
+                                <h3 className='break-words text-xl font-bold leading-tight text-[#1C68FF] md:text-2xl'>{trust.noUpfront}</h3>
+                                <p className='text-sm font-medium text-slate-700'>{trust.results}</p>
+                                <p className='mt-auto flex min-h-11 items-center text-xs leading-snug text-slate-600'>{trust.qualifying}</p>
+                            </div>
+                        </div>
                         </div>
                         <ul className='mt-4 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-gray-200 pt-5 md:mt-6 md:grid-cols-5 md:gap-x-3 md:pt-6'>
                             {[
