@@ -2,6 +2,11 @@ import { parseCalculatorAmount, compareCalculatorValues, validateCalculatorTrans
 import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const origin='https://collisionexperts.us';
+const verificationHead=(await readFile('dist/index.html','utf8')).match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0];
+assert(verificationHead,'Homepage head missing');
+assert.equal((verificationHead.match(/<meta\b[^>]*name="business-profile-verification"[^>]*>/gi)||[]).length,1,'Expected exactly one business profile verification tag');
+assert(/<meta\b[^>]*name="business-profile-verification"[^>]*content="cZuhqW6MS6JLLjZTUtsDrAta3mLKUdLWtVZ36w2T_Uo"[^>]*>/i.test(verificationHead),'Business profile verification tag missing from built homepage');
+
 const sitemap=await readFile('dist/sitemap.xml','utf8');
 const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 assert(urls.length>20);
