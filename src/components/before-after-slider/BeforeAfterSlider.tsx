@@ -5,12 +5,51 @@ import type { BeforeAfterSliderProps } from './before-after-slider.types'
 
 const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 	before,
-	after
+	after,
+	animateReveal = false
 }) => {
-	const {t}=useTranslation()
+	const { t, lang } = useTranslation()
 	const containerRef = useRef<HTMLDivElement>(null)
 	const [position, setPosition] = useState(50)
 	const isDragging = useRef(false)
+	const frameRef = useRef<number | null>(null)
+	const [isAnimating, setIsAnimating] = useState(false)
+	const labels = {
+		en: ['Show hidden damage', 'Pause reveal'],
+		ru: ['Показать скрытые повреждения', 'Приостановить показ'],
+		uk: ['Показати приховані пошкодження', 'Призупинити показ'],
+		es: ['Mostrar daños ocultos', 'Pausar demostración'],
+	}[lang]
+
+	const stopAnimation = () => {
+		if (frameRef.current !== null) cancelAnimationFrame(frameRef.current)
+		frameRef.current = null
+		setIsAnimating(false)
+	}
+
+	const playReveal = () => {
+		stopAnimation()
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			setPosition(0)
+			return
+		}
+		setPosition(100)
+		setIsAnimating(true)
+		let started: number | null = null
+		const tick = (now: number) => {
+			if (started === null) started = now
+			const progress = Math.min(1, (now - started) / 2200)
+			const eased = progress * progress * (3 - 2 * progress)
+			setPosition(100 * (1 - eased))
+			if (progress < 1) frameRef.current = requestAnimationFrame(tick)
+			else { frameRef.current = null; setIsAnimating(false) }
+		}
+		frameRef.current = requestAnimationFrame(tick)
+	}
+
+	useEffect(() => () => {
+		if (frameRef.current !== null) cancelAnimationFrame(frameRef.current)
+	}, [])
 
 	const handleMove = (clientX: number) => {
 		if (!containerRef.current) return
@@ -21,6 +60,7 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 
 	const handleMouseDown = (e: React.MouseEvent | React.TouchEvent) => {
 		if (!containerRef.current) return
+		stopAnimation()
 		isDragging.current = true
 		if ('clientX' in e) handleMove(e.clientX)
 		else if (e.touches.length > 0) handleMove(e.touches[0].clientX)
@@ -55,6 +95,7 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 	}, [])
 
 	return (
+		<>
 		<div
 			ref={containerRef}
 			role='slider'
@@ -66,6 +107,7 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 			onKeyDown={e => {
 				if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key)) return
 				e.preventDefault()
+				stopAnimation()
 				setPosition(p => e.key === 'Home' ? 0 : e.key === 'End' ? 100 : Math.max(0, Math.min(100, p + (['ArrowRight','ArrowUp'].includes(e.key) ? 5 : -5))))
 			}}
 			className='relative aspect-1180/505 w-full overflow-hidden rounded-2xl shadow-lg touch-pan-y select-none focus-visible:outline-2 focus-visible:outline-offset-4'
@@ -137,6 +179,14 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 				</div>
 			</div>
 		</div>
+		{animateReveal && (
+			<div className='mt-4 flex justify-center'>
+				<button type='button' className='ce-reveal-button rounded-lg border border-[#1554D1] px-4 py-2.5 text-sm font-semibold text-[#1554D1] hover:bg-[#1554D1] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4' onClick={isAnimating ? stopAnimation : playReveal}>
+					{labels[isAnimating ? 1 : 0]}
+				</button>
+			</div>
+		)}
+		</>
 	)
 }
 
