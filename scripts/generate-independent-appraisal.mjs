@@ -390,7 +390,7 @@ export async function generateIndependentAppraisal(origin) {
    if(!source.includes('href="'+path+'"'))await writeFile(directory,source.replace('</main>',()=>'<section><h2>'+esc(c.nav)+'</h2><ul><li><a href="'+path+'">'+esc(c.title)+'</a></li></ul></section></main>'))
   }
   // Contextual cross-links from existing localized service pages, not a second homepage block.
-  for(const service of ['collision-estimates','total-loss','appraisal-clause','diminished-value','service-areas/sacramento','classic-car-appraisals','exotic-car-appraisals','case-studies/total-loss-valuation-review','case-studies']) {
+  for(const service of ['collision-estimates','total-loss','appraisal-clause','diminished-value','service-areas/sacramento','service-areas/north-highlands','classic-car-appraisals','exotic-car-appraisals','case-studies/total-loss-valuation-review','case-studies']) {
    const file='dist'+pathFor(lang,service)+'index.html'
    const source=await readFile(file,'utf8')
    if(!source.includes('</main>')) throw new Error('Appraisal cross-link target missing main: '+file)
