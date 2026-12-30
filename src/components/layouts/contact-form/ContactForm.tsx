@@ -18,7 +18,8 @@ import { ImSpinner } from 'react-icons/im'
 import type { ContactFormValuesProps } from './contact-form.types'
 import {
 	type ContactFormValues,
-	contactFormSchema
+	contactFormSchema,
+	formatContactPhone
 } from './contact-form.validation'
 
 // ======================================
@@ -133,6 +134,8 @@ const ContactForm = () => {
 		}
 	})
 
+	const phone = register('phone')
+
 	const onSubmit: SubmitHandler<ContactFormValues> = data => {
 		if (data.honeypot) return
 		mutation.mutate(data)
@@ -164,7 +167,25 @@ const ContactForm = () => {
 							type="tel"
 							placeholder="+1 (___) ___-____"
 							error={errors.phone?.message ? t(errors.phone?.message) : undefined}
-							registration={register('phone')}
+							autoComplete="tel"
+							aria-label={t("Your Phone")}
+							aria-invalid={!!errors.phone}
+							registration={phone}
+							onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+								const input = event.currentTarget
+								const raw = input.value
+								const caret = input.selectionStart ?? raw.length
+								const formatted = formatContactPhone(raw)
+								if (formatted !== raw) {
+									input.value = formatted
+									// Preserve the position when editing inside the number.
+									if (caret < raw.length) {
+										const position = Math.max(0, caret + formatted.length - raw.length)
+										input.setSelectionRange(position, position)
+									}
+								}
+								void phone.onChange(event)
+							}}
 						/>
 
 						<Field
