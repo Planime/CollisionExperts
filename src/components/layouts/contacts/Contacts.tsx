@@ -1,4 +1,5 @@
 import { useTranslation } from '@hooks/useTranslation'
+import InspectionBooking from '../InspectionBooking'
 import Container from '@components/container/Container'
 import Heading from '@components/heading/Heading'
 
@@ -137,6 +138,10 @@ const Contacts = () => {
 							6315 Watt Ave #117, North Highlands, CA 95660
 						</span>
 					</div>
+				</div>
+
+				<div className='mb-6'>
+					<InspectionBooking />
 				</div>
 
 				{/* MAP */}

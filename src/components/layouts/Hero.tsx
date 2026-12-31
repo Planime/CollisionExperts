@@ -2,6 +2,7 @@ import { useTranslation } from '@hooks/useTranslation'
 import locales from '../../content/locales.json'
 import spanishHome from '../../content/spanish-home.json'
 import Container from '@components/container/Container'
+import InspectionBooking from './InspectionBooking'
 import { Button } from '@components/ui/button/Button'
 import { useScrollStore } from '@store/scroll.store'
 
@@ -23,9 +24,12 @@ const Hero = () => {
 					</p>
 
 					<div className='ce-hero-actions'>
-						<Button className='ce-hero-cta' onClick={() => scrollToSection('payment')}>
-							{t('Contact us')}
-						</Button>
+						<div className='flex flex-wrap items-center gap-3'>
+							<Button className='ce-hero-cta' onClick={() => scrollToSection('payment')}>
+								{t('Contact us')}
+							</Button>
+							<InspectionBooking />
+						</div>
 						<a className='mt-3 block w-fit font-semibold text-[#1554D1] underline' href={(lang === 'en' ? '' : '/' + lang) + '/accident-towing/'}>
 							{lang === 'ru' ? 'Нужен эвакуатор после ДТП? 24/7' : lang === 'uk' ? 'Потрібен евакуатор після ДТП? 24/7' : t('Need accident towing? 24/7')}
 						</a>
