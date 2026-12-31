@@ -72,27 +72,39 @@
   },
   {
     "slug": "auto-insurance-appraisal-clause",
-    "title": "How the Auto Insurance Appraisal Clause Works",
-    "description": "Understand the policy-based process for resolving disputes over the amount of vehicle loss.",
+    "title": "How to Invoke the Appraisal Clause in Auto Insurance",
+    "description": "Learn when and how to invoke your auto insurance appraisal clause after a low total loss offer or disputed damage estimate, with a sample written demand.",
     "related": [
       "appraisal-clause",
       "total-loss"
     ],
     "sections": [
       {
-        "heading": "Read your policy",
-        "body": "Find the appraisal provision and any endorsements. Check whether the dispute qualifies, how notice must be delivered and any applicable deadlines."
+        "heading": "When can you invoke the appraisal clause?",
+        "body": "If your own auto insurance policy contains an appraisal provision and you disagree with the amount of a covered vehicle loss, you may be able to invoke the appraisal clause. Common disputes include a low total loss actual cash value (ACV) or a disputed repair estimate. Read the complete policy and endorsements first: confirm whether your type of claim qualifies, who can demand appraisal, the required notice method, deadlines and appraiser qualifications. Appraisal generally addresses the amount of loss, not whether the policy covers the claim or who is liable. A claim against another driver's insurer may not have the same contractual appraisal rights."
       },
       {
-        "heading": "Prepare the evidence",
-        "body": "Gather the insurer report, vehicle details and comparable market evidence or repair documentation. Appraisal commonly addresses the amount of loss rather than coverage."
+        "heading": "Step 1: Gather the valuation report and supporting evidence",
+        "body": "Request the insurer's itemized valuation or repair estimate and identify the specific disputed amounts. For a total loss, check the VIN, trim, options, mileage, condition adjustments and comparable vehicles. Save dated comparable listings, photos, maintenance records and communications that support your position. For damage estimates, gather inspection findings, an itemized estimate and applicable repair documentation. Keep the insurer's original offer, revised offers and all relevant dates together."
       },
       {
-        "heading": "Understand the process",
-        "body": "Many clauses provide for each party to select an appraiser and for an umpire to resolve disagreements. Selection rules, expenses and the effect of an award depend on the actual wording. Ask for a scope and fee quote before engaging an appraiser."
+        "heading": "Step 2: Send a written demand to invoke appraisal",
+        "body": "Follow the notice requirements in your actual policy; a phone call alone may not satisfy them. Use the required delivery method and retain proof of delivery. You can adapt this sample written demand if your policy permits appraisal:\n\nSubject: Appraisal demand — Claim [claim number].\n\nDear [adjuster], I disagree with the amount of loss stated in your valuation or estimate dated [date]. Pursuant to the appraisal provision in my auto insurance policy [policy number], I am requesting appraisal of the amount of loss. Please confirm receipt in writing and provide the applicable next steps, deadlines and your appraiser's contact information. My appraiser is [name and contact information, if required at this stage].\n\nSincerely, [your name].\n\nOnly include details that apply to your policy and circumstances; a template does not replace the contractual notice requirements."
+      },
+      {
+        "heading": "Step 3: Select an independent auto appraiser",
+        "body": "Many policies require each party to select a qualified appraiser. Ask a prospective appraiser about experience with your type of vehicle and dispute, qualifications required by your policy, independence or conflicts of interest, the scope of the assignment, fees and how evidence will be exchanged. Confirm whether the service includes participation through any umpire stage. A valuation report alone is not necessarily the same as representation in a formal appraisal process. No appraiser can promise a higher settlement."
+      },
+      {
+        "heading": "Step 4: What happens after the appraisal clause is invoked?",
+        "body": "Under many appraisal provisions, the two appraisers evaluate the amount of loss and may agree on a figure. If they disagree, the policy may provide for an umpire to resolve disputed amounts. Typically each party pays its own appraiser and shares the umpire's cost, but the actual policy controls the selection, fees, award requirements and effect of the decision. The result can be higher, unchanged or lower than the insurer's offer. Ask about the expected costs and procedure before proceeding."
+      },
+      {
+        "heading": "What if the insurer does not respond or you already received payment?",
+        "body": "Keep copies of your demand and follow up in writing. If the insurer says appraisal is unavailable, ask for its written explanation and the relevant policy provision. Receipt of payment, acceptance of an offer, a signed release or a missed deadline can affect your options; do not assume you can reopen a settled claim. The California Department of Insurance provides general consumer guidance, and an attorney can advise you on disputed coverage, releases or legal rights. Collision Experts in the Sacramento area can help you review vehicle damage and valuation evidence and discuss the scope of an independent appraisal before you decide whether to proceed."
       }
     ],
-    "source": null
+    "source": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/01-auto/hadaccident.cfm"
   },
   {
     "slug": "photo-estimates-hidden-damage",

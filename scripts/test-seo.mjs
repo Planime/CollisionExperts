@@ -269,6 +269,17 @@ for(const a of esArticleRegistry){
  const html=await readFile('dist/es/resources/'+a.slug+'/index.html','utf8')
  assert.equal((html.match(/<section id="guide-section-/g)||[]).length,a.sections.length,a.slug+' incomplete Spanish article')
 }
+const invokeGuidePath='/resources/auto-insurance-appraisal-clause/'
+const invokeGuide=await readFile('dist'+invokeGuidePath+'index.html','utf8')
+assert(urls.includes(origin+invokeGuidePath),'Appraisal invocation guide missing from sitemap')
+assert(invokeGuide.includes('How to Invoke the Appraisal Clause in Auto Insurance'),'Appraisal invocation guide title missing')
+assert(invokeGuide.includes('Step 2: Send a written demand to invoke appraisal'),'Appraisal demand guidance missing')
+assert(invokeGuide.includes('Subject: Appraisal demand'),'Appraisal demand sample missing')
+assert(invokeGuide.includes('href="/appraisal-clause/"'),'Appraisal guide missing related service')
+for(const slug of ['appraisal-clause','total-loss']){
+ const service=await readFile('dist/'+slug+'/index.html','utf8')
+ assert(service.includes('href="'+invokeGuidePath+'"'),'Missing appraisal invocation guide link on '+slug)
+}
 for(const b of brandRegistry.filter(b=>b.sections)){
  const html=await readFile('dist/es/vehicle-brands/'+b.slug+'/index.html','utf8')
  assert.equal((html.match(/<section id="brand-topic-/g)||[]).length,b.sections.length,b.slug+' incomplete Spanish guide')
