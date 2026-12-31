@@ -29,7 +29,7 @@ const Hero = () => {
 
 
 
-						className='text-[30px] font-semibold md:text-[48px] lg:text-[56px]'
+						className='ce-hero-title text-[30px] font-semibold md:text-[48px] lg:text-[56px]'
 					>
 						{locale?.heroHeading ?? t("Independent Auto Damage Appraisals & Collision Estimates in Sacramento")}
 					</h1>
@@ -39,7 +39,7 @@ const Hero = () => {
 
 
 
-						className='flex flex-col gap-3 md:gap-6'
+						className='ce-hero-copy flex flex-col gap-3 md:gap-6'
 					>
 						<p
 
@@ -62,12 +62,8 @@ const Hero = () => {
 						</p>
 					</div>
 
-					<div
-
-
-
-					>
-						<Button onClick={() => handleScrollToBlock('payment')}>
+					<div className='ce-hero-actions'>
+						<Button className='ce-hero-cta' onClick={() => handleScrollToBlock('payment')}>
 							{t("Contact us")}
 						</Button>
                         <a className='mt-3 block w-fit font-semibold text-[#1554D1] underline' href={(lang === 'en' ? '' : '/'+lang)+'/accident-towing/'}>
@@ -77,10 +73,10 @@ const Hero = () => {
 					</div>
 				</div>
 
-				<div className='pointer-events-none absolute top-0 -z-1 aspect-1206/897 max-xl:left-0 max-xl:w-full max-md:h-[463px] xl:right-0 xl:h-full'>
+				<div className='ce-hero-image-wrap pointer-events-none absolute top-0 -z-1 aspect-1206/897 max-xl:left-0 max-xl:w-full max-md:h-[463px] xl:right-0 xl:h-full'>
 					<span className='absolute inset-0 bg-[linear-gradient(180deg,rgba(250,250,250,0)_62.88%,#FAFAFA_100%),linear-gradient(250.13deg,rgba(255,255,255,0)_19.11%,#FAFAFA_79.15%)]' />
 					<img
-						className='h-[454px] w-full object-cover md:h-full'
+						className='ce-hero-image h-[454px] w-full object-cover md:h-full'
 						src='/hero-bg.webp'
 						srcSet='/hero-bg.webp 1206w, /hero-bg@2x.webp 2412w'
 						sizes='(max-width: 767px) 623px, (max-width: 1279px) 100vw, 1206px'

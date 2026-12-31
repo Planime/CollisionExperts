@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { useTranslation } from '@hooks/useTranslation'
 import BeforeAfterSlider from '@components/before-after-slider/BeforeAfterSlider'
 import Container from '@components/container/Container'
@@ -6,6 +7,19 @@ import Heading from '@components/heading/Heading'
 
 const Steps = () => {
  const { t, lang } = useTranslation()
+ const processRef = useRef<HTMLDivElement>(null)
+ useEffect(() => {
+   const grid = processRef.current
+   if (!grid || typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+   const observer = new IntersectionObserver(entries => {
+     if (entries.some(entry => entry.isIntersecting)) {
+       grid.classList.add('ce-process-animate')
+       observer.disconnect()
+     }
+   }, { threshold: 0.15 })
+   observer.observe(grid)
+   return () => observer.disconnect()
+ }, [])
  const items = [
  ['Vehicle damage inspection','Осмотр автомобиля','Огляд автомобіля','Inspect accident damage and review the initial insurance estimate.','Осматриваем повреждения и изучаем первоначальную смету страховой.','Оглядаємо пошкодження та вивчаємо початковий кошторис страхової.'],
  ['Disassembly & hidden damage','Разборка и дефектовка','Розбирання та дефектування','When needed and authorized, disassemble affected areas, measure and diagnose hidden damage.','При необходимости и с согласия клиента разбираем поврежденные зоны, выполняем измерения и диагностику.','За потреби та зі згоди клієнта розбираємо пошкоджені зони, виконуємо вимірювання й діагностику.'],
@@ -20,14 +34,14 @@ const Steps = () => {
 				<Heading className='mb-8 lg:text-center'>
 					{t("How it works")} <span className='text-accent'>{lang === "ru" ? "4 этапа" : lang === "uk" ? "4 етапи" : t("4 steps")}</span>
 				</Heading>
-				<div className='mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
-                    {items.map((item,index) => <article key={item[0]} className='rounded-2xl border border-gray-200 bg-white p-5'><span className='text-2xl font-bold text-[#1C68FF]'>0{index+1}</span><h3 className='my-3 text-lg font-semibold'>{local(item)}</h3><p className='text-sm leading-relaxed text-slate-600'>{local(item,true)}</p></article>)}
+				<div ref={processRef} className='mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+                    {items.map((item,index) => <article key={item[0]} className='ce-process-item rounded-2xl border border-gray-200 bg-white p-5'><span className='text-2xl font-bold text-[#1C68FF]'>0{index+1}</span><h3 className='my-3 text-lg font-semibold'>{local(item)}</h3><p className='text-sm leading-relaxed text-slate-600'>{local(item,true)}</p></article>)}
                 </div>
 				<section className='rounded-2xl border border-gray-200 bg-white p-5 md:p-8'>
                     <h2 className='mb-3 text-center text-2xl font-bold md:text-4xl'>{local(['Not All Accident Damage Is Visible','Не все повреждения после ДТП видны','Не всі пошкодження після ДТП видно'])}</h2>
                     <p className='mx-auto mb-6 max-w-3xl text-center text-slate-600'>{local(['Disassembly, measurements and diagnostics can reveal damage that a photo estimate may miss.','Разборка, измерения и диагностика помогают выявить повреждения, которые не видны на фотографиях.','Розбирання, вимірювання та діагностика допомагають виявити пошкодження, яких не видно на фотографіях.'])}</p>
                     <div className='mb-3 flex justify-between gap-3 text-sm font-semibold'><span>{local(['Before disassembly','До разборки','До розбирання'])}</span><span>{local(['After disassembly','После разборки','Після розбирання'])}</span></div>
-                    <BeforeAfterSlider before='/inspection-before.webp' after='/inspection-after.webp' />
+                    <BeforeAfterSlider before='/inspection-before.webp' after='/inspection-after.webp' animateReveal />
                     <p className='mt-3 text-center text-xs text-slate-500'>{local(['AI-generated illustration, not an actual customer vehicle.','Демонстрация, созданная ИИ, не автомобиль клиента.','Ілюстрація, створена ШІ, не автомобіль клієнта.'])}</p>
                     <section id='hidden-damage-checklist' aria-labelledby='hidden-damage-checklist-heading' className='mt-5 hidden border-t border-gray-200 pt-4 md:block'>
                     <h3 id='hidden-damage-checklist-heading' className='text-lg font-bold'>{local(['Hidden damage to check after disassembly','Скрытые повреждения, выявляемые при разборке','Приховані пошкодження, які виявляють після розбирання'])}</h3>
