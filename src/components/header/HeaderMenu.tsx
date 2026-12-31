@@ -11,6 +11,8 @@ export default function HeaderMenu() {
  const [open, setOpen] = useState(false)
  const [active, setActive] = useState<string | null>(null)
  const root = useRef<HTMLElement>(null)
+ const trigger = useRef<HTMLButtonElement>(null)
+ const panel = useRef<HTMLDivElement>(null)
  const label = (en: string, ru: string, uk: string) => lang === 'ru' ? ru : lang === 'uk' ? uk : lang === 'es' ? t(en) : en
  const prefix = lang === 'en' ? '' : '/' + lang
  const groups: { key: string; label: string; entries: Entry[] }[] = [
@@ -48,17 +50,48 @@ export default function HeaderMenu() {
    if (event.target instanceof Node && !root.current?.contains(event.target)) { setActive(null); setOpen(false) }
   }
   const escape = (event: KeyboardEvent) => {
-   if (event.key === 'Escape') { setActive(null); setOpen(false) }
+   if (event.key !== 'Escape') return
+   const expanded = panel.current?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]')
+   if (open) trigger.current?.focus()
+   else expanded?.focus()
+   setActive(null)
+   setOpen(false)
   }
   document.addEventListener('pointerdown', outside)
   document.addEventListener('keydown', escape)
   return () => { document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', escape) }
- }, [])
+ }, [open])
+ useEffect(() => {
+  if (!open) return
+  const drawer = panel.current
+  const desktop = window.matchMedia('(min-width: 64rem)')
+  const reset = () => { setOpen(false); setActive(null) }
+  const trapTab = (event: KeyboardEvent) => {
+   if (event.key !== 'Tab' || !drawer) return
+   const items = drawer.querySelectorAll<HTMLElement>('button, a[href]')
+   const first = items[0]
+   const last = items[items.length - 1]
+   if (document.activeElement === (event.shiftKey ? first : last)) {
+    event.preventDefault()
+    const next = event.shiftKey ? last : first
+    next.focus()
+   }
+  }
+  drawer?.querySelector('button')?.focus()
+  document.addEventListener('keydown', trapTab)
+  desktop.addEventListener('change', reset)
+  return () => {
+   document.removeEventListener('keydown', trapTab)
+   desktop.removeEventListener('change', reset)
+  }
+ }, [open])
  return (
   <nav ref={root} aria-label={label('Main navigation', 'Главное меню', 'Головне меню')}>
-   <button type="button" aria-label={label('Open menu', 'Открыть меню', 'Відкрити меню')} aria-expanded={open} onClick={() => setOpen(!open)} className="p-2 lg:hidden"><FiMenu size={24}/></button>
-   {open && <button type="button" aria-label={label('Close menu', 'Закрыть меню', 'Закрити меню')} className="fixed inset-0 bg-black/40 lg:hidden" onClick={close}/>}
-   <div className={(open ? 'flex' : 'hidden') + ' fixed top-0 right-0 h-dvh w-[85%] max-w-sm flex-col gap-5 overflow-y-auto bg-white p-5 shadow-xl lg:static lg:flex lg:h-auto lg:w-auto lg:max-w-none lg:flex-row lg:items-center lg:gap-4 lg:overflow-visible lg:bg-transparent lg:p-0 lg:shadow-none xl:gap-7'}>
+   <button ref={trigger} type="button" aria-haspopup="dialog" aria-label={label('Open menu', 'Открыть меню', 'Відкрити меню')} aria-expanded={open} onClick={() => setOpen(!open)} className="p-2 lg:hidden"><FiMenu size={24}/></button>
+   {open && <button tabIndex={-1} type="button" aria-label={label('Close menu', 'Закрыть меню', 'Закрити меню')} className="fixed inset-0 bg-black/40 lg:hidden" onClick={close}/>}
+   <div ref={panel} role={open ? 'dialog' : undefined} aria-modal={open || undefined}
+    aria-label={open ? label('Main navigation', 'Главное меню', 'Головне меню') : undefined}
+    className={(open ? 'flex' : 'hidden') + ' fixed top-0 right-0 h-dvh w-[85%] max-w-sm flex-col gap-5 overflow-y-auto bg-white p-5 shadow-xl lg:static lg:flex lg:h-auto lg:w-auto lg:max-w-none lg:flex-row lg:items-center lg:gap-4 lg:overflow-visible lg:bg-transparent lg:p-0 lg:shadow-none xl:gap-7'}>
     <button type="button" aria-label={label('Close menu', 'Закрыть меню', 'Закрити меню')} onClick={close} className="self-end p-2 lg:hidden"><FiX size={24}/></button>
     {groups.map(group => (
      <div key={group.key} className="relative">

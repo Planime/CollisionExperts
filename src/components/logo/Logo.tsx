@@ -4,22 +4,23 @@ const Logo = () => {
 	const { scrollToSection } = useScrollStore()
 
 	return (
-		<div
-			className="cursor-pointer select-none flex items-center gap-3"
+		<button
+			type="button"
+			className="text-left cursor-pointer select-none flex items-center gap-3"
 			onClick={() => scrollToSection('root')}
 		>
 			<img
 				src="/ce-logo.svg"
-				alt="Collision Experts"
+				alt=""
 				width={48}
 				height={48}
 				className="h-10 w-auto md:h-12 object-contain"
 			/>
 
-			<div className="leading-[110%] font-bold uppercase text-red-600 text-[16px] md:text-[20px]">
+			<span className="ce-wordmark leading-[110%] font-bold uppercase text-red-600 text-[16px] md:text-[20px]">
 				Collision <br /> Experts
-			</div>
-		</div>
+			</span>
+		</button>
 	)
 }
 

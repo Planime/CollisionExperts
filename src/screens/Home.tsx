@@ -43,7 +43,7 @@ function Home() {
 
 
 	return (
-		<div className='wrapper overflow-x-hidden'>
+		<div className='wrapper ce-home overflow-x-hidden'>
 			<Header />
 			<main>
 				<div id='hero'>
@@ -51,7 +51,7 @@ function Home() {
 
 				</div>
 
-				<Container className='pt-6 pb-8 md:pt-10 md:pb-12'>
+				<Container className='ce-trust'>
                     <section id='bbb-accreditation' aria-labelledby='trust-credentials-heading' className='rounded-2xl border border-gray-200 bg-white px-4 py-5 text-center md:px-8 md:py-7'>
                         <h2 id='trust-credentials-heading' className='text-xl font-semibold text-slate-900 md:text-2xl'>{trust.heading}</h2>
                         <div role='region' aria-labelledby='trust-credentials-heading' tabIndex={0} className='mt-4 overflow-x-auto rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1554D1] md:mt-6'>
@@ -112,7 +112,7 @@ function Home() {
 				</div>
 
 				{lang !== 'es' && <Container className='my-12 md:my-16'><section aria-labelledby='specialty-services'><h2 id='specialty-services' className='mb-6 text-2xl font-semibold md:text-3xl'>{lang === 'ru' ? 'Специализированные услуги' : lang === 'uk' ? 'Спеціалізовані послуги' : t('Specialty Vehicle Services')}</h2><div className='grid gap-4 md:grid-cols-2'>{[{"slug":"classic-car-appraisals","en":["Classic & Collector Car Appraisals","Independent collision damage assessments and vehicle valuations for classic, vintage and collector cars."],"ru":["Оценка классических и коллекционных автомобилей","Оцениваем повреждения и стоимость ретроавтомобилей с учетом оригинальности, редкости, состояния и истории реставрации."],"uk":["Оцінка класичних і колекційних автомобілів","Оцінюємо пошкодження та вартість ретроавтомобілів з урахуванням оригінальності, рідкісності, стану та історії реставрації."]},{"slug":"exotic-car-appraisals","en":["Exotic & Luxury Vehicle Appraisals","Independent collision damage assessments for exotic, luxury and high-performance vehicles."],"ru":["Оценка экзотических и премиальных автомобилей","Независимая оценка повреждений дорогих, спортивных и экзотических автомобилей с учетом OEM-процедур и обоснованных оригинальных деталей."],"uk":["Оцінка екзотичних і преміальних автомобілів","Незалежна оцінка пошкоджень дорогих, спортивних та екзотичних автомобілів з урахуванням OEM-процедур і обґрунтованих оригінальних деталей."]}].map(item => <article key={item.slug} className='rounded-2xl border border-gray-200 bg-white p-6'><h3 className='text-lg font-semibold'><a href={(lang === 'en' ? '' : '/'+lang)+'/'+item.slug+'/'}>{item[lang][0]}</a></h3><p className='mt-3 text-sm leading-relaxed'>{item[lang][1]}</p><a className='mt-4 inline-block font-semibold text-[#1554D1] underline' href={(lang === 'en' ? '' : '/'+lang)+'/'+item.slug+'/'}>{item[lang][0]}</a></article>)}</div></section></Container>}
-<div className='overlap-next'>
+<div className='overlap-next ce-process'>
 					<Steps />
 				</div>
 
@@ -137,7 +137,7 @@ function Home() {
                         </div>
                     </section>
                 </Container>
-				<Container className='my-12'><section className='rounded-2xl border border-gray-200 bg-white p-6 md:p-10'><h2 className='text-2xl font-semibold'>{lang === 'ru' ? 'Нужна независимая оценка?' : lang === 'uk' ? 'Потрібна незалежна оцінка?' : t('Need an independent review?')}</h2><p className='my-4'>{lang === 'ru' ? 'Отправьте документы и расскажите, какая помощь вам нужна.' : lang === 'uk' ? 'Надішліть документи та розкажіть, яка допомога вам потрібна.' : t('Submit your documents and tell us how we can help.')}</p>{lang === 'ru' && <p className='mb-4'><a className='font-semibold text-[#1554D1] underline underline-offset-4' href='/ru/collision-estimates/'>Как переоценить авто после ДТП или аварии</a></p>}<a className='inline-block rounded-full bg-[#1554D1] px-6 py-3 font-semibold text-white' href={(lang === 'en' ? '' : '/'+lang)+'/estimate-review/'}>{lang === 'ru' ? 'Отправить заявку' : lang === 'uk' ? 'Надіслати заявку' : t('Request an Independent Review')}</a></section></Container>
+				<Container className='ce-invite my-12'><section className='rounded-2xl border border-gray-200 bg-white p-6 md:p-10'><h2 className='text-2xl font-semibold'>{lang === 'ru' ? 'Нужна независимая оценка?' : lang === 'uk' ? 'Потрібна незалежна оцінка?' : t('Need an independent review?')}</h2><p className='my-4'>{lang === 'ru' ? 'Отправьте документы и расскажите, какая помощь вам нужна.' : lang === 'uk' ? 'Надішліть документи та розкажіть, яка допомога вам потрібна.' : t('Submit your documents and tell us how we can help.')}</p>{lang === 'ru' && <p className='mb-4'><a className='font-semibold text-[#1554D1] underline underline-offset-4' href='/ru/collision-estimates/'>Как переоценить авто после ДТП или аварии</a></p>}<a className='inline-block rounded-full bg-[#1554D1] px-6 py-3 font-semibold text-white' href={(lang === 'en' ? '' : '/'+lang)+'/estimate-review/'}>{lang === 'ru' ? 'Отправить заявку' : lang === 'uk' ? 'Надіслати заявку' : t('Request an Independent Review')}</a></section></Container>
                 <div id='payment'>
 					<DeferredSection fallback={<section className='p-6'><h2 className='text-2xl font-semibold'>{t("Request a consultation")}</h2><p>{t("Call")} <a href='tel:+19169997975'>916-999-7975</a> {t("or")} <a href='mailto:claims@collisionexperts.us'>{t("email Collision Experts")}</a>.</p></section>}><Suspense fallback={<p role='status'>{t("Loading contact form...")}</p>}><ContactForm /></Suspense></DeferredSection>
 				</div>
