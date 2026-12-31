@@ -102,3 +102,24 @@ body {
 .scroll-section {
   will-change: transform;
 }
+
+/* Lightweight, progressive home-page motion. Text and images stay visible without JS. */
+@media (prefers-reduced-motion: no-preference) {
+  .ce-hero-title { animation: ce-intro-motion 480ms cubic-bezier(.2,.7,.2,1) backwards; }
+  .ce-hero-copy { animation: ce-intro-motion 500ms 90ms cubic-bezier(.2,.7,.2,1) backwards; }
+  .ce-hero-actions { animation: ce-intro-motion 480ms 170ms cubic-bezier(.2,.7,.2,1) backwards; }
+  .ce-hero-image-wrap { overflow: hidden; }
+  .ce-hero-image { animation: ce-photo-motion 1050ms ease-out backwards; }
+  .ce-process-item { transition: transform 200ms ease, box-shadow 200ms ease; }
+  .ce-process-animate .ce-process-item { animation: ce-intro-motion 400ms cubic-bezier(.2,.7,.2,1) backwards; }
+  .ce-process-animate .ce-process-item:nth-child(2) { animation-delay: 70ms; }
+  .ce-process-animate .ce-process-item:nth-child(3) { animation-delay: 140ms; }
+  .ce-process-animate .ce-process-item:nth-child(4) { animation-delay: 210ms; }
+  .ce-reveal-button { transition: background-color 180ms ease, color 180ms ease; }
+  @keyframes ce-intro-motion { from { transform: translateY(15px); opacity: .68; } to { transform: none; opacity: 1; } }
+  @keyframes ce-photo-motion { from { transform: scale(1.04); } to { transform: none; } }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ce-hero-cta:hover, .ce-process-item:hover { transform: translateY(-3px); }
+  .ce-process-item:hover { box-shadow: 0 7px 22px rgba(17, 27, 46, .08); }
+}

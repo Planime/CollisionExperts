@@ -7,9 +7,9 @@ import HeaderMenu from './HeaderMenu'
 const Header = () => {
  const { t, lang } = useTranslation()
 	return (
-		<header className="fixed top-0 left-0 z-50 isolate w-full px-2 md:px-[52px] bg-white opacity-100">
+		<header className="fixed top-0 left-0 z-50 isolate w-full px-2 max-[360px]:px-0 md:px-[52px] lg:px-2 xl:px-[52px] bg-white opacity-100">
 			<Container>
-				<div className="relative z-1 flex h-14 items-center gap-1 py-1.5 md:h-20 md:gap-4 md:py-3">
+				<div className="relative z-1 flex h-14 items-center gap-1 py-1.5 md:h-20 md:gap-4 md:py-3 lg:gap-2 xl:gap-4">
 
 					{/* Background shape */}
 					<span className="clip-custom absolute top-0 left-1/2 -z-10 h-full w-[calc(100%+48px)] -translate-x-1/2 md:w-[calc(100%+104px)]" />
@@ -18,15 +18,15 @@ const Header = () => {
 					<Logo />
 
 					{/* DESKTOP MENU */}
-					<div className="hidden lg:flex lg:ml-2 lg:mr-auto">
+					<div className="hidden lg:flex lg:mr-auto xl:ml-2">
 						<HeaderMenu />
 					</div>
 
 					{/* RIGHT SIDE BUTTONS */}
 					<div className="ml-auto flex items-center gap-1 md:gap-2">
 
-						<div className="relative flex h-10 shrink-0 items-center rounded-full border border-gray-300 px-2 focus-within:ring-2 focus-within:ring-blue-500">
-							<svg aria-hidden="true" viewBox="0 0 20 14" className="h-[14px] w-5 shrink-0 rounded-[2px] ring-1 ring-black/10">
+						<div className="relative flex h-10 shrink-0 items-center rounded-full border border-gray-300 px-2 max-[360px]:px-1 focus-within:ring-2 focus-within:ring-blue-500">
+							<svg aria-hidden="true" viewBox="0 0 20 14" className="h-[14px] w-5 shrink-0 max-[360px]:hidden rounded-[2px] ring-1 ring-black/10">
 								{lang === 'uk' ? <><path fill="#0057B7" d="M0 0h20v7H0z"/><path fill="#FFD700" d="M0 7h20v7H0z"/></> : lang === 'ru' ? <><path fill="#fff" d="M0 0h20v14H0z"/><path fill="#0039A6" d="M0 4.67h20v4.66H0z"/><path fill="#D52B1E" d="M0 9.33h20V14H0z"/></> : <><path fill="#fff" d="M0 0h20v14H0z"/>{Array.from({length:7},(_,i)=><rect key={i} x="0" y={i*28/13} width="20" height={14/13} fill="#B22234"/>)}<rect width="8" height={98/13} fill="#3C3B6E"/>{Array.from({length:9},(_,r)=>Array.from({length:r%2?5:6},(_,c)=><circle key={r+'-'+c} cx={0.7+c*1.3+(r%2?0.65:0)} cy={0.55+r*0.8} r="0.23" fill="white"/>))}</>}
 							</svg>
 							<span aria-hidden="true" className="mx-1 text-xs font-semibold">{lang === 'uk' ? 'UA' : lang.toUpperCase()}</span>
@@ -46,7 +46,7 @@ const Header = () => {
 							aria-label={t("Call Us")}
 							className="
 								inline-flex items-center gap-2
-								rounded-full bg-[#2FB45A] px-4 py-2
+								rounded-full bg-[#2FB45A] px-4 py-2 lg:px-2 xl:px-4
 								text-sm font-semibold text-white
 								hover:bg-[#28A24F]
 								transition

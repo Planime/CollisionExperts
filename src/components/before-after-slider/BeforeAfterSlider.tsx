@@ -5,12 +5,55 @@ import type { BeforeAfterSliderProps } from './before-after-slider.types'
 
 const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 	before,
-	after
+	after,
+	animateReveal = false
 }) => {
-	const {t}=useTranslation()
+	const { t, lang } = useTranslation()
 	const containerRef = useRef<HTMLDivElement>(null)
 	const [position, setPosition] = useState(50)
 	const isDragging = useRef(false)
+	const progress = useRef(0)
+	const [playback, setPlayback] = useState<'idle' | 'playing' | 'paused'>('idle')
+	const labels = {
+		en: ['Show hidden damage', 'Pause', 'Resume', 'Show before disassembly'],
+		ru: ['Показать скрытые повреждения', 'Пауза', 'Продолжить', 'Показать до разборки'],
+		uk: ['Показати приховані пошкодження', 'Пауза', 'Продовжити', 'Показати до розбирання'],
+		es: ['Mostrar daños ocultos', 'Pausar', 'Continuar', 'Mostrar antes del desmontaje']
+	}[lang]
+
+	const toggleReveal = () => {
+		if (playback === 'playing') {
+			setPlayback('paused')
+			return
+		}
+		if (position === 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			setPlayback('idle')
+			setPosition(position === 0 ? 100 : 0)
+			return
+		}
+		if (playback === 'idle') {
+			progress.current = 0
+			setPosition(100)
+		}
+		setPlayback('playing')
+	}
+
+	useEffect(() => {
+		if (playback !== 'playing') return
+		const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+		const duration = 2200
+		const start = performance.now() - progress.current * duration
+		let frame: number
+		const tick = (now: number) => {
+			const t = motion.matches ? 1 : Math.max(0, Math.min(1, (now - start) / duration))
+			progress.current = t
+			setPosition(100 * (1 - t * t * (3 - 2 * t)))
+			if (t < 1) frame = requestAnimationFrame(tick)
+			else setPlayback('idle')
+		}
+		frame = requestAnimationFrame(tick)
+		return () => cancelAnimationFrame(frame)
+	}, [playback])
 
 	const handleMove = (clientX: number) => {
 		if (!containerRef.current) return
@@ -21,6 +64,7 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 
 	const handleMouseDown = (e: React.MouseEvent | React.TouchEvent) => {
 		if (!containerRef.current) return
+		setPlayback('idle')
 		isDragging.current = true
 		if ('clientX' in e) handleMove(e.clientX)
 		else if (e.touches.length > 0) handleMove(e.touches[0].clientX)
@@ -45,16 +89,19 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 		window.addEventListener('mousemove', handleMouseMove)
 		window.addEventListener('touchmove', handleTouchMove)
 		window.addEventListener('touchend', handleMouseUp)
+		window.addEventListener('touchcancel', handleMouseUp)
 
 		return () => {
 			window.removeEventListener('mouseup', handleMouseUp)
 			window.removeEventListener('mousemove', handleMouseMove)
 			window.removeEventListener('touchmove', handleTouchMove)
 			window.removeEventListener('touchend', handleMouseUp)
+			window.removeEventListener('touchcancel', handleMouseUp)
 		}
 	}, [])
 
 	return (
+		<>
 		<div
 			ref={containerRef}
 			role='slider'
@@ -66,6 +113,7 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 			onKeyDown={e => {
 				if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key)) return
 				e.preventDefault()
+				setPlayback('idle')
 				setPosition(p => e.key === 'Home' ? 0 : e.key === 'End' ? 100 : Math.max(0, Math.min(100, p + (['ArrowRight','ArrowUp'].includes(e.key) ? 5 : -5))))
 			}}
 			className='relative aspect-1180/505 w-full overflow-hidden rounded-2xl shadow-lg touch-pan-y select-none focus-visible:outline-2 focus-visible:outline-offset-4'
@@ -137,6 +185,14 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 				</div>
 			</div>
 		</div>
+		{animateReveal && (
+			<div className='mt-4 flex justify-center'>
+				<button type='button' className='ce-reveal-button min-h-16 w-full max-w-xs cursor-pointer sm:min-h-11 rounded-lg border border-[#1554D1] px-4 py-2.5 text-sm font-semibold text-[#1554D1] hover:bg-[#1554D1] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4' onClick={toggleReveal}>
+					{labels[playback === 'playing' ? 1 : playback === 'paused' ? 2 : position === 0 ? 3 : 0]}
+				</button>
+			</div>
+		)}
+		</>
 	)
 }
 
