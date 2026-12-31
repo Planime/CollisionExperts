@@ -124,15 +124,15 @@ const Block: FC<BlockProps> = ({
 				ref={containerRef}
 				className='parallax-content inset-0 flex h-full w-full items-center'
 			>
-				<Container className='flex h-full flex-col justify-center'>
-					<div className='mb-6 md:mb-8 lg:mb-10'>
-						<div className='flex flex-col gap-3 text-center md:gap-4 md:text-left'>
+				<Container className='ce-service-layout'>
+					<div className='ce-service-lead'>
+						<div className='ce-service-intro'>
 							<div className='flex flex-col gap-2 md:gap-3'>
 								<div
 									ref={serviceTextRef}
-									className='text-sm leading-normal text-gray-600 uppercase md:text-base'
+									className='ce-service-index'
 								>
-									{t("our service")}
+									{lang === "ru" ? "Услуга" : lang === "uk" ? "Послуга" : lang === "es" ? "Servicio" : "Service"}
 								</div>
 								<h2
 									ref={titleRef}
@@ -150,10 +150,10 @@ const Block: FC<BlockProps> = ({
 						</div>
 					</div>
 
-					<div className='flex flex-col items-stretch gap-4 md:flex-row md:gap-6 lg:gap-8'>
+					<div className='ce-service-body'>
 						<div
 							ref={textBlockRef}
-							className={`flex-[0_0_44%] rounded-4xl bg-[#F0F1F3] p-8 text-center md:p-12 md:text-left lg:p-[72px] ${(isEmergencyTowing || isIndependentAppraisal || isTotalLoss) ? 'flex flex-col justify-center gap-5 md:min-h-[350px]' : 'md:aspect-square'}`}
+							className='ce-service-detail'
 						>
 							<p className='leading-normal'>{description}</p>
 							 {isTotalLoss && (
@@ -177,7 +177,7 @@ const Block: FC<BlockProps> = ({
 
 						<div
 							ref={imageBlockRef}
-							className={`relative aspect-video min-w-0 flex-1 overflow-hidden rounded-3xl md:min-h-[350px] ${isEmergencyTowing ? 'md:aspect-[5/4]' : 'md:aspect-auto'}`}
+							className='ce-service-photo relative overflow-hidden'
 						>
 							<picture className='block h-full w-full'>
 								<source media='(max-width: 767px)' srcSet={imgUrl} />

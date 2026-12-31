@@ -19,7 +19,8 @@ export const useScrollStore = create<ScrollStore>(set => ({
 				element.getBoundingClientRect().top +
 				window.scrollY -
 				headerHeight
-			window.scrollTo({ top, behavior: 'smooth' })
+			const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+			window.scrollTo({ top, behavior: reduceMotion ? 'instant' : 'smooth' })
 			set({ activeSection: id })
 		}
 	}
